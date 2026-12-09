@@ -1,2 +1,36 @@
-<!doctype html><html lang="ar" dir="rtl"><head>
-<script src="/js/api-client.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>العروض الخاصة | نَسَّاج</title><style>body{margin:0;background:#07051a;color:#f4eaff;font-family:Arial,Tahoma,sans-serif}.nav,main{max-width:900px;margin:auto}.nav{padding:18px 20px;display:flex;justify-content:space-between}.nav a{color:#ffd166;text-decoration:none}main{padding:70px 20px;text-align:center}.hero{background:#17123a;border:1px solid #7445c5;border-radius:24px;padding:45px 25px}.icon{font-size:4rem}h1{color:#ffd166}p{color:#c9bddf;line-height:1.8}.cta{display:inline-block;margin:15px 8px;padding:12px 20px;border-radius:24px;background:#ffd166;color:#130b25;text-decoration:none;font-weight:bold}.secondary{background:#7445c5;color:#fff}</style></head><body><nav class="nav"><a href="/">Weaver | نَسَّاج</a><a href="/app/community.html">المجتمع</a></nav><main><section class="hero"><div class="icon">💎</div><h1>العروض الخاصة</h1><p>خطط Weaver وخيارات الاستخدام المتاحة للمجتمع العالمي.</p><a class="cta" href="/app/analyze.html">ابدأ الآن</a><a class="cta secondary" href="/blog.html">استكشف المدونة</a></section></main></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="العروض المتاحة من شركاء Weaver حسب موقع الزائر.">
+  <title>العروض الخاصة | نَسَّاج</title>
+  <link rel="stylesheet" href="/css/cpagrip-offers.css">
+  <script src="/js/api-client.js" defer></script>
+  <script src="/js/cpagrip-offers.js" defer></script>
+</head>
+<body>
+  <nav class="nav" aria-label="التنقل الرئيسي">
+    <a href="/">Weaver | نَسَّاج</a>
+    <a href="/app/community">المجتمع</a>
+  </nav>
+  <main class="offers-main">
+    <section class="hero" aria-labelledby="offers-heading">
+      <div class="icon" aria-hidden="true">💎</div>
+      <h1 id="offers-heading">العروض الخاصة</h1>
+      <p>خطط Weaver وخيارات الاستخدام المتاحة للمجتمع العالمي.</p>
+      <a class="cta" href="/app/analyze">ابدأ الآن</a>
+      <a class="cta secondary" href="/blog">استكشف المدونة</a>
+    </section>
+    <section class="cpagrip-section" id="cpagrip-offers" aria-labelledby="cpagrip-heading">
+      <h2 id="cpagrip-heading">عروض متاحة حسب موقعك</h2>
+      <p class="cpagrip-section-intro">تُحمَّل العروض بحسب موقعك بعد الضغط على الزر. قد يحصل الموقع على عمولة عند إكمال إجراء مؤهل عبر أحد الروابط.</p>
+      <p class="cpagrip-disclosure">العروض مقدمة من جهات خارجية وقد تتطلب تسجيلًا أو إكمال خطوات. راجع الشروط قبل المتابعة.</p>
+      <div class="cpagrip-offers" data-cpagrip-offers aria-live="polite">
+        <button class="cpagrip-load-button" type="button" data-cpagrip-load>اعرض العروض المناسبة لبلدك</button>
+        <p class="cpagrip-privacy-note" data-cpagrip-privacy>بالضغط، يرسل متصفحك طلبًا إلى CPAGrip مع بيانات تقنية مثل عنوان IP ونوع المتصفح لتحديد العروض المناسبة لموقعك.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
