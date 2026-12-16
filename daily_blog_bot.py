@@ -11,6 +11,7 @@ from datetime import datetime
 import json
 import random
 import logging
+from pathlib import Path
 
 # إعداد الـ logging
 logging.basicConfig(
@@ -281,7 +282,9 @@ class DailyBlogBot:
             
             # حفظ الملف
             filename = f"{slug}.html"
-            with open('/home/ubuntu/ai-dream-weaver/templates/' + filename, 'w', encoding='utf-8') as f:
+            templates_dir = Path(__file__).resolve().parent / 'templates'
+            templates_dir.mkdir(parents=True, exist_ok=True)
+            with open(templates_dir / filename, 'w', encoding='utf-8') as f:
                 f.write(html_content)
             
             logger.info(f"✅ تم إنشاء المقال: {filename}")
@@ -298,9 +301,9 @@ class DailyBlogBot:
     def update_blog_index(self, title, slug, description, date):
         """تحديث صفحة فهرس المدونة"""
         try:
-            blog_index_file = '/home/ubuntu/ai-dream-weaver/templates/blog.html'
+            blog_index_file = Path(__file__).resolve().parent / 'templates' / 'blog.html'
             
-            if not os.path.exists(blog_index_file):
+            if not blog_index_file.exists():
                 logger.warning("⚠️ ملف blog.html غير موجود")
                 return
             
