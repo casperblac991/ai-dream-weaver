@@ -10,10 +10,6 @@ on:
   schedule:
     # Run weekly at midnight on Sundays
     - cron: '0 0 * * 0'
-  push:
-    branches:
-      - main
-      - master
 
 jobs:
   run-sigil:
@@ -47,7 +43,6 @@ jobs:
           sigil run "$INPUT"
 
       - name: Create Pull Request if changes
-        if: github.event_name == 'workflow_dispatch'
         uses: peter-evans/create-pull-request@v7
         with:
           title: '🤖 Sigil Improvements'
