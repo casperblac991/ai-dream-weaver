@@ -291,10 +291,8 @@
         </div>
     </div>
     <div class="lang-btns">
-        <a href="/set-lang/ar" class="lb on">🇸🇦 عربي</a>
-        <a href="/set-lang/en" class="lb ">🇬🇧 EN</a>
-        <a href="/set-lang/fr" class="lb on">🇫🇷 FR</a>
-        <a href="/set-lang/zh" class="lb on">🇨🇳 ZH</a>
+        <button type="button" id="btn-ar" class="lb on" onclick="setLang('ar')">🇸🇦 عربي</button>
+        <button type="button" id="btn-en" class="lb" onclick="setLang('en')">🇬🇧 EN</button>
     </div>
         <a href="https://aidreamweaver.store/app/analyze" class="nav-cta" id="nav-cta">🔮 جرب المنصة</a>
     </div>
@@ -491,6 +489,7 @@ const T = {
 };
 
 function setLang(l) {
+    if (!T[l]) l = 'ar';
     const body = document.body;
     const html = document.documentElement;
     body.className = l;
