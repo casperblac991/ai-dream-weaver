@@ -27,16 +27,16 @@
 </head>
 <body>
 <main class="container">
-    <a class="back" href="/">← العودة للرئيسية</a>
-    <h1>🔮 فسّر حلمك</h1>
-    <p class="intro">اكتب ما تتذكره من حلمك، وسنساعدك على استكشاف دلالاته المحتملة.</p>
-    <label for="dream">وصف الحلم</label>
+    <a class="back" href="/" id="backLink">← العودة للرئيسية</a> <button type="button" id="langToggle" style="float:inline-end" onclick="toggleLang()">EN</button>
+    <h1 id="pageTitle">🔮 فسّر حلمك</h1>
+    <p class="intro" id="introText">اكتب ما تتذكره من حلمك، وسنساعدك على استكشاف دلالاته المحتملة.</p>
+    <label for="dream" id="dreamLabel">وصف الحلم</label>
     <textarea id="dream" maxlength="5000" placeholder="اكتب حلمك هنا..." required></textarea>
     <button id="analyzeBtn" type="button" onclick="analyzeDream()">حلل الحلم</button>
     <p id="loading" role="status" aria-live="polite" hidden>⏳ جاري التحليل...</p>
     <p id="error" role="alert" aria-live="assertive"></p>
     <section id="result" aria-live="polite" aria-label="نتيجة التحليل"></section>
-    <p class="disclaimer">هذه القراءة آلية وتأملية لأغراض الترفيه، ولا تمثل تشخيصاً نفسياً أو نصيحة طبية أو حكماً شرعياً. لا تشارك معلومات شخصية حساسة.</p>
+    <p class="disclaimer" id="disclaimerText">هذه القراءة آلية وتأملية لأغراض الترفيه، ولا تمثل تشخيصاً نفسياً أو نصيحة طبية أو حكماً شرعياً. لا تشارك معلومات شخصية حساسة.</p>
 </main>
 <script>
     const BACKEND_URL = 'https://ai-dream-weaver.onrender.com';
@@ -46,7 +46,7 @@
         const loading = document.getElementById('loading');
         const result = document.getElementById('result');
         const error = document.getElementById('error');
-        if (!dream) { error.textContent = 'رجاءً اكتب الحلم أولاً.'; return; }
+        if (!dream) { error.textContent = I18N[LANG].empty; return; }
         btn.disabled = true;
         loading.hidden = false;
         error.textContent = '';
@@ -56,7 +56,7 @@
             const response = await fetch(`${BACKEND_URL}/api/interpret`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ dream: dream, language: 'ar', style: 'islamic' })
+                body: JSON.stringify({ dream: dream, language: LANG, style: 'islamic' })
             });
             if (!response.ok) throw new Error(`Request failed (${response.status})`);
             const data = await response.json();
@@ -66,13 +66,42 @@
             result.textContent = interpretation;
             result.hidden = false;
         } catch (err) {
-            error.textContent = 'تعذر تحليل الحلم حالياً. تحقق من اتصالك وحاول مرة أخرى لاحقاً.';
+            error.textContent = I18N[LANG].failed;
             console.error(err);
         } finally {
             btn.disabled = false;
             loading.hidden = true;
         }
     }
+</script>
+
+<script>
+    const I18N = {
+      ar: {title:'تحليل الحلم | نَسَّاج', back:'← العودة للرئيسية', h1:'🔮 فسّر حلمك', intro:'اكتب ما تتذكره من حلمك، وسنساعدك على استكشاف دلالاته المحتملة.', label:'وصف الحلم', ph:'اكتب حلمك هنا...', btn:'حلل الحلم', loading:'⏳ جاري التحليل...', disclaimer:'هذه القراءة آلية وتأملية لأغراض الترفيه، ولا تمثل تشخيصاً نفسياً أو نصيحة طبية أو حكماً شرعياً. لا تشارك معلومات شخصية حساسة.', empty:'رجاءً اكتب الحلم أولاً.', failed:'تعذر تحليل الحلم حالياً. تحقق من اتصالك وحاول مرة أخرى لاحقاً.', toggle:'EN'},
+      en: {title:'Dream Analysis | Weaver', back:'← Back to home', h1:'🔮 Interpret Your Dream', intro:'Write what you remember from your dream and we will help you explore its possible meanings.', label:'Dream description', ph:'Write your dream here...', btn:'Analyze Dream', loading:'⏳ Analyzing...', disclaimer:'This automated reading is reflective and for entertainment only; it is not a psychological diagnosis, medical advice, or religious ruling. Do not share sensitive personal information.', empty:'Please write your dream first.', failed:'Could not analyze the dream right now. Check your connection and try again later.', toggle:'عربي'}
+    };
+    let LANG = 'ar';
+    try { LANG = localStorage.getItem('weaver_lang') || 'ar'; } catch(e) {}
+    if (!I18N[LANG]) LANG = 'ar';
+    function applyLang(l) {
+        LANG = l;
+        const t = I18N[l];
+        document.documentElement.lang = l;
+        document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+        document.title = t.title;
+        document.getElementById('backLink').textContent = t.back;
+        document.getElementById('pageTitle').textContent = t.h1;
+        document.getElementById('introText').textContent = t.intro;
+        document.getElementById('dreamLabel').textContent = t.label;
+        document.getElementById('dream').placeholder = t.ph;
+        document.getElementById('analyzeBtn').textContent = t.btn;
+        document.getElementById('loading').textContent = t.loading;
+        document.getElementById('disclaimerText').textContent = t.disclaimer;
+        document.getElementById('langToggle').textContent = t.toggle;
+        try { localStorage.setItem('weaver_lang', l); } catch(e) {}
+    }
+    function toggleLang() { applyLang(LANG === 'ar' ? 'en' : 'ar'); }
+    applyLang(LANG);
 </script>
 </body>
 </html>
