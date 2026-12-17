@@ -16,9 +16,9 @@ import schedule
 import time
 
 # ========== الإعدادات ==========
-OPENROUTER_KEY = os.environ.get('OPENROUTER_KEY', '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')
-UNSPLASH_KEY = os.environ.get('UNSPLASH_ACCESS_KEY', '-qrIVMvsuGYOP_1XajCXCGp6ne2vTWyKDmdoZ-R4BEM')
-TELEGRAM_TOKEN = os.environ.get('TELEGRAM_TOKEN', '8655964486:AAEALksQ0XWfrkuOfRt1yQkOyn6jUSptraE')
+OPENROUTER_KEY = os.environ.get('OPENROUTER_KEY', '')
+UNSPLASH_KEY = os.environ.get('UNSPLASH_ACCESS_KEY', '')
+TELEGRAM_TOKEN = os.environ.get('TELEGRAM_TOKEN', '')
 
 # قائمة الحضارات (كل يوم يشتغل على واحدة)
 CIVILIZATIONS = [
