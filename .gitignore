@@ -8,3 +8,11 @@ logs/
 node_modules/
 skills-lock.json
 weaver.db
+
+# secrets — never commit
+.env.*
+!.env.template
+!gitpilot/.env.template
+*.pem
+*.key
+credentials*.json
