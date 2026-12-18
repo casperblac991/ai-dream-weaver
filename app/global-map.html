@@ -1,2 +1,56 @@
-<!doctype html><html lang="ar" dir="rtl"><head>
-<script src="/js/api-client.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>خارطة الأحلام العالمية | نَسَّاج</title><style>body{margin:0;background:#07051a;color:#f4eaff;font-family:Arial,Tahoma,sans-serif}.nav,main{max-width:900px;margin:auto}.nav{padding:18px 20px;display:flex;justify-content:space-between}.nav a{color:#ffd166;text-decoration:none}main{padding:70px 20px;text-align:center}.hero{background:#17123a;border:1px solid #7445c5;border-radius:24px;padding:45px 25px}.icon{font-size:4rem}h1{color:#ffd166}p{color:#c9bddf;line-height:1.8}.cta{display:inline-block;margin:15px 8px;padding:12px 20px;border-radius:24px;background:#ffd166;color:#130b25;text-decoration:none;font-weight:bold}.secondary{background:#7445c5;color:#fff}</style></head><body><nav class="nav"><a href="/">Weaver | نَسَّاج</a><a href="/app/community.html">المجتمع</a></nav><main><section class="hero"><div class="icon">🌍</div><h1>خارطة الأحلام العالمية</h1><p>اكتشف كيف تتقاطع رموز الأحلام بين المجتمعات والثقافات.</p><a class="cta" href="/app/analyze.html">ابدأ الآن</a><a class="cta secondary" href="/blog.html">استكشف المدونة</a></section></main></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="تقاليد تفسير الأحلام في حضارات العالم."><title>خريطة أحلام الحضارات | نَسَّاج Weaver</title>
+<link rel="icon" href="/favicon.png"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Tajawal',Arial,sans-serif;background:#050210;color:#e2d9f3;min-height:100vh;line-height:1.8}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem 1.5rem;border-bottom:1px solid rgba(124,58,237,.4);background:rgba(5,2,16,.95);position:sticky;top:0;z-index:5}
+nav a{color:#e2d9f3;text-decoration:none;margin-inline-end:1rem}nav a:hover{color:#f0c060}.logo{font-weight:900;color:#f0c060;font-size:1.2rem}
+main{max-width:900px;margin:0 auto;padding:2rem 1.25rem 4rem}h1{color:#f0c060;margin-bottom:.75rem;font-size:clamp(1.7rem,4vw,2.4rem)}
+h2{color:#f0c060;margin:1.6rem 0 .6rem}.sub{color:rgba(226,217,243,.78);margin-bottom:1.5rem}
+.card{background:#110b22;border:1px solid #553c79;border-radius:16px;padding:1.25rem;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+button,.btn{border:0;border-radius:999px;padding:.75rem 1.4rem;background:#f0c060;color:#160e24;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary,.btn.secondary{background:#553c79;color:#fff}button:disabled{opacity:.55;cursor:wait}
+input,textarea,select{width:100%;padding:.9rem 1rem;border:1px solid #553c79;border-radius:12px;background:#110b22;color:#f4edff;font:inherit;margin:.4rem 0 1rem}
+textarea{min-height:160px;resize:vertical}.chip{display:inline-block;margin:.25rem;padding:.35rem .9rem;border:1px solid #7445c5;border-radius:999px;background:#17123a;color:#e2d9f3;cursor:pointer;font-size:.9rem}
+.chip:hover{border-color:#f0c060;color:#f0c060}.result{display:none;white-space:pre-wrap;background:#110b22;border:1px solid #7445c5;border-radius:16px;padding:1.25rem;margin-top:1.25rem}
+.muted{color:rgba(226,217,243,.7);font-size:.92rem}.err{color:#ffb4a8}.icon{font-size:2rem}
+footer{text-align:center;padding:2rem 1rem;color:rgba(226,217,243,.6);border-top:1px solid rgba(124,58,237,.3)}
+:focus-visible{outline:3px solid #f0c060;outline-offset:2px}</style></head><body>
+<nav><a class="logo" href="/">🌙 Weaver | نَسَّاج</a><div>
+<a href="/app/analyze.html" data-ar="فسّر حلمك" data-en="Interpret">فسّر حلمك</a>
+<a href="/app/cosmic-dictionary.html" data-ar="قاموس الرموز" data-en="Symbols">قاموس الرموز</a>
+<a href="/app/lucid-lab.html" data-ar="مختبر الأحلام" data-en="Lucid Lab">مختبر الأحلام</a>
+<a href="/blog.html" data-ar="المدونة" data-en="Blog">المدونة</a>
+<button type="button" id="langToggle" class="secondary" onclick="toggleLang()">EN</button></div></nav>
+<main><h1 data-ar="🗺️ خريطة أحلام الحضارات" data-en="🗺️ Global Dream Map">🗺️ خريطة أحلام الحضارات</h1>
+<p class="sub" data-ar="كيف فسّرت حضارات العالم الأحلام عبر التاريخ — من بردية مصر إلى تراث ابن سيرين. صفحة تعليمية، ليست بيانات حية." data-en="How world civilisations interpreted dreams through history — from Egypt's papyrus to Ibn Sirin. An educational page, not live data.">كيف فسّرت…</p>
+<div id="filters"></div><section id="grid" class="grid" style="margin-top:1.25rem"></section>
+<p style="margin-top:1.5rem"><a class="btn" href="/blog.html" data-ar="اقرأ تقارير الحضارات في المدونة" data-en="Read civilisation reports in the blog">اقرأ تقارير الحضارات</a></p></main>
+<footer>© 2026 Weaver | نَسَّاج — <span data-ar="قراءات تأملية للترفيه، ليست فتوى أو تشخيصاً." data-en="Reflective readings for entertainment, not a fatwa or diagnosis.">قراءات تأملية للترفيه، ليست فتوى أو تشخيصاً.</span></footer>
+<script>let LANG='ar';try{LANG=localStorage.getItem('weaver_lang')||'ar'}catch(e){}if(!['ar','en'].includes(LANG))LANG='ar';
+function applyLang(l){LANG=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+document.querySelectorAll('[data-ar]').forEach(el=>{el.innerHTML=el.dataset[l]});
+document.querySelectorAll('[data-ar-ph]').forEach(el=>{el.placeholder=l==='ar'?el.dataset.arPh:el.dataset.enPh});
+const b=document.getElementById('langToggle');if(b)b.textContent=l==='ar'?'EN':'عربي';
+try{localStorage.setItem('weaver_lang',l)}catch(e){}if(window.onLang)onLang(l);}
+function toggleLang(){applyLang(LANG==='ar'?'en':'ar')}
+document.addEventListener('DOMContentLoaded',()=>applyLang(LANG));</script><script>
+const R=[['🏺','مصر القديمة','Ancient Egypt','قديم','Ancient','بردية تشستر بيتي (نحو 1275 ق.م) أقدم دليل أحلام مكتوب؛ قسّمت الأحلام إلى حسنة وسيئة، ونام الناس في المعابد طلباً للشفاء والرؤيا.','The Chester Beatty Papyrus (c.1275 BC) is the oldest written dream manual; dreams were classed good or bad, and people slept in temples seeking healing visions.'],
+['🏛️','بلاد الرافدين','Mesopotamia','قديم','Ancient','ألواح بابل وآشور صنّفت رموز الأحلام، وأحلام الملك جلجامش في ملحمته من أشهر رؤى الأدب القديم.','Babylonian and Assyrian tablets catalogued dream symbols; King Gilgamesh\'s dreams are among ancient literature\'s most famous visions.'],
+['🏺','اليونان القديمة','Ancient Greece','قديم','Ancient','معابد أسكليبيوس للنوم العلاجي، ومورفيوس إله الأحلام، وأرسطو فسّر الأحلام نفسياً لا غيبياً.','Asklepieia temples for healing sleep, Morpheus god of dreams, and Aristotle explaining dreams psychologically.'],
+['🕌','التراث الإسلامي','Islamic Heritage','وسيط','Medieval','ابن سيرين (653–729م) أشهر مفسّري الأحلام؛ منهجه يربط الرمز بحال الرائي وسياقه، والرؤيا الصادقة جزء من النبوة في الحديث.','Ibn Sirin (653–729) is the most famous dream interpreter; his method ties the symbol to the dreamer\'s state and context.'],
+['🕉️','الهند','India','قديم','Ancient','الأوبانيشاد رأت الحلم عالماً موازياً للنفس، و«سفابنا شاسترا» كتبت رموز الأحلام ودلالاتها على الحظ والصحة.','The Upanishads saw dreams as a parallel world of the soul; Svapna Shastra catalogued dream omens.'],
+['🐉','الصين','China','قديم','Ancient','تشوانغ تزو تساءل: هل أنا رجل حلم أنه فراشة أم فراشة تحلم أنها رجل؟ والأحلام عندهم رسائل من الأرواح والأسلاف.','Zhuangzi asked: am I a man who dreamed he was a butterfly, or a butterfly dreaming it is a man? Dreams were messages from spirits and ancestors.'],
+['🌋','المايا والأزتيك','Maya & Aztec','وسيط','Medieval','اعتبروا الحلم سفراً للروح إلى عالم آخر، ودوّن الكهنة الرؤى لتوجيه قرارات الملوك والحروب.','Dreams were the soul travelling to another world; priests recorded visions to guide kings and wars.'],
+['🦘','سكان أستراليا الأصليون','Aboriginal Australia','قديم','Ancient','«زمن الحلم» (Dreamtime) أصل الخلق والقصص والقوانين — الحلم عندهم ذاكرة الكون نفسه.','The Dreamtime is the origin of creation, stories and law — dreaming as the memory of the universe itself.'],
+['⛩️','اليابان','Japan','وسيط','Medieval','«هاتسويومي» أول حلم في السنة الجديدة يتنبأ بحظ العام، وأشهر رموزه: فوجي، الصقر، الباذنجان.','Hatsuyume, the first dream of the New Year, foretells the year\'s luck; luckiest symbols: Fuji, a hawk, an eggplant.'],
+['⚔️','الشمال الإسكندنافي','Norse World','وسيط','Medieval','الملاحم الآيسلندية مليئة برؤى نذير قبل المعارك، واعتُبرت الأحلام رسائل من القدر (الوِرد).','Icelandic sagas are full of omen-dreams before battles; dreams were messages of fate (wyrd).']];
+let era='all';
+function renderFilters(){const eras=[['all','الكل','All'],['Ancient','الحضارات القديمة','Ancient'],['Medieval','العصور الوسطى','Medieval']];
+ document.getElementById('filters').innerHTML=eras.map(e=>'<span class="chip" onclick="era=\''+e[0]+'\';render()">'+(LANG==='ar'?e[1]:e[2])+'</span>').join('');}
+function render(){renderFilters();
+ const list=R.filter(r=>era==='all'||r[4]===era);
+ document.getElementById('grid').innerHTML=list.map(r=>'<article class="card"><div class="icon">'+r[0]+'</div><h2 style="margin:.3rem 0">'+(LANG==='ar'?r[1]:r[2])+'</h2><p class="muted">'+(LANG==='ar'?r[3]:r[4])+'</p><p>'+(LANG==='ar'?r[5]:r[6])+'</p></article>').join('');}
+window.onLang=render;render();
+</script></body></html>

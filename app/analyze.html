@@ -1,107 +1,72 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<script src="/js/api-client.js"></script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="شارك حلمك للحصول على قراءة تأملية بالذكاء الاصطناعي. التفسير للتأمل والترفيه وليس تشخيصاً أو فتوى دينية.">
-    <title>تحليل الحلم | نَسَّاج</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Tajawal', sans-serif; background: #050210; color: #e2d9f3; min-height: 100vh; padding: 2rem; }
-        .container { max-width: 760px; margin: 0 auto; }
-        .back { display: inline-block; margin-bottom: 2rem; color: #f0c060; text-decoration: none; }
-        h1 { margin-bottom: 1rem; color: #f0c060; }
-        .intro, .disclaimer { color: rgba(226,217,243,.78); line-height: 1.8; margin-bottom: 1.25rem; }
-        textarea { display: block; width: 100%; min-height: 190px; resize: vertical; padding: 1rem; border: 1px solid #553c79; border-radius: 12px; background: #110b22; color: #f4edff; font: inherit; line-height: 1.7; }
-        textarea:focus, button:focus-visible, a:focus-visible { outline: 3px solid #f0c060; outline-offset: 3px; }
-        button { margin: 1rem 0; border: 0; border-radius: 9px; padding: .8rem 1.3rem; background: #f0c060; color: #160e24; font: inherit; font-weight: 700; cursor: pointer; }
-        button:disabled { opacity: .6; cursor: wait; }
-        #loading, #error, #result { margin-top: 1rem; line-height: 1.8; }
-        #error { color: #ffb4a8; }
-        #result { display: none; padding: 1rem; border: 1px solid #553c79; border-radius: 12px; background: #110b22; white-space: pre-wrap; overflow-wrap: anywhere; }
-        .disclaimer { margin-top: 1rem; font-size: .9rem; }
-        @media (max-width: 520px) { body { padding: 1rem; } }
-    </style>
-</head>
-<body>
-<main class="container">
-    <a class="back" href="/" id="backLink">← العودة للرئيسية</a> <button type="button" id="langToggle" style="float:inline-end" onclick="toggleLang()">EN</button>
-    <h1 id="pageTitle">🔮 فسّر حلمك</h1>
-    <p class="intro" id="introText">اكتب ما تتذكره من حلمك، وسنساعدك على استكشاف دلالاته المحتملة.</p>
-    <label for="dream" id="dreamLabel">وصف الحلم</label>
-    <textarea id="dream" maxlength="5000" placeholder="اكتب حلمك هنا..." required></textarea>
-    <button id="analyzeBtn" type="button" onclick="analyzeDream()">حلل الحلم</button>
-    <p id="loading" role="status" aria-live="polite" hidden>⏳ جاري التحليل...</p>
-    <p id="error" role="alert" aria-live="assertive"></p>
-    <section id="result" aria-live="polite" aria-label="نتيجة التحليل"></section>
-    <p class="disclaimer" id="disclaimerText">هذه القراءة آلية وتأملية لأغراض الترفيه، ولا تمثل تشخيصاً نفسياً أو نصيحة طبية أو حكماً شرعياً. لا تشارك معلومات شخصية حساسة.</p>
-</main>
-<script>
-    const BACKEND_URL = 'https://ai-dream-weaver.onrender.com';
-    async function analyzeDream() {
-        const dream = document.getElementById('dream').value.trim();
-        const btn = document.getElementById('analyzeBtn');
-        const loading = document.getElementById('loading');
-        const result = document.getElementById('result');
-        const error = document.getElementById('error');
-        if (!dream) { error.textContent = I18N[LANG].empty; return; }
-        btn.disabled = true;
-        loading.hidden = false;
-        error.textContent = '';
-        result.hidden = true;
-        result.textContent = '';
-        try {
-            const response = await fetch(`${BACKEND_URL}/api/interpret`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ dream: dream, language: LANG, style: 'islamic' })
-            });
-            if (!response.ok) throw new Error(`Request failed (${response.status})`);
-            const data = await response.json();
-            if (data.error) throw new Error(data.error);
-            const interpretation = typeof data.interpretation === 'string' ? data.interpretation.trim() : '';
-            if (!interpretation) throw new Error('Empty interpretation');
-            result.textContent = interpretation;
-            result.hidden = false;
-        } catch (err) {
-            error.textContent = I18N[LANG].failed;
-            console.error(err);
-        } finally {
-            btn.disabled = false;
-            loading.hidden = true;
-        }
-    }
-</script>
-
-<script>
-    const I18N = {
-      ar: {title:'تحليل الحلم | نَسَّاج', back:'← العودة للرئيسية', h1:'🔮 فسّر حلمك', intro:'اكتب ما تتذكره من حلمك، وسنساعدك على استكشاف دلالاته المحتملة.', label:'وصف الحلم', ph:'اكتب حلمك هنا...', btn:'حلل الحلم', loading:'⏳ جاري التحليل...', disclaimer:'هذه القراءة آلية وتأملية لأغراض الترفيه، ولا تمثل تشخيصاً نفسياً أو نصيحة طبية أو حكماً شرعياً. لا تشارك معلومات شخصية حساسة.', empty:'رجاءً اكتب الحلم أولاً.', failed:'تعذر تحليل الحلم حالياً. تحقق من اتصالك وحاول مرة أخرى لاحقاً.', toggle:'EN'},
-      en: {title:'Dream Analysis | Weaver', back:'← Back to home', h1:'🔮 Interpret Your Dream', intro:'Write what you remember from your dream and we will help you explore its possible meanings.', label:'Dream description', ph:'Write your dream here...', btn:'Analyze Dream', loading:'⏳ Analyzing...', disclaimer:'This automated reading is reflective and for entertainment only; it is not a psychological diagnosis, medical advice, or religious ruling. Do not share sensitive personal information.', empty:'Please write your dream first.', failed:'Could not analyze the dream right now. Check your connection and try again later.', toggle:'عربي'}
-    };
-    let LANG = 'ar';
-    try { LANG = localStorage.getItem('weaver_lang') || 'ar'; } catch(e) {}
-    if (!I18N[LANG]) LANG = 'ar';
-    function applyLang(l) {
-        LANG = l;
-        const t = I18N[l];
-        document.documentElement.lang = l;
-        document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
-        document.title = t.title;
-        document.getElementById('backLink').textContent = t.back;
-        document.getElementById('pageTitle').textContent = t.h1;
-        document.getElementById('introText').textContent = t.intro;
-        document.getElementById('dreamLabel').textContent = t.label;
-        document.getElementById('dream').placeholder = t.ph;
-        document.getElementById('analyzeBtn').textContent = t.btn;
-        document.getElementById('loading').textContent = t.loading;
-        document.getElementById('disclaimerText').textContent = t.disclaimer;
-        document.getElementById('langToggle').textContent = t.toggle;
-        try { localStorage.setItem('weaver_lang', l); } catch(e) {}
-    }
-    function toggleLang() { applyLang(LANG === 'ar' ? 'en' : 'ar'); }
-    applyLang(LANG);
-</script>
-</body>
-</html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="فسّر حلمك فوراً بقاموس رموز التراث وعلم النفس، بالعربية والإنجليزية."><title>تحليل الحلم | نَسَّاج Weaver</title>
+<link rel="icon" href="/favicon.png"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Tajawal',Arial,sans-serif;background:#050210;color:#e2d9f3;min-height:100vh;line-height:1.8}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem 1.5rem;border-bottom:1px solid rgba(124,58,237,.4);background:rgba(5,2,16,.95);position:sticky;top:0;z-index:5}
+nav a{color:#e2d9f3;text-decoration:none;margin-inline-end:1rem}nav a:hover{color:#f0c060}.logo{font-weight:900;color:#f0c060;font-size:1.2rem}
+main{max-width:900px;margin:0 auto;padding:2rem 1.25rem 4rem}h1{color:#f0c060;margin-bottom:.75rem;font-size:clamp(1.7rem,4vw,2.4rem)}
+h2{color:#f0c060;margin:1.6rem 0 .6rem}.sub{color:rgba(226,217,243,.78);margin-bottom:1.5rem}
+.card{background:#110b22;border:1px solid #553c79;border-radius:16px;padding:1.25rem;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+button,.btn{border:0;border-radius:999px;padding:.75rem 1.4rem;background:#f0c060;color:#160e24;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary,.btn.secondary{background:#553c79;color:#fff}button:disabled{opacity:.55;cursor:wait}
+input,textarea,select{width:100%;padding:.9rem 1rem;border:1px solid #553c79;border-radius:12px;background:#110b22;color:#f4edff;font:inherit;margin:.4rem 0 1rem}
+textarea{min-height:160px;resize:vertical}.chip{display:inline-block;margin:.25rem;padding:.35rem .9rem;border:1px solid #7445c5;border-radius:999px;background:#17123a;color:#e2d9f3;cursor:pointer;font-size:.9rem}
+.chip:hover{border-color:#f0c060;color:#f0c060}.result{display:none;white-space:pre-wrap;background:#110b22;border:1px solid #7445c5;border-radius:16px;padding:1.25rem;margin-top:1.25rem}
+.muted{color:rgba(226,217,243,.7);font-size:.92rem}.err{color:#ffb4a8}.icon{font-size:2rem}
+footer{text-align:center;padding:2rem 1rem;color:rgba(226,217,243,.6);border-top:1px solid rgba(124,58,237,.3)}
+:focus-visible{outline:3px solid #f0c060;outline-offset:2px}</style><script src="/js/config.js"></script><script src="/js/dream-engine.js"></script></head><body>
+<nav><a class="logo" href="/">🌙 Weaver | نَسَّاج</a><div>
+<a href="/app/analyze.html" data-ar="فسّر حلمك" data-en="Interpret">فسّر حلمك</a>
+<a href="/app/cosmic-dictionary.html" data-ar="قاموس الرموز" data-en="Symbols">قاموس الرموز</a>
+<a href="/app/lucid-lab.html" data-ar="مختبر الأحلام" data-en="Lucid Lab">مختبر الأحلام</a>
+<a href="/blog.html" data-ar="المدونة" data-en="Blog">المدونة</a>
+<button type="button" id="langToggle" class="secondary" onclick="toggleLang()">EN</button></div></nav>
+<main><h1 data-ar="🔮 فسّر حلمك الآن" data-en="🔮 Interpret your dream now">🔮 فسّر حلمك الآن</h1>
+<p class="sub" data-ar="اكتب حلمك وستصلك قراءة فورية من قاموس رموز التراث وعلم النفس — تعمل مباشرة في متصفحك، بلا انتظار وبلا تسجيل." data-en="Write your dream and get an instant reading from traditional and psychological symbol dictionaries — right in your browser, no waiting, no sign-up.">اكتب حلمك وستصلك قراءة فورية…</p>
+<div id="examples"></div>
+<label for="dream" data-ar="وصف الحلم" data-en="Dream description">وصف الحلم</label>
+<textarea id="dream" maxlength="5000" data-ar-ph="مثال: رأيت أنني أطير فوق البحر ورأيت ثعباناً…" data-en-ph="Example: I was flying over the sea and saw a snake…" placeholder="اكتب حلمك هنا..."></textarea>
+<button id="analyzeBtn" type="button" onclick="analyzeDream()" data-ar="حلّل الحلم" data-en="Analyze dream">حلّل الحلم</button>
+<button type="button" class="secondary" onclick="copyResult()" data-ar="نسخ النتيجة" data-en="Copy result">نسخ النتيجة</button>
+<p id="error" class="err" role="alert"></p>
+<section id="result" class="result" aria-live="polite"></section>
+<div id="chips" style="margin-top:1rem"></div>
+<p class="muted" style="margin-top:1.5rem" data-ar="هذه قراءة آلية تأملية لأغراض الترفيه، ولا تمثل تشخيصاً نفسياً أو نصيحة طبية أو حكماً شرعياً. لا تشارك معلومات شخصية حساسة." data-en="This automated reading is reflective and for entertainment only; not a psychological diagnosis, medical advice, or religious ruling. Do not share sensitive personal information.">تنبيه</p></main>
+<footer>© 2026 Weaver | نَسَّاج — <span data-ar="قراءات تأملية للترفيه، ليست فتوى أو تشخيصاً." data-en="Reflective readings for entertainment, not a fatwa or diagnosis.">قراءات تأملية للترفيه، ليست فتوى أو تشخيصاً.</span></footer>
+<script>let LANG='ar';try{LANG=localStorage.getItem('weaver_lang')||'ar'}catch(e){}if(!['ar','en'].includes(LANG))LANG='ar';
+function applyLang(l){LANG=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+document.querySelectorAll('[data-ar]').forEach(el=>{el.innerHTML=el.dataset[l]});
+document.querySelectorAll('[data-ar-ph]').forEach(el=>{el.placeholder=l==='ar'?el.dataset.arPh:el.dataset.enPh});
+const b=document.getElementById('langToggle');if(b)b.textContent=l==='ar'?'EN':'عربي';
+try{localStorage.setItem('weaver_lang',l)}catch(e){}if(window.onLang)onLang(l);}
+function toggleLang(){applyLang(LANG==='ar'?'en':'ar')}
+document.addEventListener('DOMContentLoaded',()=>applyLang(LANG));</script><script>
+const EX={ar:['رأيت أنني أطير فوق البحر','حلمت بثعبان كبير في بيتي','رأيت مطراً غزيراً وباباً مفتوحاً','سقطت من مكان مرتفع واستيقظت'],
+en:['I was flying over the sea','I dreamed of a big snake in my house','Heavy rain and an open door','I fell from a high place and woke up']};
+function renderExamples(){document.getElementById('examples').innerHTML=EX[LANG].map(e=>'<span class="chip" onclick="useEx(this)">'+e+'</span>').join('');}
+function useEx(el){document.getElementById('dream').value=el.textContent;analyzeDream();}
+window.onLang=renderExamples;
+async function analyzeDream(){
+ const dream=document.getElementById('dream').value.trim(),err=document.getElementById('error'),
+ res=document.getElementById('result'),btn=document.getElementById('analyzeBtn');
+ err.textContent=''; if(!dream){err.textContent=LANG==='ar'?'رجاءً اكتب الحلم أولاً.':'Please write your dream first.';return;}
+ const local=window.WeaverDream.interpret(dream,LANG);
+ const cfg=window.WEAVER_CONFIG||{};
+ if(cfg.useBackend&&cfg.backendUrl){
+   btn.disabled=true;res.style.display='block';res.textContent=LANG==='ar'?'⏳ جاري التحليل…':'⏳ Analyzing…';
+   try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),cfg.backendTimeoutMs||6000);
+     const r=await fetch(cfg.backendUrl.replace(/\/+$/,'')+'/api/interpret',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dream:dream,language:LANG}),signal:ctl.signal});
+     clearTimeout(to);if(!r.ok)throw new Error(r.status);const d=await r.json();
+     if(!d.interpretation)throw new Error('empty');res.textContent=d.interpretation;
+   }catch(e){res.textContent=local.text;}
+   btn.disabled=false;
+ } else { res.textContent=local.text; res.style.display='block'; }
+ document.getElementById('chips').innerHTML=local.symbols.map(s=>'<a class="chip" href="/app/cosmic-dictionary.html?q='+encodeURIComponent(LANG==='ar'?s.ar:s.en)+'">'+s.icon+' '+(LANG==='ar'?s.ar:s.en)+'</a>').join('');
+ try{const j=JSON.parse(localStorage.getItem('weaver_journal')||'[]');j.unshift({date:new Date().toISOString().slice(0,10),dream:dream});localStorage.setItem('weaver_journal',JSON.stringify(j.slice(0,50)));}catch(e){}
+ res.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function copyResult(){const t=document.getElementById('result').textContent;if(t&&navigator.clipboard)navigator.clipboard.writeText(t);}
+renderExamples();
+</script></body></html>
