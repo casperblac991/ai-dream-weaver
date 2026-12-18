@@ -11,6 +11,9 @@ from datetime import datetime
 import json
 import random
 import logging
+import hashlib
+import re
+import unicodedata
 from pathlib import Path
 
 # إعداد الـ logging
@@ -158,8 +161,8 @@ class DailyBlogBot:
     def generate_article_with_ai(self, topic):
         """توليد مقال باستخدام AI"""
         if not self.client:
-            logger.warning("⚠️ Groq client غير متاح - استخدام محتوى احتياطي")
-            return self.generate_fallback_article(topic)
+            logger.warning("⚠️ Groq client غير متاح - تخطي النشر (لا ننشر قالباً احتياطياً مكرراً)")
+            return None
         
         try:
             logger.info(f"🤖 توليد مقال عن: {topic}")
@@ -191,8 +194,8 @@ class DailyBlogBot:
             return content
             
         except Exception as e:
-            logger.error(f"❌ فشل توليد المقال: {e}")
-            return self.generate_fallback_article(topic)
+            logger.error(f"❌ فشل توليد المقال: {e} - تخطي النشر بدل قالب مكرر")
+            return None
     
     def generate_fallback_article(self, topic):
         """توليد مقال احتياطي عند فشل AI"""
@@ -242,15 +245,87 @@ class DailyBlogBot:
 <p>تذكر أن تفسير الأحلام علم واسع، والتفسيرات تختلف باختلاف السياق والظروف. نسأل الله أن يرينا وإياكم في المنام ما يسرنا.</p>
 """
     
+
+    # ---- anti-duplicate / anti-placeholder guards (2026-12-18) ----
+    MIN_WORDS = 350
+    PLACEHOLDER_MARKERS = ("lorem ipsum", "placeholder", "todo", "قيد الإنشاء",
+                           "محتوى احتياطي", "يعتبر {topic}")
+
+    @staticmethod
+    def _normalize(text):
+        text = unicodedata.normalize("NFKC", str(text)).lower()
+        text = re.sub(r"[\u064b-\u0652\u0640]", "", text)  # Arabic diacritics/tatweel
+        return re.sub(r"[^\w\u0600-\u06ff]+", " ", text).strip()
+
+    def _published_corpus(self):
+        """Normalized titles/filenames/index text of everything already published."""
+        root = Path(__file__).resolve().parent
+        parts = []
+        for d in (root / "templates", root / "blog", root / "articles"):
+            if d.is_dir():
+                parts += [f.stem for f in d.glob("*.html")]
+        for name in ("templates/blog.html", "blog.html", "blog_index.json"):
+            f = root / name
+            if f.is_file():
+                try:
+                    parts.append(f.read_text(encoding="utf-8", errors="ignore"))
+                except OSError:
+                    pass
+        return self._normalize(" \n ".join(parts))
+
+    def _topic_already_published(self, topic, corpus):
+        return self._normalize(topic) in corpus
+
+    def _is_real_content(self, content):
+        if not content:
+            return False
+        plain = re.sub(r"<[^>]+>", " ", content)
+        words = plain.split()
+        if len(words) < self.MIN_WORDS:
+            logger.warning(f"⚠️ محتوى قصير ({len(words)} كلمة < {self.MIN_WORDS}) - تخطي النشر")
+            return False
+        if content.lower().count("<h2") < 3:
+            logger.warning("⚠️ محتوى بلا بنية مقال حقيقية (<3 عناوين h2) - تخطي النشر")
+            return False
+        low = plain.lower()
+        if any(m in low for m in self.PLACEHOLDER_MARKERS):
+            logger.warning("⚠️ محتوى يحمل علامات قالب/placeholder - تخطي النشر")
+            return False
+        # identical body already on disk under another date/title?
+        digest = hashlib.sha256(self._normalize(plain).encode("utf-8")).hexdigest()
+        root = Path(__file__).resolve().parent
+        for d in (root / "templates", root / "blog"):
+            if not d.is_dir():
+                continue
+            for f in d.glob("*.html"):
+                try:
+                    old = f.read_text(encoding="utf-8", errors="ignore")
+                except OSError:
+                    continue
+                old_plain = re.sub(r"<[^>]+>", " ", old)
+                if digest == hashlib.sha256(self._normalize(old_plain).encode("utf-8")).hexdigest():
+                    logger.warning(f"⚠️ نفس نص المقال منشور سابقاً في {f.name} - تخطي النشر")
+                    return False
+        return True
+
     def create_blog_post(self):
         """إنشاء مقال مدونة جديد"""
         try:
-            # اختيار موضوع عشوائي
-            topic = random.choice(self.topics)
+            # اختيار أول موضوع لم يُنشر من قبل (لا عشوائي: العشوائي من 15 موضوعاً
+            # كان يعيد نشر نفس العناوين كل يوم ويصنع بطاقات مكررة)
+            corpus = self._published_corpus()
+            fresh = [t for t in self.topics if not self._topic_already_published(t, corpus)]
+            if not fresh:
+                logger.info("⏭️ كل المواضيع منشورة سابقاً - تخطي النشر اليوم (أضف مواضيع جديدة لاستئناف النشر)")
+                return True
+            topic = fresh[0]
             logger.info(f"📌 الموضوع المختار: {topic}")
-            
-            # توليد المحتوى
+
+            # توليد المحتوى - بلا محتوى حقيقي لا ننشر شيئاً
             content = self.generate_article_with_ai(topic)
+            if not self._is_real_content(content):
+                logger.info("⏭️ لا محتوى حقيقي كافٍ - تخطي النشر اليوم بدل مقال قالب مكرر")
+                return True
             
             # إنشاء البيانات الوصفية
             date = datetime.now()
@@ -283,6 +358,9 @@ class DailyBlogBot:
             # حفظ الملف
             filename = f"{slug}.html"
             templates_dir = Path(__file__).resolve().parent / 'templates'
+            if (templates_dir / filename).exists():
+                logger.info(f"⏭️ {filename} موجود سابقاً - تخطي النشر")
+                return True
             templates_dir.mkdir(parents=True, exist_ok=True)
             with open(templates_dir / filename, 'w', encoding='utf-8') as f:
                 f.write(html_content)
@@ -310,6 +388,10 @@ class DailyBlogBot:
             # قراءة المحتوى الحالي
             with open(blog_index_file, 'r', encoding='utf-8') as f:
                 content = f.read()
+
+            if f'href="{slug}.html"' in content:
+                logger.info("⏭️ بطاقة المقال موجودة في الفهرس - لا تكرار")
+                return
             
             # إنشاء بطاقة المقال الجديد
             new_card = f"""
@@ -319,14 +401,6 @@ class DailyBlogBot:
             <p>{description}</p>
             <div class="article-meta">📅 {date.strftime("%Y-%m-%d")} • 5 min read</div>
             <a href="{slug}.html" class="read-more">اقرأ المزيد →</a>
-        </article>
-        <article class="blog-card">
-            <div class="blog-card-header">
-                <h3><a href="{slug}.html">{title}</a></h3>
-                <span class="date">📅 {date.strftime('%Y-%m-%d')}</span>
-            </div>
-            <p>{description}</p>
-            <a href="{slug}.html" class="read-more">اقرأ المزيد ←</a>
         </article>
 """
             

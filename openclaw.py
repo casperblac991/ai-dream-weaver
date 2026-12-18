@@ -426,7 +426,34 @@ class OpenClawAgent:
         """إنشاء مقالة مدونة"""
         logger.info("📝 Generating blog post...")
         
-        topic = random.choice(self.knowledge.DREAM_TOPICS)
+        # Anti-duplicate / anti-placeholder guard (2026-12-18): only 5 static
+        # topics existed and random.choice re-published them 3x/day under new
+        # dates (~493 duplicate placeholder cards). Publish a topic only if it
+        # is not already on disk AND its body is a real article (>=100 words).
+        import re as _re
+        def _norm(x):
+            return _re.sub(r"[^\w\u0600-\u06ff]+", " ", str(x).lower()).strip()
+        existing = set()
+        for _d in (self.config.ARTICLES_DIR, self.config.BLOG_DIR):
+            try:
+                existing.update(_norm(f.stem) for f in _d.glob("*.html"))
+            except OSError:
+                pass
+        topic = None
+        for cand in self.knowledge.DREAM_TOPICS:
+            frag_ar, frag_en = _norm(cand["name_ar"][:25]), _norm(cand["name_en"][:25])
+            if any(frag_ar in e or frag_en in e for e in existing):
+                continue
+            if len(cand.get("content_ar", "").split()) < 100 or \
+               len(cand.get("content_en", "").split()) < 100:
+                logger.info(f"⏭️ Skipping short/placeholder topic: {cand['name_en']}")
+                continue
+            topic = cand
+            break
+        if topic is None:
+            logger.info("⏭️ No fresh real topic to publish - skipping (add new topics to resume)")
+            return {"success": False, "skipped": True,
+                    "reason": "all topics already published or too short"}
         date = datetime.now()
         date_str = date.strftime("%Y%m%d")
         date_display = date.strftime("%b %d, %Y")
