@@ -1,0 +1,126 @@
+/* Weaver customer assistant: asks the shared AI assistant endpoint
+   (MindWeave server, site=weaver) and always answers with a local
+   fallback if the network or AI provider is unavailable. */
+(() => {
+  'use strict';
+  if (window.__weaverAssistantLoaded) return;
+  window.__weaverAssistantLoaded = true;
+
+  const ar = (document.documentElement.lang || 'ar').startsWith('ar');
+  const text = ar
+    ? { title: 'مساعد Weaver', subtitle: 'اسأل عن حلمك أو العروض والأسعار — أو أي سؤال.', placeholder: 'اكتب سؤالك أو حلمك…', send: 'إرسال', greeting: 'مرحباً بك في Weaver 🌙 اسألني عن حلمك، أو عن العروض: تفسير مختصر مجاني، تقرير كامل PDF بـ4.99 €، أو باقة 5 تقارير بـ14.99 €.', loading: 'جارٍ التفكير…', open: 'مساعد Weaver', close: 'إغلاق',
+        chips: ['شنو العروض والأسعار؟', 'حلمت أني أطير، شنو معناه؟', 'كيفاش نطلب التقرير الكامل؟'] }
+    : { title: 'Weaver Assistant', subtitle: 'Ask about your dream, offers and prices — or anything.', placeholder: 'Write your question or dream…', send: 'Send', greeting: 'Welcome to Weaver 🌙 Ask about your dream, or our offers: free short interpretation, full PDF report 4.99 EUR, or 5 reports for 14.99 EUR.', loading: 'Thinking…', open: 'Weaver Assistant', close: 'Close',
+        chips: ['What are the offers and prices?', 'I dreamed I was flying, what does it mean?', 'How do I order the full report?'] };
+
+  function localAnswer(q) {
+    const s = String(q || '').toLowerCase();
+    if (/عرض|عروض|سعر|أسعار|شراء|دفع|paypal|واتساب|offer|price|buy|pay|order|طلب/.test(s)) {
+      return ar
+        ? 'عروض Weaver واضحة: التفسير المختصر مجاني (/app/analyze). التقرير الكامل PDF لحلم واحد بـ4.99 €، وباقة 5 تقارير خلال الشهر بـ14.99 €. الطلب من أزرار PayPal أو واتساب في قسم العروض بالصفحة الرئيسية، والتسليم مستهدف خلال ساعة تقريباً بعد استلام نص الحلم. عروض الشركاء في /app/offers خارجية وقد تدفع عمولة للموقع، راجع شروطها أولاً.'
+        : 'Weaver offers: short interpretation is free (/app/analyze). A full PDF report is 4.99 EUR for one dream or 14.99 EUR for 5 reports in a month, via the PayPal or WhatsApp buttons in the homepage offers section; delivery is aimed within about an hour after we receive your dream text. Partner offers at /app/offers are third-party and may pay the site a commission; check their terms first.';
+    }
+    if (/حلم|رؤيا|منام|تفسير|dream|أطير|طيران|flying/.test(s)) {
+      return ar
+        ? 'اكتب حلمك بتفاصيله (من كان فيه؟ ما شعورك؟ كيف انتهى؟) وسأساعدك على قراءة رموزه بهدوء. التفسير المختصر مجاني في /app/analyze، ولتقرير كامل PDF اطلبه من قسم العروض. تذكير: التفسير للتأمل والترفيه، ليس تنبؤاً ولا نصيحة طبية أو مالية.'
+        : 'Tell me your dream in detail (who was in it, how you felt, how it ended) and I will help read its symbols calmly. Short interpretation is free at /app/analyze; a full PDF report is in the offers section. Interpretation is for reflection and entertainment, not prediction or medical/financial advice.';
+    }
+    if (/سلام|مرحب|hello|hi\b/.test(s)) return text.greeting;
+    return ar
+      ? 'أقدر أساعدك في Weaver: تفسير مختصر مجاني (/app/analyze)، تقرير كامل PDF بـ4.99 € أو باقة 5 بـ14.99 € من قسم العروض، ومدونة الأحلام (/blog.html). اكتب حلمك أو سؤالك وسأجيبك.'
+      : 'I can help on Weaver: free short interpretation (/app/analyze), a full PDF report for 4.99 EUR or 5 for 14.99 EUR in the offers section, and the dream blog (/blog.html). Write your dream or question and I will answer.';
+  }
+
+  const style = document.createElement('style');
+  style.textContent = `
+    .wv-ai-toggle{position:fixed;z-index:9998;bottom:22px;inset-inline-end:22px;width:58px;height:58px;border:0;border-radius:50%;background:linear-gradient(135deg,#ec4899,#7c3aed);color:#fff;box-shadow:0 14px 34px rgba(124,58,237,.35);font-size:24px;cursor:pointer}
+    .wv-ai-panel{position:fixed;z-index:9999;bottom:92px;inset-inline-end:22px;width:min(390px,calc(100vw - 28px));height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;overflow:hidden;background:#120826;color:#f5efff;border:1px solid rgba(236,72,153,.4);border-radius:20px;box-shadow:0 24px 64px rgba(0,0,0,.5);font-family:inherit;text-align:start}
+    .wv-ai-panel.is-open{display:flex}.wv-ai-head{display:flex;gap:10px;padding:16px;background:linear-gradient(135deg,rgba(236,72,153,.2),rgba(124,58,237,.25));border-bottom:1px solid rgba(236,72,153,.3)}
+    .wv-ai-title{font-weight:900;font-size:15px}.wv-ai-subtitle{margin-top:2px;color:#cdbcf5;font-size:11px;line-height:1.45}
+    .wv-ai-close{margin-inline-start:auto;width:29px;height:29px;border:1px solid rgba(255,255,255,.3);border-radius:8px;background:transparent;color:#fff;cursor:pointer}
+    .wv-ai-messages{display:flex;flex:1;flex-direction:column;gap:10px;overflow:auto;padding:14px}
+    .wv-ai-message{max-width:86%;padding:10px 12px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.65}
+    .wv-ai-message.assistant{align-self:flex-start;background:#1e1140;border:1px solid rgba(236,72,153,.25)}
+    .wv-ai-message.user{align-self:flex-end;background:#ec4899;color:#fff}
+    .wv-ai-message.status{align-self:center;background:rgba(255,190,75,.12);color:#ffe4ab;font-size:12px}
+    .wv-ai-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 0;background:#0d0620}
+    .wv-ai-chip{border:1px solid rgba(236,72,153,.5);background:rgba(236,72,153,.1);color:#f5efff;border-radius:999px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
+    .wv-ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(236,72,153,.3);background:#0d0620}
+    .wv-ai-input{min-width:0;flex:1;padding:10px 11px;border:1px solid rgba(236,72,153,.4);border-radius:10px;background:#1a0f38;color:#fff;font:inherit;font-size:13px;outline:none}
+    .wv-ai-send{padding:9px 12px;border:0;border-radius:10px;background:#ec4899;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+    .wv-ai-send:disabled,.wv-ai-input:disabled{opacity:.58;cursor:not-allowed}
+    @media(max-width:520px){.wv-ai-toggle{bottom:16px;inset-inline-end:16px}.wv-ai-panel{bottom:82px;inset-inline-end:14px}}`;
+  document.head.appendChild(style);
+
+  const toggle = document.createElement('button');
+  toggle.className = 'wv-ai-toggle'; toggle.type = 'button';
+  toggle.setAttribute('aria-label', text.open); toggle.textContent = '🌙';
+
+  const panel = document.createElement('section');
+  panel.className = 'wv-ai-panel'; panel.setAttribute('aria-label', text.title);
+  panel.innerHTML = `
+    <div class="wv-ai-head"><div><div class="wv-ai-title"></div><div class="wv-ai-subtitle"></div></div>
+    <button class="wv-ai-close" type="button" aria-label="${text.close}">×</button></div>
+    <div class="wv-ai-messages" aria-live="polite"></div>
+    <div class="wv-ai-chips">${text.chips.map((q) => `<button class="wv-ai-chip" type="button">${q}</button>`).join('')}</div>
+    <form class="wv-ai-form"><input class="wv-ai-input" maxlength="1400" autocomplete="off"><button class="wv-ai-send" type="submit"></button></form>`;
+  panel.querySelector('.wv-ai-title').textContent = text.title;
+  panel.querySelector('.wv-ai-subtitle').textContent = text.subtitle;
+  panel.querySelector('.wv-ai-input').placeholder = text.placeholder;
+  panel.querySelector('.wv-ai-send').textContent = text.send;
+  document.body.append(panel, toggle);
+
+  const messages = panel.querySelector('.wv-ai-messages');
+  const form = panel.querySelector('.wv-ai-form');
+  const input = panel.querySelector('.wv-ai-input');
+  const send = panel.querySelector('.wv-ai-send');
+  let history = [];
+  try { history = JSON.parse(localStorage.getItem('weaver-ai-chat-v1') || '[]').slice(-12); } catch { history = []; }
+
+  function addMessage(role, content, extra = '') {
+    const el = document.createElement('div');
+    el.className = `wv-ai-message ${role}${extra ? ` ${extra}` : ''}`;
+    el.textContent = content;
+    messages.appendChild(el);
+    messages.scrollTop = messages.scrollHeight;
+    return el;
+  }
+  if (!history.length) addMessage('assistant', text.greeting);
+  else history.forEach((m) => addMessage(m.role, m.content));
+
+  toggle.addEventListener('click', () => { panel.classList.toggle('is-open'); if (panel.classList.contains('is-open')) input.focus(); });
+  panel.querySelector('.wv-ai-close').addEventListener('click', () => panel.classList.remove('is-open'));
+  panel.querySelectorAll('.wv-ai-chip').forEach((chip) => chip.addEventListener('click', () => { input.value = chip.textContent; form.requestSubmit(); }));
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const question = input.value.trim();
+    if (!question) return;
+    input.value = '';
+    addMessage('user', question);
+    const prior = history.slice(-6);
+    history.push({ role: 'user', content: question });
+    input.disabled = send.disabled = true;
+    const pending = addMessage('assistant', text.loading, 'status');
+    let answer;
+    try {
+      const response = await fetch('https://mindweave.store/api/assistant', {
+        method: 'POST',
+        signal: AbortSignal.timeout(20000),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: question, language: ar ? 'ar' : 'en', site: 'weaver', history: prior }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.answer) throw new Error('unavailable');
+      answer = data.answer;
+    } catch {
+      answer = localAnswer(question);
+    }
+    pending.remove();
+    history.push({ role: 'assistant', content: answer });
+    try { localStorage.setItem('weaver-ai-chat-v1', JSON.stringify(history.slice(-12))); } catch { /* optional */ }
+    addMessage('assistant', answer);
+    input.disabled = send.disabled = false;
+    input.focus();
+  });
+})();
