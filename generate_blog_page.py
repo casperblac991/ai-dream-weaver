@@ -21,10 +21,18 @@ def extract_date(filename: str, content: str) -> str:
     return match.group(0) if match else ""
 
 
+PLACEHOLDER_MARKERS = ("سيتم تحديثه قريباً", "lorem ipsum", "placeholder", "قيد الإنشاء")
+
+def is_stub(content: str) -> bool:
+    plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", content)).strip()
+    return any(marker in plain.lower() for marker in PLACEHOLDER_MARKERS) or len(plain.split()) < 120
+
 def collect(directory: Path, prefix: str, category: str):
     entries = []
     for path in directory.glob("*.html"):
         content = path.read_text(encoding="utf-8", errors="ignore")
+        if is_stub(content):
+            continue
         entries.append({
             "title": extract_title(content, path.stem.replace("-", " ")),
             "url": f"{prefix}/{path.name}",
