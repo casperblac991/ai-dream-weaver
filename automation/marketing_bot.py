@@ -69,7 +69,7 @@ def generate_post_with_ai(template_type: str, context: dict = {}) -> str:
             "https://api.groq.com/openai/v1/chat/completions",
             headers={"Authorization": f"Bearer {GROQ_API_KEY}"},
             json={
-                "model": "llama3-70b-8192",
+                "model": "openai/gpt-oss-20b",
                 "messages": [
                     {"role": "system", "content": "أنت خبير تسويق رقمي. اكتب منشورات قصيرة وجذابة بالعربية مع إيموجي وهاشتاقات."},
                     {"role": "user", "content": prompts.get(template_type, prompts["promotion"])}

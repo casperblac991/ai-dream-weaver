@@ -58,7 +58,7 @@ def generate_article(topic_ar, max_words=600):
             "https://api.groq.com/openai/v1/chat/completions",
             headers={"Authorization": f"Bearer {GROQ_API_KEY}"},
             json={
-                "model": "llama3-70b-8192",
+                "model": "openai/gpt-oss-20b",
                 "messages": [
                     {"role": "system", "content": "أنت كاتب متخصص في تفسير الأحلام. اكتب مقالاً شيقاً ومنظماً بالعربية."},
                     {"role": "user", "content": f"اكتب مقالاً عن '{topic_ar}'، بالعربية الفصحى. اجعله حوالي {max_words} كلمة، منظم بعناوين فرعية."}

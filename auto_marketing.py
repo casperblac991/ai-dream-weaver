@@ -46,7 +46,7 @@ def generate_content(topic):
             "https://api.groq.com/openai/v1/chat/completions",
             headers={"Authorization": f"Bearer {GROQ_API_KEY}"},
             json={
-                "model": "llama3-70b-8192",
+                "model": "openai/gpt-oss-20b",
                 "messages": [
                     {"role": "system", "content": "أنت مساعد تسويق متخصص. اكتب منشوراً قصيراً وجذاباً بالعربية لمنصة تفسير الأحلام Weaver. اجعله لا يزيد عن 280 حرفاً."},
                     {"role": "user", "content": f"اكتب منشوراً عن: {topic}"}

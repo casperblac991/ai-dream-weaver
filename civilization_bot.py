@@ -144,7 +144,7 @@ class CivilizationReportBot:
         """
         
         data = {
-            "model": "deepseek/deepseek-chat:free",  # نموذج مجاني
+            "model": "openai/gpt-oss-120b:free",  # نموذج مجاني
             "messages": [
                 {"role": "system", "content": "أنت مؤرخ متخصص في حضارات العالم القديم وطقوس تفسير الأحلام. لديك موسوعة ضخمة من المعلومات."},
                 {"role": "user", "content": prompt}
