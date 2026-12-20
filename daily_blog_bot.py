@@ -7,7 +7,7 @@
 
 import os
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 import json
 import random
 import logging
@@ -99,21 +99,24 @@ class DailyBlogBot:
     <meta property="og:title" content="{title}">
     <meta property="og:description" content="{description}">
     <meta property="og:type" content="article">
-    <meta property="og:url" content="https://aidreamweaver.store/{slug}">
-    
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/blog.css">
+    <meta property="og:url" content="https://aidreamweaver.store/templates/{slug}.html">
+    <meta property="og:image" content="https://aidreamweaver.store/og-image.jpg">
+    <meta property="article:published_time" content="{published_iso}">
+    <meta name="author" content="Weaver NEO MindWeave">
+    <link rel="canonical" href="https://aidreamweaver.store/templates/{slug}.html">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/article-template.css">
 </head>
 <body>
     <header>
         <nav>
             <div class="container">
-                <a href="index.html" class="logo">🌙 نَسَّاج الأحلام</a>
+                <a href="/index.html" class="logo">🌙 نَسَّاج الأحلام</a>
                 <ul class="nav-links">
-                    <li><a href="index.html">الرئيسية</a></li>
-                    <li><a href="blog.html">المدونة</a></li>
-                    <li><a href="dream.html">تفسير حلمك</a></li>
-                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="/index.html">الرئيسية</a></li>
+                    <li><a href="/blog.html">المدونة</a></li>
+                    <li><a href="/app/analyze.html">تفسير حلمك</a></li>
+                    <li><a href="/about.html">من نحن</a></li>
                 </ul>
             </div>
         </nav>
@@ -123,9 +126,10 @@ class DailyBlogBot:
         <article class="container">
             <header class="article-header">
                 <h1>{title}</h1>
+                <img class="wv-hero" src="/og-image.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/og-image.jpg'">
                 <div class="article-meta">
-                    <span class="date">📅 {date}</span>
-                    <span class="author">✍️ فريق نَسَّاج الأحلام</span>
+                    <span class="date">📅 <time datetime="{published_iso}">{date} {time} UTC</time></span>
+                    <span class="author">✍️ Weaver NEO MindWeave</span>
                     <span class="reading-time">⏱️ {reading_time} دقائق قراءة</span>
                 </div>
             </header>
@@ -139,6 +143,8 @@ class DailyBlogBot:
                     {tags}
                 </div>
                 
+                <div class="wv-related"><h3>مقالات ذات صلة</h3><ul><li><a href="/blog.html">المدونة</a></li></ul></div>
+                <div class="wv-cta"><a href="/app/analyze.html">فسّر حلمك الآن على Weaver</a></div>
                 <div class="share-buttons">
                     <h3>شارك المقال:</h3>
                     <button onclick="shareOnTwitter()">🐦 تويتر</button>
@@ -155,7 +161,7 @@ class DailyBlogBot:
         </div>
     </footer>
 
-    <script src="js/main.js"></script>
+    <script src="/js/article-template.js" defer></script>
 </body>
 </html>"""
     
@@ -341,7 +347,7 @@ class DailyBlogBot:
                 return True
             
             # إنشاء البيانات الوصفية
-            date = datetime.now()
+            date = datetime.now(timezone.utc)
             slug = f"{date.strftime('%Y-%m-%d')}-{topic.replace(' ', '-')}"
             
             # حساب وقت القراءة (متوسط 200 كلمة/دقيقة)
@@ -363,6 +369,8 @@ class DailyBlogBot:
                 keywords=keywords,
                 slug=slug,
                 date=date.strftime('%Y-%m-%d'),
+                time=date.strftime('%H:%M'),
+                published_iso=date.isoformat(),
                 reading_time=reading_time,
                 content=content,
                 tags=tags_html
