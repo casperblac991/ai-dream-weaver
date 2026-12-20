@@ -161,8 +161,15 @@ class DailyBlogBot:
     
     def generate_article_with_ai(self, topic):
         """توليد مقال باستخدام AI"""
-        if not self.client:
-            logger.warning("⚠️ Groq client غير متاح - تخطي النشر (لا ننشر قالباً احتياطياً مكرراً)")
+        providers = [
+            ("Groq", os.environ.get("GROQ_API_KEY", ""), "https://api.groq.com/openai/v1/chat/completions", os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")),
+            ("NVIDIA", os.environ.get("NVIDIA_API_KEY", ""), "https://integrate.api.nvidia.com/v1/chat/completions", os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning")),
+            ("OpenRouter", os.environ.get("OPENROUTER_API_KEY", "") or os.environ.get("OPENROUTER_KEY", ""), "https://openrouter.ai/api/v1/chat/completions", os.environ.get("OPENROUTER_MODEL", "openai/gpt-oss-120b:free")),
+            ("OpenAI", self.openai_api_key, "https://api.openai.com/v1/chat/completions", os.environ.get("OPENAI_MODEL", "gpt-4o-mini")),
+        ]
+        providers = [x for x in providers if x[1]]
+        if not providers:
+            logger.warning("⚠️ لا مفتاح AI متاح - تخطي النشر (لا ننشر قالباً احتياطياً مكرراً)")
             return None
         
         try:
@@ -180,17 +187,22 @@ class DailyBlogBot:
 استخدم تنسيق HTML مع عناوين <h2> و <h3> وفقرات <p>.
 اجعل المحتوى غنياً بالمعلومات ومفيداً للقارئ."""
 
-            response = self.client.chat.completions.create(
-                model="llama-3.3-70b-versatile",
-                messages=[
-                    {"role": "system", "content": "أنت خبير في تفسير الأحلام وكتابة المحتوى العربي."},
-                    {"role": "user", "content": prompt}
-                ],
-                temperature=0.8,
-                max_tokens=2000
-            )
-            
-            content = response.choices[0].message.content
+            content = None
+            for name, key, url, model in providers:
+                try:
+                    r = requests.post(url, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                        json={"model": model, "messages": [
+                            {"role": "system", "content": "أنت خبير في تفسير الأحلام وكتابة المحتوى العربي."},
+                            {"role": "user", "content": prompt}], "temperature": 0.8, "max_tokens": 2000}, timeout=90)
+                    if r.status_code == 200:
+                        content = r.json()["choices"][0]["message"]["content"]
+                        logger.info(f"✅ مزود AI: {name} / {model}")
+                        break
+                    logger.warning(f"⚠️ {name} HTTP {r.status_code}")
+                except Exception as exc:
+                    logger.warning(f"⚠️ {name} failed: {exc}")
+            if not content:
+                return None
             logger.info(f"✅ تم توليد المقال بنجاح ({len(content)} حرف)")
             return content
             

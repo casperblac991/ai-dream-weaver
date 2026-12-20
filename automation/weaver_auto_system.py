@@ -7,8 +7,6 @@ Weaver Auto System - نظام الأتمتة الشامل (نسخة مستقرة
 import os
 import sys
 import random
-import re
-import html as html_lib
 import requests
 import schedule
 import time
@@ -34,16 +32,6 @@ BLOG_TOPICS = [
     {"title": "الإمام ابن سيرين وفن تفسير الأحلام", "cat": "التراث الإسلامي", "tags": "ابن سيرين,تفسير"},
     {"title": "رؤية النبي ﷺ في المنام", "cat": "التراث الإسلامي", "tags": "النبي,رؤيا"},
     {"title": "الثعبان في المنام", "cat": "رموز الأحلام", "tags": "ثعبان,رموز"},
-    {"title": "الماء الصافي في المنام", "cat": "رموز الأحلام", "tags": "ماء,رموز"},
-    {"title": "الطيران في المنام", "cat": "رموز الأحلام", "tags": "طيران,حرية"},
-    {"title": "سقوط الأسنان في المنام", "cat": "رموز الأحلام", "tags": "أسنان,قلق"},
-    {"title": "الباب المغلق في المنام", "cat": "رموز الأحلام", "tags": "باب,فرص"},
-    {"title": "المطر في المنام", "cat": "رموز الأحلام", "tags": "مطر,خير"},
-    {"title": "البيت القديم في المنام", "cat": "رموز الأحلام", "tags": "بيت,ذكريات"},
-    {"title": "الامتحان في المنام", "cat": "رموز الأحلام", "tags": "امتحان,قلق"},
-    {"title": "البحر الهادئ في المنام", "cat": "رموز الأحلام", "tags": "بحر,هدوء"},
-    {"title": "المفتاح في المنام", "cat": "رموز الأحلام", "tags": "مفتاح,حل"},
-    {"title": "المرآة في المنام", "cat": "رموز الأحلام", "tags": "مرآة,ذات"},
 ]
 
 MARKETING_TOPICS = ["فسّر حلمك بالذكاء الاصطناعي", "جرّب تفسير الأحلام مجاناً"]
@@ -59,7 +47,7 @@ def generate_with_groq(prompt, system="", max_tokens=1500):
         response = requests.post(
             "https://api.groq.com/openai/v1/chat/completions",
             headers={"Authorization": f"Bearer {GROQ_API_KEY}"},
-            json={"model": "llama-3.3-70b-versatile", "messages": messages, "temperature": 0.7, "max_tokens": max_tokens},
+            json={"model": "openai/gpt-oss-20b", "messages": messages, "temperature": 0.7, "max_tokens": max_tokens},
             timeout=60
         )
         if response.status_code == 200:
@@ -91,9 +79,6 @@ def update_main_blog_page(article_info):
         print(f"⚠️ خطأ قراءة blog.html: {e}")
         return
 
-    if soup.find("a", href=article_info["url"]):
-        print("⏭️ بطاقة المقال موجودة سابقاً - لا تكرار")
-        return
     container = soup.find("div", class_="blog-posts") or soup.find("div", id="blog-posts") or soup.find("main")
     if not container:
         print("⚠️ لم يتم العثور على حاوية المقالات")
@@ -132,8 +117,7 @@ def save_blog_as_html(title, content, topic):
     blog_dir.mkdir(exist_ok=True)
     slug = title.replace(" ", "-").replace("،", "").replace("؟", "")[:50]
     filename = f"{slug}-{date.today().strftime('%Y%m%d')}.html"
-    plain_content = re.sub(r"<[^>]+>", " ", content)
-    plain_content = re.sub(r"\s+", " ", html_lib.unescape(plain_content)).strip()
+    plain_content = content.replace("<br>", " ").replace("\n", " ").replace("  ", " ")
     summary = plain_content[:200].strip()
     
     # Get related posts for the article
@@ -155,8 +139,7 @@ def save_blog_as_html(title, content, topic):
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{title} | مدونة حالم</title>
-    <meta name="description" content="{html_lib.escape(summary[:150], quote=True)}">
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KEHTRWRYB"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-0KEHTRWRYB');</script>
+    <meta name="description" content="{summary[:150]}">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <style>
         :root {{
@@ -365,41 +348,9 @@ def save_blog_as_html(title, content, topic):
         "image": None
     })
 
-PLACEHOLDER_MARKERS = ("سيتم تحديثه قريباً", "lorem ipsum", "placeholder", "قيد الإنشاء")
-
-def _plain_text(content):
-    return re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", content or ""))).strip()
-
-def _is_real_content(content):
-    plain = _plain_text(content)
-    if len(plain.split()) < 350:
-        print(f"⚠️ محتوى قصير ({len(plain.split())} كلمة) - تخطي النشر بدل placeholder")
-        return False
-    if (content or "").lower().count("<h2") < 3:
-        print("⚠️ محتوى بلا بنية مقال حقيقية - تخطي النشر")
-        return False
-    if any(marker in plain.lower() for marker in PLACEHOLDER_MARKERS):
-        print("⚠️ محتوى placeholder - تخطي النشر")
-        return False
-    return True
-
-def _topic_already_published(title):
-    root = Path(__file__).parent.parent
-    slug = title.replace(" ", "-")
-    for directory in (root / "blog", root / "templates", root / "articles"):
-        if directory.is_dir() and any(slug in path.name for path in directory.glob("*.html")):
-            return True
-    blog_index = root / "blog.html"
-    return blog_index.is_file() and title in blog_index.read_text(encoding="utf-8", errors="ignore")
-
-
 def generate_daily_blog():
     print(f"\n📝 توليد مقال يومي...")
-    fresh_topics = [item for item in BLOG_TOPICS if not _topic_already_published(item["title"])]
-    if not fresh_topics:
-        print("⏭️ كل المواضيع منشورة سابقاً - تخطي النشر بدل تكرار/placeholder")
-        return None, ""
-    topic = fresh_topics[0]
+    topic = random.choice(BLOG_TOPICS)
     title = topic["title"]
     
     # Enhanced prompt for better bilingual content
@@ -424,9 +375,8 @@ def generate_daily_blog():
 - مصادر من التراث العربي والإسلامي والغربي"""
     
     content = generate_with_groq(prompt, system, max_tokens=3500)
-    if not _is_real_content(content):
-        print("⏭️ لا محتوى حقيقي كافٍ - تخطي النشر اليوم")
-        return None, ""
+    if not content:
+        content = f"<h2>مقدمة</h2><p>مقال شامل عن {title} - سيتم تحديثه قريباً.</p>"
 
     if DB_AVAILABLE:
         try:

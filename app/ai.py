@@ -28,9 +28,15 @@ OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 DEEPSEEK_API_KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 OLLAMA_API_KEY = os.environ.get("OLLAMA_API_KEY", "")
+NVIDIA_API_KEY = os.environ.get("NVIDIA_API_KEY", "")
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "") or os.environ.get("OPENROUTER_KEY", "")
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "") or os.environ.get("GOOGLE_API_KEY", "")
 
 API_KEYS = [
     ("GROQ", GROQ_API_KEY),
+    ("NVIDIA", NVIDIA_API_KEY),
+    ("OPENROUTER", OPENROUTER_API_KEY),
+    ("GEMINI", GEMINI_API_KEY),
     ("OPENAI", OPENAI_API_KEY),
     ("ANTHROPIC", ANTHROPIC_API_KEY),
     ("DEEPSEEK", DEEPSEEK_API_KEY),
@@ -107,7 +113,7 @@ def _extract_openai_text(response: requests.Response) -> Optional[str]:
         return None
 
 
-def call_groq(messages: List[Dict[str, str]], model: str = "llama3-70b-8192", max_tokens: int = 1500) -> Optional[str]:
+def call_groq(messages: List[Dict[str, str]], model: str = "openai/gpt-oss-20b", max_tokens: int = 1500) -> Optional[str]:
     if not GROQ_API_KEY:
         return None
     response = _post_json(
@@ -129,7 +135,7 @@ def call_openai(messages: List[Dict[str, str]], max_tokens: int = 1500) -> Optio
     return _extract_openai_text(response) if response is not None else None
 
 
-def call_groq_with_key(api_key: str, messages: List[Dict[str, str]], model: str = "llama3-70b-8192", max_tokens: int = 1500) -> Optional[str]:
+def call_groq_with_key(api_key: str, messages: List[Dict[str, str]], model: str = "openai/gpt-oss-20b", max_tokens: int = 1500) -> Optional[str]:
     response = _post_json(
         "https://api.groq.com/openai/v1/chat/completions",
         {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
@@ -146,6 +152,11 @@ def call_openai_with_key(api_key: str, messages: List[Dict[str, str]], max_token
     )
     return _extract_openai_text(response) if response is not None else None
 
+
+def call_openai_compatible(url, api_key, model, messages, max_tokens=1500):
+    response = _post_json(url, {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        {"model": model, "messages": messages, "temperature": 0.7, "max_tokens": max_tokens})
+    return _extract_openai_text(response) if response is not None else None
 
 def call_anthropic(api_key: str, messages: List[Dict[str, str]], max_tokens: int = 1500) -> Optional[str]:
     response = _post_json(
@@ -211,6 +222,12 @@ def interpret_dream(dream_text: str, style: str = "islamic", language: str = "ar
         try:
             if api_name == "GROQ":
                 result = call_groq_with_key(api_key, messages)
+            elif api_name == "NVIDIA":
+                result = call_openai_compatible("https://integrate.api.nvidia.com/v1/chat/completions", api_key, os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"), messages)
+            elif api_name == "OPENROUTER":
+                result = call_openai_compatible("https://openrouter.ai/api/v1/chat/completions", api_key, os.environ.get("OPENROUTER_MODEL", "openai/gpt-oss-120b:free"), messages)
+            elif api_name == "GEMINI":
+                result = call_openai_compatible("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", api_key, os.environ.get("GEMINI_MODEL", "gemini-2.0-flash"), messages)
             elif api_name == "OPENAI":
                 result = call_openai_with_key(api_key, messages)
             elif api_name == "ANTHROPIC":

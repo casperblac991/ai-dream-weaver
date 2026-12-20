@@ -70,7 +70,7 @@ class WeaverAI:
         
         try:
             response = self.client.chat.completions.create(
-                model="llama-3.1-8b-instant",
+                model="openai/gpt-oss-20b",
                 messages=[
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": message}
@@ -107,7 +107,7 @@ The article should be:
         
         try:
             response = self.client.chat.completions.create(
-                model="llama-3.1-8b-instant",
+                model="openai/gpt-oss-20b",
                 messages=[
                     {"role": "system", "content": "You are a professional content writer for a dream interpretation platform."},
                     {"role": "user", "content": prompt}
@@ -152,7 +152,7 @@ Use Markdown وروابط لمنصة aidreamweaver.store"""
         
         try:
             response = self.client.chat.completions.create(
-                model="llama-3.1-8b-instant",
+                model="openai/gpt-oss-20b",
                 messages=[
                     {"role": "system", "content": "You are expert dream interpreter with knowledge of ancient civilizations, Islamic interpretation, and psychology."},
                     {"role": "user", "content": prompt}
