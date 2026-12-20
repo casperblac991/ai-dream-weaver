@@ -17,6 +17,10 @@ def extract_title(content: str, fallback: str) -> str:
 
 
 def extract_date(filename: str, content: str) -> str:
+    # Truthful date only: filename YYYYMMDD / YYYY-MM-DD, else in-page date.
+    m = re.search(r"(20\d{2})(\d{2})(\d{2})", filename)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
     match = re.search(r"20\d{2}-\d{2}-\d{2}", filename + " " + content)
     return match.group(0) if match else ""
 
