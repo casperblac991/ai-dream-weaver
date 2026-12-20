@@ -191,8 +191,8 @@ function saveEntry(){const box=document.getElementById("jText"),v=box.value.trim
 const a=entries();a.unshift({d:new Date().toISOString(),t:v});
 if(!persist(a)&&!storageOK&&!(("weaver-journal") in memStore)){jStatus(T[lang].jFail);return}
 box.value="";renderEntries();jStatus(storageOK?T[lang].jSaved:T[lang].jMem);}
-function delEntry(i){if(typeof confirm==="function"&&!confirm(T[lang].jDelQ))return;const a=entries();if(i<0||i>=a.length)return;a.splice(i,1);persist(a);renderEntries();}
-function clearEntries(){if(!entries().length){jStatus(T[lang].jNone);return}if(typeof confirm==="function"&&!confirm(T[lang].jClearQ))return;storeRemove("weaver-journal");renderEntries();jStatus(T[lang].jCleared);}
+function delEntry(i){const a=entries();if(i<0||i>=a.length)return;a.splice(i,1);persist(a);renderEntries();jStatus(T[lang].jDeleted||(lang==="ar"?"حُذف الحلم":"Dream deleted"));}
+let clearArm=false;function clearEntries(){if(!entries().length){jStatus(T[lang].jNone);return}if(!clearArm){clearArm=true;jStatus(T[lang].jClearQ);setTimeout(()=>clearArm=false,4000);return}clearArm=false;storeRemove("weaver-journal");renderEntries();jStatus(T[lang].jCleared);}
 function renderEntries(){const a=entries();
 document.getElementById("jClear").style.display=a.length?"":"none";
 document.getElementById("entries").innerHTML=a.length?a.map((e,i)=>{const d=new Date(e.d);const when=isNaN(d)?"":d.toLocaleString(lang==="ar"?"ar":"en");return '<div class="entry">'+(when?'<small>'+esc(when)+'</small>':"")+'<div class="txt">'+esc(e.t)+'</div><button type="button" class="act del" onclick="delEntry('+i+')">'+esc(T[lang].del)+'</button></div>'}).join(""):'<p class="note">'+esc(T[lang].jNoEntries)+'</p>';}
