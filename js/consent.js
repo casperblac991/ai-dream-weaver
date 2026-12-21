@@ -12,6 +12,14 @@
     ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
     analytics_storage: 'denied', wait_for_update: 500
   });
+  // Site icon for pages that do not declare one (avoids /favicon.ico 404).
+  try {
+    if (!document.querySelector('link[rel~="icon"]')) {
+      var fav = document.createElement('link');
+      fav.rel = 'icon'; fav.type = 'image/svg+xml'; fav.href = '/favicon.svg';
+      (document.head || document.documentElement).appendChild(fav);
+    }
+  } catch (e) {}
   var choice = null;
   try { choice = localStorage.getItem(KEY); } catch (e) {}
   // Migrate Fable's earlier key so a prior parent choice is honoured.

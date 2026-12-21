@@ -1,5 +1,5 @@
 # Weaver | نَسَّاج - AI Dream Interpretation Platform
-# https://ai-dream-weaver.onrender.com
+# https://aidreamweaver.store
 
 User-agent: *
 Allow: /
