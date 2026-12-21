@@ -1,38 +1,24 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>إحصائيات Weaver | Weaver نَسَّاج</title>
 <script src="/js/api-client.js"></script>
-    <meta charset="UTF-8">
-    <title>إحصائيات حالم</title>
-    <style>
-        body { background: #0a0514; color: #e2d9f3; font-family: 'Tajawal', sans-serif; }
-        .container { max-width: 800px; margin: auto; padding: 2rem; }
-        .stat-card { background: #1e0a3c; padding: 2rem; border-radius: 20px; margin: 1rem 0; }
-        .number { font-size: 3rem; color: #f0c060; font-weight: bold; }
-    </style>
+<style>*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:#0a0514;color:#e2d9f3;padding:1.25rem;line-height:1.7}.container{max-width:800px;margin:auto}.card{background:#17123a;border:1px solid #7445c5;border-radius:14px;padding:1rem 1.25rem;margin-top:1rem;overflow-wrap:anywhere}h1{color:#f0c060;font-size:clamp(1.4rem,5vw,2rem)}a{color:#c084fc}input{width:min(70%,420px);padding:.65rem;border-radius:8px;border:1px solid #7445c5;background:#0d0924;color:#fff;font:inherit}button{padding:.65rem 1rem;background:#7c3aed;color:#fff;border:0;border-radius:8px;cursor:pointer;font:inherit}.muted{color:#b8acd5}</style>
 </head>
 <body>
-    <div class="container">
-        <h1>📊 إحصائيات منصة حالم</h1>
-        <div class="stat-card">
-            <h2>إجمالي المستخدمين</h2>
-            <div class="number" id="total-users">--</div>
-        </div>
-        <div class="stat-card">
-            <h2>الصور المولدة</h2>
-            <div class="number" id="total-images">--</div>
-        </div>
-    </div>
-    <script>
-        fetch('/leads.json')
-            .then(r => r.json())
-            .then(data => {
-                document.getElementById('total-users').textContent = data.total_users;
-                document.getElementById('total-images').textContent = data.total_images;
-            })
-            .catch(() => {
-                document.getElementById('total-users').textContent = 'جاري التحميل';
-            });
-    </script>
+<div class="container">
+<h1>📊 إحصائيات Weaver</h1><div class="card"><h2>إجمالي المستخدمين</h2><p id="total-users">—</p></div><div class="card"><h2>الصور المولدة</h2><p id="total-images">—</p></div><p class="muted" id="note">لا نعرض أرقاماً غير موثقة.</p>
+<p class="muted"><a href="/">الرئيسية</a> · <a href="/app/analyze.html">فسّر حلمك مجاناً</a> · <a href="/app/community.html">المجتمع</a></p>
+</div>
+<script>
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+fetch('/leads.json').then(function(r){if(!r.ok)throw new Error('no');return r.json();}).then(function(d){
+if(typeof d.total_users==='number')document.getElementById('total-users').textContent=d.total_users;
+if(typeof d.total_images==='number')document.getElementById('total-images').textContent=d.total_images;
+}).catch(function(){document.getElementById('note').textContent='الإحصائيات العامة غير متاحة حالياً — لا نعرض أرقاماً وهمية.';});
+</script>
 </body>
 </html>

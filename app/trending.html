@@ -1,92 +1,25 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="ar" dir="rtl">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>الأحلام الرائجة | Weaver نَسَّاج</title>
 <script src="/js/api-client.js"></script>
-
-<title>Trending Dreams - Dreamora AI</title>
-
-<style>
-
-body{
-font-family:Arial;
-background:#020617;
-color:white;
-padding:40px;
-}
-
-.container{
-max-width:900px;
-margin:auto;
-}
-
-.card{
-background:#0f172a;
-padding:20px;
-border-radius:10px;
-margin-top:20px;
-}
-
-h1{
-text-align:center;
-}
-
-a{
-color:#38bdf8;
-text-decoration:none;
-}
-
-</style>
-
+<style>*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:#0a0514;color:#e2d9f3;padding:1.25rem;line-height:1.7}.container{max-width:800px;margin:auto}.card{background:#17123a;border:1px solid #7445c5;border-radius:14px;padding:1rem 1.25rem;margin-top:1rem;overflow-wrap:anywhere}h1{color:#f0c060;font-size:clamp(1.4rem,5vw,2rem)}a{color:#c084fc}input{width:min(70%,420px);padding:.65rem;border-radius:8px;border:1px solid #7445c5;background:#0d0924;color:#fff;font:inherit}button{padding:.65rem 1rem;background:#7c3aed;color:#fff;border:0;border-radius:8px;cursor:pointer;font:inherit}.muted{color:#b8acd5}</style>
 </head>
-
 <body>
-
 <div class="container">
-
-<h1>🔥 Trending Dreams</h1>
-
-<div id="dreams"></div>
-
+<h1>🔥 الأحلام الرائجة</h1><div id="dreams"><p class="muted">جارٍ التحميل…</p></div>
+<p class="muted"><a href="/">الرئيسية</a> · <a href="/app/analyze.html">فسّر حلمك مجاناً</a> · <a href="/app/community.html">المجتمع</a></p>
 </div>
-
 <script>
-
-async function loadTrending(){
-
-let response = await fetch("/api/trending")
-
-let data = await response.json()
-
-let dreamsDiv = document.getElementById("dreams")
-
-dreamsDiv.innerHTML=""
-
-data.dreams.forEach(d=>{
-
-dreamsDiv.innerHTML += `
-<div class="card">
-
-<a href="/dream/${d.id}">
-<b>Dream</b><br>
-${d.dream}
-</a>
-
-<br><br>
-
-❤️ ${d.likes} Likes
-
-</div>
-`
-
-})
-
-}
-
-loadTrending()
-
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+(async function(){var box=document.getElementById('dreams');
+try{var r=await fetch('/api/trending');var d=await r.json().catch(function(){return{};});
+if(!r.ok||!Array.isArray(d.dreams)||!d.dreams.length){box.innerHTML='<div class="card">لا توجد أحلام عامة رائجة معروضة حالياً — لا نعرض أرقاماً أو محتوى وهمياً.</div>';return;}
+box.innerHTML=d.dreams.map(function(x){return '<div class="card"><b>الحلم</b><br>'+esc(x.dream)+'<br><br><b>التفسير</b><br>'+esc(x.interpretation)+'</div>';}).join('');
+}catch(e){box.innerHTML='<div class="card">تعذّر الاتصال بالخادم حالياً.</div>';}})();
 </script>
-
 </body>
-
 </html>

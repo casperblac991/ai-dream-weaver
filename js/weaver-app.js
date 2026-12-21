@@ -10,6 +10,13 @@
   var PENDING_KEY = 'weaver_pending_dream';
   var JOURNAL_CAP = 200;
 
+  /* ---- Overflow guard (phone/tablet/desktop): no sideways scroll ---- */
+  try {
+    var guardStyle = document.createElement('style');
+    guardStyle.textContent = 'html,body{overflow-x:clip}img,video,iframe{max-width:100%}img{height:auto}';
+    (document.head || document.documentElement).appendChild(guardStyle);
+  } catch (e) { /* non-fatal */ }
+
   function storeGet(key) {
     try { return window.localStorage.getItem(key); } catch (e) { return null; }
   }

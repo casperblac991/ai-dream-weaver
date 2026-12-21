@@ -462,7 +462,7 @@ class OpenClawAgent:
         filename_ar = f"{self.config.ARTICLES_DIR}/{date_str}-{topic['name_ar'][:25]}.html"
         
         content_ar = topic.get("content_ar", "")
-        html_ar = self._create_article_html(topic, content_ar, "ar", date_display)
+        html_ar = self._create_article_html(topic, content_ar, "ar", date_display, date.strftime("%Y-%m-%d"))
         
         with open(filename_ar, "w", encoding="utf-8") as f:
             f.write(html_ar)
@@ -471,7 +471,7 @@ class OpenClawAgent:
         filename_en = f"{self.config.ARTICLES_DIR}/{date_str}-{topic['name_en'][:25]}-en.html"
         
         content_en = topic.get("content_en", "")
-        html_en = self._create_article_html(topic, content_en, "en", date_display)
+        html_en = self._create_article_html(topic, content_en, "en", date_display, date.strftime("%Y-%m-%d"))
         
         with open(filename_en, "w", encoding="utf-8") as f:
             f.write(html_en)
@@ -485,7 +485,7 @@ class OpenClawAgent:
             "topic": topic["name_ar"]
         }
         
-    def _create_article_html(self, topic: Dict, content: str, lang: str, date: str) -> str:
+    def _create_article_html(self, topic: Dict, content: str, lang: str, date: str, date_iso: str = "") -> str:
         """Create article HTML"""
         
         title = topic.get(f"name_{lang}", topic["name_ar"])
@@ -505,8 +505,12 @@ class OpenClawAgent:
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{title} - Weaver</title>
     <meta name="description" content="{title} - {category}">
+    <meta property="article:published_time" content="{date_iso}">
+    <script src="/js/consent.js" data-ga-id="G-0KEHTRWRYB"></script>
+    <link rel="stylesheet" href="/css/article-template.css">
+    <script src="/js/article-template.js" defer></script>
     <style>
-        *{{margin:0;padding:0;box-sizing:border-box}}
+        *{{margin:0;padding:0;box-sizing:border-box}}html,body{{overflow-x:clip}}img{{max-width:100%;height:auto}}
         {style}
         .container{{max-width:800px;margin:0 auto;padding:2rem}}
         h1{{color:#f0c060;font-size:2rem;margin-bottom:1rem}}
