@@ -6,12 +6,11 @@
   if (window.__weaverAssistantLoaded) return;
   window.__weaverAssistantLoaded = true;
 
-  const ar = (document.documentElement.lang || 'ar').startsWith('ar');
-  const text = ar
-    ? { title: 'مساعد Weaver', subtitle: 'اسأل عن حلمك أو العروض والأسعار — أو أي سؤال.', placeholder: 'اكتب سؤالك أو حلمك…', send: 'إرسال', greeting: 'مرحباً بك في Weaver 🌙 اسألني عن حلمك، أو عن العروض: تفسير مختصر مجاني، تقرير كامل PDF بـ4.99 €، أو باقة 5 تقارير بـ14.99 €.', loading: 'جارٍ التفكير…', open: 'مساعد Weaver', close: 'إغلاق',
-        chips: ['شنو العروض والأسعار؟', 'حلمت أني أطير، شنو معناه؟', 'كيفاش نطلب التقرير الكامل؟'] }
-    : { title: 'Weaver Assistant', subtitle: 'Ask about your dream, offers and prices — or anything.', placeholder: 'Write your question or dream…', send: 'Send', greeting: 'Welcome to Weaver 🌙 Ask about your dream, or our offers: free short interpretation, full PDF report 4.99 EUR, or 5 reports for 14.99 EUR.', loading: 'Thinking…', open: 'Weaver Assistant', close: 'Close',
-        chips: ['What are the offers and prices?', 'I dreamed I was flying, what does it mean?', 'How do I order the full report?'] };
+  let ar = (document.documentElement.lang || 'ar').startsWith('ar');
+  const TEXTS = { ar: { title: 'مساعد Weaver', subtitle: 'اسأل عن حلمك أو العروض والأسعار — أو أي سؤال.', placeholder: 'اكتب سؤالك أو حلمك…', send: 'إرسال', greeting: 'مرحباً بك في Weaver 🌙 اسألني عن حلمك، أو عن العروض: تفسير مختصر مجاني، تقرير كامل PDF بـ4.99 €، أو باقة 5 تقارير بـ14.99 €.', loading: 'جارٍ التفكير…', open: 'مساعد Weaver', close: 'إغلاق',
+        chips: ['شنو العروض والأسعار؟', 'حلمت أني أطير، شنو معناه؟', 'كيفاش نطلب التقرير الكامل؟'] }, en: { title: 'Weaver Assistant', subtitle: 'Ask about your dream, offers and prices — or anything.', placeholder: 'Write your question or dream…', send: 'Send', greeting: 'Welcome to Weaver 🌙 Ask about your dream, or our offers: free short interpretation, full PDF report 4.99 EUR, or 5 reports for 14.99 EUR.', loading: 'Thinking…', open: 'Weaver Assistant', close: 'Close',
+        chips: ['What are the offers and prices?', 'I dreamed I was flying, what does it mean?', 'How do I order the full report?'] } };
+  let text = ar ? TEXTS.ar : TEXTS.en;
 
   function localAnswer(q) {
     const s = String(q || '').toLowerCase();
@@ -79,6 +78,19 @@
   const form = panel.querySelector('.wv-ai-form');
   const input = panel.querySelector('.wv-ai-input');
   const send = panel.querySelector('.wv-ai-send');
+  function applyAssistantLang() {
+    ar = (document.documentElement.lang || 'ar').startsWith('ar');
+    text = ar ? TEXTS.ar : TEXTS.en;
+    toggle.setAttribute('aria-label', text.open);
+    panel.setAttribute('aria-label', text.title);
+    panel.querySelector('.wv-ai-title').textContent = text.title;
+    panel.querySelector('.wv-ai-subtitle').textContent = text.subtitle;
+    panel.querySelector('.wv-ai-close').setAttribute('aria-label', text.close);
+    input.placeholder = text.placeholder;
+    send.textContent = text.send;
+    panel.querySelectorAll('.wv-ai-chip').forEach((chip, i) => { chip.textContent = text.chips[i] || chip.textContent; });
+  }
+  try { new MutationObserver(applyAssistantLang).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch {}
   let history = [];
   try { history = JSON.parse(localStorage.getItem('weaver-ai-chat-v1') || '[]').slice(-12); } catch { history = []; }
 
