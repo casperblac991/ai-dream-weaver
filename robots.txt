@@ -6,7 +6,7 @@ Allow: /
 
 # Public pages - high priority
 Allow: /index.html
-Allow: /dream-feed.html
+Allow: /feed.html
 Allow: /blog.html
 Allow: /ancient-egypt-dreams.html
 Allow: /babylonian-dreams.html

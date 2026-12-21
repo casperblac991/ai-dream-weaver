@@ -18,10 +18,11 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 async function searchDreams(){var k=document.getElementById('keyword').value.trim();var box=document.getElementById('results');
 if(!k){box.innerHTML='<div class="card">اكتب كلمة للبحث، أو تصفّح <a href="/dream-symbols.html">قاموس رموز الأحلام</a>.</div>';return;}
 box.innerHTML='<p class="muted">جارٍ البحث…</p>';
-try{var r=await fetch('/api/search?keyword='+encodeURIComponent(k));var d=await r.json().catch(function(){return{};});
-if(!r.ok||!Array.isArray(d.results)||!d.results.length){box.innerHTML='<div class="card">لا توجد نتائج عامة لهذه الكلمة حالياً. جرّب <a href="/dream-symbols.html">قاموس الرموز</a> أو <a href="/blog.html">المدونة</a>.</div>';return;}
-box.innerHTML=d.results.map(function(x){return '<div class="card"><b>الحلم</b><br>'+esc(x.dream)+'<br><br><b>التفسير</b><br>'+esc(x.interpretation)+'</div>';}).join('');
-}catch(e){box.innerHTML='<div class="card">تعذّر الاتصال بالخادم حالياً. جرّب <a href="/dream-symbols.html">قاموس الرموز</a>.</div>';}}
+try{var r=await fetch('/blog_index.json');var items=await r.json();var q=k.toLowerCase();
+var hits=(Array.isArray(items)?items:[]).filter(function(x){return ((x.title||'')+' '+(x.summary||'')+' '+(x.category||'')).toLowerCase().indexOf(q)>-1;});
+if(!hits.length){box.innerHTML='<div class="card">لا توجد مقالات مطابقة لهذه الكلمة حالياً. جرّب <a href="/dream-symbols.html">قاموس الرموز</a> أو <a href="/blog.html">المدونة</a> أو <a href="/app/analyze.html">فسّر حلمك</a>.</div>';return;}
+box.innerHTML=hits.map(function(x){return '<div class="card"><b><a href="'+esc(encodeURI(x.url))+'">'+esc(x.title)+'</a></b>'+(x.date?' <span class="muted">'+esc(x.date)+'</span>':'')+'<br>'+esc(x.summary||'')+'</div>';}).join('');
+}catch(e){box.innerHTML='<div class="card">تعذّر تحميل فهرس البحث حالياً. جرّب <a href="/dream-symbols.html">قاموس الرموز</a> أو <a href="/blog.html">المدونة</a>.</div>';}}
 </script>
 </body>
 </html>
