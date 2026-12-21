@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <script src="/js/api-client.js"></script>
+    <script src="/js/weaver-app.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>إنشاء حساب - نَسَّاج</title>
@@ -117,25 +118,37 @@
     </style>
 </head>
 <body>
+<nav style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center;padding:14px">
+<a href="/" data-nav="home">🏠 الرئيسية</a><a href="/app/analyze.html" data-nav="interpret">فسّر حلمك</a>
+<a href="/app/community.html" data-nav="community">المجتمع</a><a href="/app/lucid-lab.html#journal" data-nav="journal">📓 دفتر الأحلام</a>
+<a href="/blog.html" data-nav="blog">المدونة</a><a href="/#pricing" data-nav="pricing">الأسعار</a><a href="/#books" data-nav="books">📚 الكتب</a>
+<button type="button" id="langToggle" onclick="toggleAuthLang()">EN</button></nav>
+<style>nav a{color:#ffd166;text-decoration:none}nav button{cursor:pointer;border-radius:999px;padding:4px 14px}</style>
     <div class="container">
-        <div class="logo">🌙 <span>نَسَّاج</span></div>
-        <h1>إنشاء <span>حساب</span></h1>
+        <div class="logo"><a href="/" style="color:inherit;text-decoration:none">🌙 Weaver | <span>نَسَّاج</span></a></div>
+        <h1 id="pageTitle">إنشاء حساب</h1>
         
         <div id="error" class="error"></div>
         <div id="success" class="success"></div>
         
         <form id="registerForm">
             <div class="form-group">
-                <label>اسم المستخدم</label>
-                <input type="text" id="username" required placeholder="أدخل اسم المستخدم">
+                <label for="username" id="usernameLabel">اسم المستخدم</label>
+                <input type="text" id="username" required autocomplete="username" placeholder="أدخل اسم المستخدم">
             </div>
             <div class="form-group">
-                <label>البريد الإلكتروني</label>
-                <input type="email" id="email" required placeholder="أدخل بريدك الإلكتروني">
+                <label for="email" id="emailLabel">البريد الإلكتروني</label>
+                <input type="email" id="email" required autocomplete="email" placeholder="أدخل بريدك الإلكتروني">
             </div>
             <div class="form-group">
-                <label>كلمة المرور</label>
-                <input type="password" id="password" required placeholder="أدخل كلمة المرور (6 أحرف على الأقل)">
+                <label for="password" id="passwordLabel">كلمة المرور</label>
+                <input type="password" id="password" required autocomplete="new-password" minlength="6" placeholder="أدخل كلمة المرور (6 أحرف على الأقل)">
+            </div>
+            <div class="form-group">
+                <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer">
+                    <input type="checkbox" id="consent" required style="margin-top:4px">
+                    <span id="consentText">أوافق على <a href="/privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a> و<a href="/terms.html" target="_blank" rel="noopener">شروط الاستخدام</a>.</span>
+                </label>
             </div>
             <button type="submit" id="submitBtn">
                 <span id="btnText">إنشاء حساب</span>
@@ -143,7 +156,8 @@
         </form>
         
         <div class="links">
-            لديك حساب بالفعل؟ <a href="/app/login">تسجيل الدخول</a>
+            <span id="haveAccount">لديك حساب بالفعل؟</span> <a href="/app/login.html" id="loginLink">تسجيل الدخول</a> ·
+            <a href="/" id="homeLink">🏠 الرئيسية</a>
         </div>
     </div>
     
@@ -164,20 +178,24 @@
             const password = document.getElementById('password').value;
             
             if (!username || username.length < 3) {
-                showError('اسم المستخدم يجب أن يكون 3 أحرف على الأقل');
+                showError(AUTH_T[LANG].userShort);
                 return;
             }
             if (!email || !email.includes('@')) {
-                showError('الرجاء إدخال بريد إلكتروني صحيح');
+                showError(AUTH_T[LANG].badEmail);
                 return;
             }
             if (!password || password.length < 6) {
-                showError('كلمة المرور يجب أن تكون 6 أحرف على الأقل');
+                showError(AUTH_T[LANG].passShort);
                 return;
             }
             
+            if (!document.getElementById('consent').checked) {
+                showError(AUTH_T[LANG].consentNeeded);
+                return;
+            }
             submitBtn.disabled = true;
-            btnText.innerHTML = '<span class="spinner"></span> جاري إنشاء الحساب...';
+            btnText.innerHTML = '<span class="spinner"></span> ' + AUTH_T[LANG].working;
             
             try {
                 const response = await fetch('/api/register', {
@@ -189,7 +207,7 @@
                 const data = await response.json();
                 
                 if (data.success) {
-                    successEl.textContent = '✅ تم إنشاء الحساب بنجاح! جاري التوجيه...';
+                    successEl.textContent = AUTH_T[LANG].success;
                     successEl.style.display = 'block';
                     localStorage.setItem('user_id', data.user_id);
                     localStorage.setItem('username', data.username);
@@ -198,13 +216,13 @@
                         window.location.href = '/app/dashboard.html';
                     }, 1000);
                 } else {
-                    showError(data.error || 'حدث خطأ في إنشاء الحساب');
+                    showError(data.error || AUTH_T[LANG].failed);
                 }
             } catch (err) {
-                showError('خطأ في الاتصال حاول مرة أخرى');
+                showError(AUTH_T[LANG].conn);
             } finally {
                 submitBtn.disabled = false;
-                btnText.textContent = 'إنشاء حساب';
+                btnText.textContent = AUTH_T[LANG].submit;
             }
         });
         
@@ -218,5 +236,22 @@
             window.location.href = '/app/dashboard';
         }
     </script>
+<script>
+var AUTH_T={
+ar:{docTitle:'إنشاء حساب - نَسَّاج',submit:'إنشاء حساب',working:'جاري إنشاء الحساب...',userShort:'اسم المستخدم يجب أن يكون 3 أحرف على الأقل',badEmail:'الرجاء إدخال بريد إلكتروني صحيح',passShort:'كلمة المرور يجب أن تكون 6 أحرف على الأقل',consentNeeded:'لازم توافق على سياسة الخصوصية وشروط الاستخدام أولاً.',success:'✅ تم إنشاء الحساب بنجاح! جاري التوجيه...',failed:'حدث خطأ في إنشاء الحساب',conn:'خطأ في الاتصال، حاول مرة أخرى',nav:{home:'🏠 الرئيسية',interpret:'فسّر حلمك',community:'المجتمع',journal:'📓 دفتر الأحلام',blog:'المدونة',pricing:'الأسعار',books:'📚 الكتب'},
+ids:{pageTitle:'إنشاء حساب',usernameLabel:'اسم المستخدم',emailLabel:'البريد الإلكتروني',passwordLabel:'كلمة المرور',btnText:'إنشاء حساب',haveAccount:'لديك حساب بالفعل؟',loginLink:'تسجيل الدخول',homeLink:'🏠 الرئيسية',consentText:'أوافق على <a href="/privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a> و<a href="/terms.html" target="_blank" rel="noopener">شروط الاستخدام</a>.'},
+ph:{username:'أدخل اسم المستخدم',email:'أدخل بريدك الإلكتروني',password:'أدخل كلمة المرور (6 أحرف على الأقل)'}} ,
+en:{docTitle:'Create account - Weaver',submit:'Create account',working:'Creating your account...',userShort:'Username must be at least 3 characters',badEmail:'Please enter a valid email address',passShort:'Password must be at least 6 characters',consentNeeded:'Please agree to the Privacy Policy and Terms of Use first.',success:'✅ Account created! Redirecting...',failed:'Could not create the account',conn:'Connection error, please try again',nav:{home:'🏠 Home',interpret:'Interpret',community:'Community',journal:'📓 Journal',blog:'Blog',pricing:'Pricing',books:'📚 Books'},
+ids:{pageTitle:'Create account',usernameLabel:'Username',emailLabel:'Email',passwordLabel:'Password',btnText:'Create account',haveAccount:'Already have an account?',loginLink:'Log in',homeLink:'🏠 Home',consentText:'I agree to the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms of Use</a>.'},
+ph:{username:'Enter a username',email:'Enter your email',password:'Enter a password (at least 6 characters)'}}};
+var LANG=window.WeaverApp?WeaverApp.getLang():'ar';
+function applyAuthLang(l){LANG=l;if(window.WeaverApp)WeaverApp.setLang(l);document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';var t=AUTH_T[l];document.title=t.docTitle;
+Object.keys(t.ids).forEach(function(id){var el=document.getElementById(id);if(el)el.innerHTML=t.ids[id];});
+Object.keys(t.ph).forEach(function(id){var el=document.getElementById(id);if(el)el.placeholder=t.ph[id];});
+document.querySelectorAll('[data-nav]').forEach(function(a){a.textContent=t.nav[a.dataset.nav]||a.textContent;});
+document.getElementById('langToggle').textContent=l==='ar'?'EN':'عربي';}
+function toggleAuthLang(){applyAuthLang(LANG==='ar'?'en':'ar');}
+applyAuthLang(LANG);
+</script>
 </body>
 </html>

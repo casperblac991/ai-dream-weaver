@@ -18,31 +18,39 @@ textarea{min-height:160px;resize:vertical}.chip{display:inline-block;margin:.25r
 .chip:hover{border-color:#f0c060;color:#f0c060}.result{display:none;white-space:pre-wrap;background:#110b22;border:1px solid #7445c5;border-radius:16px;padding:1.25rem;margin-top:1.25rem}
 .muted{color:rgba(226,217,243,.7);font-size:.92rem}.err{color:#ffb4a8}.icon{font-size:2rem}
 footer{text-align:center;padding:2rem 1rem;color:rgba(226,217,243,.6);border-top:1px solid rgba(124,58,237,.3)}
-:focus-visible{outline:3px solid #f0c060;outline-offset:2px}</style><script src="/js/config.js"></script><script src="/js/dream-engine.js"></script></head><body>
+:focus-visible{outline:3px solid #f0c060;outline-offset:2px}</style><script src="/js/config.js"></script><script src="/js/dream-engine.js"></script><script src="/js/weaver-app.js"></script></head><body>
 <nav><a class="logo" href="/">🌙 Weaver | نَسَّاج</a><div>
+<a href="/" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
 <a href="/app/analyze.html" data-ar="فسّر حلمك" data-en="Interpret">فسّر حلمك</a>
+<a href="/app/community.html" data-ar="المجتمع" data-en="Community">المجتمع</a>
+<a href="/app/lucid-lab.html#journal" data-ar="📓 دفتر الأحلام" data-en="📓 Journal">📓 دفتر الأحلام</a>
 <a href="/app/cosmic-dictionary.html" data-ar="قاموس الرموز" data-en="Symbols">قاموس الرموز</a>
 <a href="/app/lucid-lab.html" data-ar="مختبر الأحلام" data-en="Lucid Lab">مختبر الأحلام</a>
 <a href="/blog.html" data-ar="المدونة" data-en="Blog">المدونة</a>
+<a href="/#pricing" data-ar="الأسعار" data-en="Pricing">الأسعار</a>
+<a href="/#books" data-ar="📚 الكتب" data-en="📚 Books">📚 الكتب</a>
+<a href="/app/login.html" data-ar="تسجيل الدخول" data-en="Log in">تسجيل الدخول</a>
 <button type="button" id="langToggle" class="secondary" onclick="toggleLang()">EN</button></div></nav>
 <main><h1 data-ar="🔮 فسّر حلمك الآن" data-en="🔮 Interpret your dream now">🔮 فسّر حلمك الآن</h1>
 <p class="sub" data-ar="اكتب حلمك وستصلك قراءة فورية من قاموس رموز التراث وعلم النفس — تعمل مباشرة في متصفحك، بلا انتظار وبلا تسجيل." data-en="Write your dream and get an instant reading from traditional and psychological symbol dictionaries — right in your browser, no waiting, no sign-up.">اكتب حلمك وستصلك قراءة فورية…</p>
 <div id="examples"></div>
 <label for="dream" data-ar="وصف الحلم" data-en="Dream description">وصف الحلم</label>
 <textarea id="dream" maxlength="5000" data-ar-ph="مثال: رأيت أنني أطير فوق البحر ورأيت ثعباناً…" data-en-ph="Example: I was flying over the sea and saw a snake…" placeholder="اكتب حلمك هنا..."></textarea>
+<p class="muted" data-ar="📓 عند التحليل يُحفظ حلمك تلقائياً في دفتر أحلامك داخل متصفحك فقط (لا يُنشر ولا يظهر في رابط الصفحة). يمكنك حذفه أي وقت من الدفتر." data-en="📓 When you analyze, your dream is auto-saved to your journal in this browser only (never published, never put in the page URL). You can delete it anytime from the journal.">📓 عند التحليل يُحفظ حلمك تلقائياً في دفتر أحلامك داخل متصفحك فقط.</p>
 <button id="analyzeBtn" type="button" onclick="analyzeDream()" data-ar="حلّل الحلم" data-en="Analyze dream">حلّل الحلم</button>
+<p id="journalStatus" class="muted" role="status" aria-live="polite"></p>
 <button type="button" class="secondary" onclick="copyResult()" data-ar="نسخ النتيجة" data-en="Copy result">نسخ النتيجة</button>
 <p id="error" class="err" role="alert"></p>
 <section id="result" class="result" aria-live="polite"></section>
 <div id="chips" style="margin-top:1rem"></div>
 <p class="muted" style="margin-top:1.5rem" data-ar="هذه قراءة آلية تأملية لأغراض الترفيه، ولا تمثل تشخيصاً نفسياً أو نصيحة طبية أو حكماً شرعياً. لا تشارك معلومات شخصية حساسة." data-en="This automated reading is reflective and for entertainment only; not a psychological diagnosis, medical advice, or religious ruling. Do not share sensitive personal information.">تنبيه</p></main>
 <footer>© 2026 Weaver | نَسَّاج — <span data-ar="قراءات تأملية للترفيه، ليست فتوى أو تشخيصاً." data-en="Reflective readings for entertainment, not a fatwa or diagnosis.">قراءات تأملية للترفيه، ليست فتوى أو تشخيصاً.</span></footer>
-<script>let LANG='ar';try{LANG=localStorage.getItem('weaver_lang')||'ar'}catch(e){}if(!['ar','en'].includes(LANG))LANG='ar';
+<script>let LANG=window.WeaverApp?WeaverApp.getLang():'ar';
 function applyLang(l){LANG=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
 document.querySelectorAll('[data-ar]').forEach(el=>{el.innerHTML=el.dataset[l]});
 document.querySelectorAll('[data-ar-ph]').forEach(el=>{el.placeholder=l==='ar'?el.dataset.arPh:el.dataset.enPh});
 const b=document.getElementById('langToggle');if(b)b.textContent=l==='ar'?'EN':'عربي';
-try{localStorage.setItem('weaver_lang',l)}catch(e){}if(window.onLang)onLang(l);}
+if(window.WeaverApp)WeaverApp.setLang(l);if(window.onLang)onLang(l);}
 function toggleLang(){applyLang(LANG==='ar'?'en':'ar')}
 document.addEventListener('DOMContentLoaded',()=>applyLang(LANG));</script><script>
 const EX={ar:['رأيت أنني أطير فوق البحر','حلمت بثعبان كبير في بيتي','رأيت مطراً غزيراً وباباً مفتوحاً','سقطت من مكان مرتفع واستيقظت'],
@@ -66,10 +74,11 @@ async function analyzeDream(){
    btn.disabled=false;
  } else { res.textContent=local.text; res.style.display='block'; }
  document.getElementById('chips').innerHTML=local.symbols.map(s=>'<a class="chip" href="/app/cosmic-dictionary.html?q='+encodeURIComponent(LANG==='ar'?s.ar:s.en)+'">'+s.icon+' '+(LANG==='ar'?s.ar:s.en)+'</a>').join('');
- try{const j=JSON.parse(localStorage.getItem('weaver_journal')||'[]');j.unshift({date:new Date().toISOString().slice(0,10),dream:dream});localStorage.setItem('weaver_journal',JSON.stringify(j.slice(0,50)));}catch(e){}
+ const saved=window.WeaverApp?WeaverApp.addToJournal(dream,'analyze'):null;
+ document.getElementById('journalStatus').innerHTML=saved?(LANG==='ar'?'📓 حُفظ في دفتر أحلامك بتاريخ ':'📓 Saved to your journal on ')+WeaverApp.formatEntryDate(saved,LANG)+' · <a href="/app/lucid-lab.html#journal">'+(LANG==='ar'?'افتح الدفتر':'Open journal')+'</a>':'';
  res.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function copyResult(){const t=document.getElementById('result').textContent;if(t&&navigator.clipboard)navigator.clipboard.writeText(t);}
 renderExamples();
-try{const q=new URLSearchParams(location.search).get('text');if(q){document.getElementById('dream').value=q.slice(0,5000);analyzeDream();}}catch(e){}
+try{const q=window.WeaverApp?WeaverApp.takePendingDream():'';if(q){document.getElementById('dream').value=q;analyzeDream();}}catch(e){}
 </script></body></html>

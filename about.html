@@ -52,7 +52,7 @@
             --bg: #050210;
             --surface: rgba(30,10,60,0.75);
             --text: #e2d9f3;
-            --muted: rgba(226,217,243,0.65);
+            --muted: rgba(226,217,243,0.84);
         }
 
         .bg-layer {
@@ -239,7 +239,16 @@
         .footer-links a:hover { text-decoration: underline; }
         .footer-copy { color: var(--muted); font-size: .8rem; }
     </style>
-</head>
+<style>/* truth/cosmetic 2026-12-21: contrast + no overlap */
+:root{--muted:rgba(237,233,248,.84)}
+body{overflow-x:hidden}
+p,li{overflow-wrap:break-word}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f0c060;outline-offset:2px}
+.footer-copy,.fc2,.page-title p{color:rgba(226,217,243,.82)!important}
+.faq-a p,.doc-section p,.doc-section ul{color:rgba(237,233,248,.88)}
+.faq-a a{color:#d8b4fe;text-decoration:underline}
+@media(max-width:640px){.container{padding-inline:1rem}.doc-section,.faq-item{padding-inline:1rem}}
+</style></head>
 <body class="ar">
 
 <div class="bg-layer"></div>
@@ -293,7 +302,7 @@
         <h2><span class="icon">🎯</span> <span id="mission-title">مهمتنا ورؤيتنا</span></h2>
         
         <h3 id="mission-sub">مهمتنا</h3>
-        <p id="mission-text">تقديم تفسير عميق ودقيق للأحلام باستخدام الذكاء الاصطناعي، مع احترام خصوصية المستخدم وتقديم تجربة ثقافية غنية تربط الحلم بالتراث الإنساني.</p>
+        <p id="mission-text">تقديم قراءات تأملية لرموز الأحلام بأدوات مجانية على المنصة وتقارير تُعدّ يدوياً، مع احترام خصوصية المستخدم وتقديم تجربة ثقافية غنية تربط الحلم بالتراث الإنساني.</p>
         
         <h3 id="vision-sub">رؤيتنا</h3>
         <p id="vision-text">أن نصبح أكبر منصة عربية وعالمية متخصصة في تفسير الأحلام وتحليلها، حيث يلتقي العلم بالتراث، ويُنسج الماضي بالحاضر.</p>
@@ -316,7 +325,7 @@
             <div class="value-item">
                 <span class="value-icon">🤖</span>
                 <h4 id="val3-title">الذكاء المسؤول</h4>
-                <p id="val3-text">نستخدم أحدث تقنيات AI مع مراعاة الدقة والمسؤولية الأخلاقية في التفسير.</p>
+                <p id="val3-text">نوضّح حدود قراءاتنا بصدق: للتأمل والترفيه، ليست تنبؤاً ولا نصيحة طبية أو مالية.</p>
             </div>
             <div class="value-item">
                 <span class="value-icon">💬</span>
@@ -343,7 +352,7 @@
             <li id="why2">✅ تفسيرات تراعي الثقافة العربية والإسلامية (ابن سيرين وغيره).</li>
             <li id="why3">✅ خصوصية تامة: لا نحتفظ بتفاصيل أحلامك بعد التفسير.</li>
             <li id="why4">✅ مدونة ثقافية غنية بالمعلومات عن الأحلام في الحضارات القديمة.</li>
-            <li id="why5">✅ بوت تيليجرام سريع وسهل الاستخدام.</li>
+            <li id="why5">✅ المفسّر المجاني سريع وسهل الاستخدام.</li>
         </ul>
     </div>
 </section>
@@ -357,7 +366,7 @@
         <a href="terms.html" id="fl5">شروط الاستخدام</a>
         <a href="about.html" id="fl6">من نحن</a>
         <a href="contact/" id="fl7">اتصل بنا</a>
-        <a href="https://t.me/aidreamweaver_bot" id="fl8">بوت تيليجرام</a>
+        <a href="/app/analyze" id="fl8">المفسّر المجاني</a>
     </div>
     <p class="footer-copy" id="footer-copy">© 2026 Weaver | نَسَّاج — منصة نسيج الأحلام بالذكاء الاصطناعي</p>
 </footer>
@@ -409,7 +418,7 @@ const T = {
         // Mission & Vision
         'mission-title':'مهمتنا ورؤيتنا',
         'mission-sub':'مهمتنا',
-        'mission-text':'تقديم تفسير عميق ودقيق للأحلام باستخدام الذكاء الاصطناعي، مع احترام خصوصية المستخدم وتقديم تجربة ثقافية غنية تربط الحلم بالتراث الإنساني.',
+        'mission-text':'تقديم قراءات تأملية لرموز الأحلام بأدوات مجانية على المنصة وتقارير تُعدّ يدوياً، مع احترام خصوصية المستخدم وتقديم تجربة ثقافية غنية تربط الحلم بالتراث الإنساني.',
         'vision-sub':'رؤيتنا',
         'vision-text':'أن نصبح أكبر منصة عربية وعالمية متخصصة في تفسير الأحلام وتحليلها، حيث يلتقي العلم بالتراث، ويُنسج الماضي بالحاضر.',
         
@@ -420,7 +429,7 @@ const T = {
         'val2-title':'احترام التراث',
         'val2-text':'نستلهم من الحضارات المصرية والبابلية واليونانية والإسلامية لنقدم تفسيرات ذات جذور ثقافية.',
         'val3-title':'الذكاء المسؤول',
-        'val3-text':'نستخدم أحدث تقنيات AI مع مراعاة الدقة والمسؤولية الأخلاقية في التفسير.',
+        'val3-text':'نوضّح حدود قراءاتنا بصدق: للتأمل والترفيه، ليست تنبؤاً ولا نصيحة طبية أو مالية.',
         'val4-title':'الشفافية',
         'val4-text':'نوضح كيفية عمل الخدمة، كيف نستخدم بياناتك، ونضعك دائماً في الصورة.',
         
@@ -434,11 +443,11 @@ const T = {
         why2:'✅ تفسيرات تراعي الثقافة العربية والإسلامية (ابن سيرين وغيره).',
         why3:'✅ خصوصية تامة: لا نحتفظ بتفاصيل أحلامك بعد التفسير.',
         why4:'✅ مدونة ثقافية غنية بالمعلومات عن الأحلام في الحضارات القديمة.',
-        why5:'✅ بوت تيليجرام سريع وسهل الاستخدام.',
+        why5:'✅ المفسّر المجاني سريع وسهل الاستخدام.',
         
         // Footer
         fl1:'الرئيسية', fl2:'المدونة', fl3:'الأسئلة الشائعة',
-        fl4:'سياسة الخصوصية', fl5:'شروط الاستخدام', fl6:'من نحن', fl7:'اتصل بنا', fl8:'بوت تيليجرام',
+        fl4:'سياسة الخصوصية', fl5:'شروط الاستخدام', fl6:'من نحن', fl7:'اتصل بنا', fl8:'المفسّر المجاني',
         'footer-copy':'© 2026 Weaver | نَسَّاج — منصة نسيج الأحلام بالذكاء الاصطناعي'
     },
     en: {
@@ -452,7 +461,7 @@ const T = {
         // Our Story
         'story-title':'Our Story',
         'story-p1':'<strong>Weaver</strong> started from a simple idea: how can AI weave the threads of our dreams and connect them to ancient civilizations? We are a team passionate about the intersection of AI, psychology, and cultural heritage.',
-        'story-p2':'We began our journey in 2025 with the goal of creating an Arabic platform specialized in dream interpretation using the latest AI technologies (Gemini, AI, AI), while preserving an interpretive methodology that respects Arab and Islamic culture and draws inspiration from great interpreters like Ibn Sirin.',
+        'story-p2':'We began our journey in 2025 with the goal of creating an Arabic platform specialized in dream interpretation with free on-site tools and manually prepared reports, while preserving an interpretive methodology that respects Arab and Islamic culture and draws inspiration from great interpreters like Ibn Sirin.',
         'story-p3':'Today, Weaver is steadily becoming the go-to reference for Arabic speakers in the world of digital dream interpretation.',
         
         // Mission & Vision
@@ -487,7 +496,7 @@ const T = {
         
         // Footer
         fl1:'Home', fl2:'Blog', fl3:'FAQ',
-        fl4:'Privacy Policy', fl5:'Terms of Use', fl6:'About Us', fl7:'Contact Us', fl8:'Telegram Bot',
+        fl4:'Privacy Policy', fl5:'Terms of Use', fl6:'About Us', fl7:'Contact Us', fl8:'Free Interpreter',
         'footer-copy':'© 2026 Weaver — AI Dream Weaving Platform'
     }
 };

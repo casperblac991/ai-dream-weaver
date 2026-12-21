@@ -1,46 +1,68 @@
-
 <!DOCTYPE html>
-<html>
-
+<html lang="ar" dir="rtl">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سجل الأحلام | Weaver نَسَّاج</title>
 <script src="/js/api-client.js"></script>
-<title>Dream History</title>
+<script src="/js/weaver-app.js"></script>
+<style>
+body{margin:0;background:#07051a;color:#eee;font-family:Arial,Tahoma,sans-serif}
+nav,main{max-width:900px;margin:auto}
+nav{padding:18px 20px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+nav a{color:#ffd166;text-decoration:none}
+main{padding:20px}
+.card{background:#17123a;border:1px solid #7445c5;border-radius:18px;padding:20px;margin:18px 0}
+button{cursor:pointer;border-radius:999px;padding:6px 16px}
+.muted{color:#b8acd5}
+</style>
 </head>
-
 <body>
-
-<h2>Dream History</h2>
-
-<button onclick="loadDreams()">Load Dreams</button>
-
-<ul id="dreamList"></ul>
-
+<nav>
+<a href="/">🌙 Weaver | نَسَّاج</a>
+<a href="/" data-nav="home">🏠 الرئيسية</a>
+<a href="/app/analyze.html" data-nav="interpret">فسّر حلمك</a>
+<a href="/app/community.html" data-nav="community">المجتمع</a>
+<a href="/app/lucid-lab.html#journal" data-nav="journal">📓 دفتر الأحلام</a>
+<a href="/blog.html" data-nav="blog">المدونة</a>
+<a href="/#pricing" data-nav="pricing">الأسعار</a>
+<a href="/#books" data-nav="books">📚 الكتب</a>
+<button type="button" id="langToggle" onclick="toggleLang()">EN</button>
+</nav>
+<main>
+<h1 id="pageTitle">سجل الأحلام</h1>
+<p class="muted" id="intro">هذا سجل دفتر أحلامك المحلي نفسه — الأحلام التي حلّلتها أو دوّنتها في هذا المتصفح. لا يُرسل ولا يُنشر أي شيء منه.</p>
+<div id="dreamList"></div>
+</main>
 <script>
-
-async function loadDreams(){
-
-let response = await fetch("/api/dreams")
-
-let data = await response.json()
-
-let list = document.getElementById("dreamList")
-
-list.innerHTML = ""
-
-data.dreams.forEach(dream => {
-
-let item = document.createElement("li")
-
-item.innerText = dream.dream + " → " + dream.interpretation
-
-list.appendChild(item)
-
-})
-
+var T={
+ar:{title:'سجل الأحلام | Weaver نَسَّاج',h1:'سجل الأحلام',
+intro:'هذا سجل دفتر أحلامك المحلي نفسه — الأحلام التي حلّلتها أو دوّنتها في هذا المتصفح. لا يُرسل ولا يُنشر أي شيء منه.',
+empty:'لا أحلام محفوظة بعد. فسّر حلماً أو دوّنه في الدفتر وسيظهر هنا.',del:'حذف',toggle:'EN',
+nav:{home:'🏠 الرئيسية',interpret:'فسّر حلمك',community:'المجتمع',journal:'📓 دفتر الأحلام',blog:'المدونة',pricing:'الأسعار',books:'📚 الكتب'}},
+en:{title:'Dream history | Weaver',h1:'Dream history',
+intro:'This is your local dream journal itself — dreams you analyzed or wrote down in this browser. Nothing here is sent or published.',
+empty:'No saved dreams yet. Interpret a dream or write one in the journal and it will appear here.',del:'Delete',toggle:'عربي',
+nav:{home:'🏠 Home',interpret:'Interpret',community:'Community',journal:'📓 Journal',blog:'Blog',pricing:'Pricing',books:'📚 Books'}}};
+var LANG=window.WeaverApp?WeaverApp.getLang():'ar';
+function render(){
+var list=document.getElementById('dreamList');
+var entries=window.WeaverApp?WeaverApp.loadJournal():[];
+if(!entries.length){list.innerHTML='<p class="muted">'+T[LANG].empty+'</p>';return;}
+list.innerHTML=entries.map(function(e,i){
+return '<article class="card"><b>'+WeaverApp.escapeHtml(WeaverApp.formatEntryDate(e,LANG))+'</b><p>'+
+WeaverApp.escapeHtml(e.dream)+'</p><button type="button" onclick="delEntry('+i+')">'+T[LANG].del+'</button></article>';
+}).join('');
 }
-
+function delEntry(i){if(window.WeaverApp&&WeaverApp.removeFromJournal(i,LANG))render();}
+function applyLang(l){LANG=l;if(window.WeaverApp)WeaverApp.setLang(l);
+document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.title=T[l].title;
+document.getElementById('pageTitle').textContent=T[l].h1;
+document.getElementById('intro').textContent=T[l].intro;
+document.querySelectorAll('[data-nav]').forEach(function(a){a.textContent=T[l].nav[a.dataset.nav]||a.textContent;});
+document.getElementById('langToggle').textContent=T[l].toggle;render();}
+function toggleLang(){applyLang(LANG==='ar'?'en':'ar');}
+applyLang(LANG);
 </script>
-
 </body>
-
 </html>

@@ -18,12 +18,18 @@ textarea{min-height:160px;resize:vertical}.chip{display:inline-block;margin:.25r
 .chip:hover{border-color:#f0c060;color:#f0c060}.result{display:none;white-space:pre-wrap;background:#110b22;border:1px solid #7445c5;border-radius:16px;padding:1.25rem;margin-top:1.25rem}
 .muted{color:rgba(226,217,243,.7);font-size:.92rem}.err{color:#ffb4a8}.icon{font-size:2rem}
 footer{text-align:center;padding:2rem 1rem;color:rgba(226,217,243,.6);border-top:1px solid rgba(124,58,237,.3)}
-:focus-visible{outline:3px solid #f0c060;outline-offset:2px}</style></head><body>
+:focus-visible{outline:3px solid #f0c060;outline-offset:2px}</style><script src="/js/weaver-app.js"></script></head><body>
 <nav><a class="logo" href="/">🌙 Weaver | نَسَّاج</a><div>
+<a href="/" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
 <a href="/app/analyze.html" data-ar="فسّر حلمك" data-en="Interpret">فسّر حلمك</a>
+<a href="/app/community.html" data-ar="المجتمع" data-en="Community">المجتمع</a>
+<a href="/app/lucid-lab.html#journal" data-ar="📓 دفتر الأحلام" data-en="📓 Journal">📓 دفتر الأحلام</a>
 <a href="/app/cosmic-dictionary.html" data-ar="قاموس الرموز" data-en="Symbols">قاموس الرموز</a>
 <a href="/app/lucid-lab.html" data-ar="مختبر الأحلام" data-en="Lucid Lab">مختبر الأحلام</a>
 <a href="/blog.html" data-ar="المدونة" data-en="Blog">المدونة</a>
+<a href="/#pricing" data-ar="الأسعار" data-en="Pricing">الأسعار</a>
+<a href="/#books" data-ar="📚 الكتب" data-en="📚 Books">📚 الكتب</a>
+<a href="/app/login.html" data-ar="تسجيل الدخول" data-en="Log in">تسجيل الدخول</a>
 <button type="button" id="langToggle" class="secondary" onclick="toggleLang()">EN</button></div></nav>
 <main><h1 data-ar="🔬 مختبر الأحلام الواعية" data-en="🔬 Lucid Dream Lab">🔬 مختبر الأحلام الواعية</h1>
 <p class="sub" data-ar="أدوات عملية مجانية: تقنيات الحلم الواعي، فحص الواقع، دفتر أحلام محلي، وحاسبة دورات النوم." data-en="Free practical tools: lucid techniques, reality checks, a local dream journal, and a sleep-cycle calculator.">أدوات…</p>
@@ -37,17 +43,18 @@ footer{text-align:center;padding:2rem 1rem;color:rgba(226,217,243,.6);border-top
 <div class="card"><label data-ar="وقت النوم" data-en="Bedtime">وقت النوم</label><input type="time" id="bed" value="23:00">
 <button type="button" onclick="cycles()" data-ar="احسب أوقات الاستيقاظ" data-en="Calculate wake times">احسب</button>
 <p id="cycleOut" style="margin-top:1rem"></p></div>
-<h2 data-ar="دفتر أحلامي (يُحفظ في متصفحك فقط)" data-en="My dream journal (saved only in your browser)">دفتر أحلامي</h2>
+<h2 id="journal" data-ar="📓 دفتر أحلامي (يُحفظ في متصفحك فقط)" data-en="📓 My dream journal (saved only in your browser)">📓 دفتر أحلامي</h2>
+<p class="muted" data-ar="هذا هو نفس الدفتر الذي تُحفظ فيه أحلامك تلقائياً عند تحليلها، وأحلام مذكرة رموز الأحلام — دفتر واحد في متصفحك، لا يُنشر أي شيء منه." data-en="This is the same journal your analyzed dreams auto-save to, and your dream-symbols notes — one journal in your browser; nothing in it is published.">دفتر واحد في متصفحك.</p>
 <div class="card"><textarea id="journalText" data-ar-ph="اكتب حلم الليلة فور استيقاظك…" data-en-ph="Write last night's dream as soon as you wake…" placeholder="اكتب حلمك…"></textarea>
 <button type="button" onclick="saveJournal()" data-ar="احفظ في الدفتر" data-en="Save to journal">احفظ</button>
 <div id="journalList" style="margin-top:1rem"></div></div></main>
 <footer>© 2026 Weaver | نَسَّاج — <span data-ar="قراءات تأملية للترفيه، ليست فتوى أو تشخيصاً." data-en="Reflective readings for entertainment, not a fatwa or diagnosis.">قراءات تأملية للترفيه، ليست فتوى أو تشخيصاً.</span></footer>
-<script>let LANG='ar';try{LANG=localStorage.getItem('weaver_lang')||'ar'}catch(e){}if(!['ar','en'].includes(LANG))LANG='ar';
+<script>let LANG=window.WeaverApp?WeaverApp.getLang():'ar';
 function applyLang(l){LANG=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
 document.querySelectorAll('[data-ar]').forEach(el=>{el.innerHTML=el.dataset[l]});
 document.querySelectorAll('[data-ar-ph]').forEach(el=>{el.placeholder=l==='ar'?el.dataset.arPh:el.dataset.enPh});
 const b=document.getElementById('langToggle');if(b)b.textContent=l==='ar'?'EN':'عربي';
-try{localStorage.setItem('weaver_lang',l)}catch(e){}if(window.onLang)onLang(l);}
+if(window.WeaverApp)WeaverApp.setLang(l);if(window.onLang)onLang(l);}
 function toggleLang(){applyLang(LANG==='ar'?'en':'ar')}
 document.addEventListener('DOMContentLoaded',()=>applyLang(LANG));</script><script>
 const TECH=[['🧠','MILD','كرّر قبل النوم: «المرة القادمة سأدرك أنني أحلم» وتخيّل نفسك واعياً في حلم سابق.','Repeat before sleep: "Next time I will realise I am dreaming" and visualise becoming lucid in a past dream.'],
@@ -55,7 +62,7 @@ const TECH=[['🧠','MILD','كرّر قبل النوم: «المرة القاد�
 ['✋','فحص الواقع','انظر ليديك واسأل «هل أحلم؟» 10 مرات يومياً؛ النصوص والساعات تتغير في الأحلام.','Look at your hands and ask "Am I dreaming?" 10x daily; text and clocks change in dreams.'],
 ['📓','دفتر الأحلام','دوّن حلمك فور الاستيقاظ؛ التدوين يقوّي التذكّر وهو أساس كل تقنية.','Write your dream immediately on waking; journaling strengthens recall and underpins every technique.']];
 function renderTech(){document.getElementById('tech').innerHTML=TECH.map(t=>'<article class="card"><div class="icon">'+t[0]+'</div><h2 style="margin:.3rem 0">'+t[1]+'</h2><p>'+(LANG==='ar'?t[2]:t[3])+'</p></article>').join('');}
-function rcKey(){return 'weaver_rc_'+new Date().toISOString().slice(0,10);}
+function rcKey(){var d=new Date();return 'weaver_rc_'+(window.WeaverApp?WeaverApp.localDateString(d):d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate());}
 function rc(){let n=+(localStorage.getItem(rcKey())||0)+1;try{localStorage.setItem(rcKey(),n)}catch(e){}document.getElementById('rcCount').textContent=n;}
 let timer=null;function remind(){const b=document.getElementById('remindBtn');
  if(timer){clearInterval(timer);timer=null;b.textContent=LANG==='ar'?'ذكّرني كل 30 دقيقة':'Remind me every 30 min';return;}
@@ -67,10 +74,10 @@ function cycles(){const v=document.getElementById('bed').value||'23:00';const[h,
  for(let i=3;i<=6;i++){const t=new Date(base.getTime()+(i*90+15)*60000);
   out.push(i+' '+(LANG==='ar'?'دورات':'cycles')+' → '+t.toLocaleTimeString(LANG==='ar'?'ar-EG':'en-GB',{hour:'2-digit',minute:'2-digit'}));}
  document.getElementById('cycleOut').innerHTML=out.join('<br>')+'<br><span class="muted">'+(LANG==='ar'?'(+15 دقيقة للاستغراق في النوم)':'(+15 min to fall asleep)')+'</span>';}
-function journal(){try{return JSON.parse(localStorage.getItem('weaver_journal')||'[]')}catch(e){return[]}}
-function renderJournal(){const j=journal();document.getElementById('journalList').innerHTML=j.length?j.map((e,i)=>'<div class="card"><b>'+e.date+'</b><p>'+e.dream.replace(/</g,'&lt;')+'</p><button class="secondary" onclick="delJournal('+i+')">'+(LANG==='ar'?'حذف':'Delete')+'</button></div>').join(''):'<p class="muted">'+(LANG==='ar'?'لا أحلام محفوظة بعد.':'No saved dreams yet.')+'</p>';}
-function saveJournal(){const t=document.getElementById('journalText').value.trim();if(!t)return;const j=journal();j.unshift({date:new Date().toISOString().slice(0,10),dream:t});try{localStorage.setItem('weaver_journal',JSON.stringify(j.slice(0,50)))}catch(e){}document.getElementById('journalText').value='';renderJournal();}
-function delJournal(i){const j=journal();j.splice(i,1);try{localStorage.setItem('weaver_journal',JSON.stringify(j))}catch(e){}renderJournal();}
+function journal(){return window.WeaverApp?WeaverApp.loadJournal():[]}
+function renderJournal(){const j=journal();const esc=window.WeaverApp?WeaverApp.escapeHtml:function(s){return String(s).replace(/</g,'&lt;')};document.getElementById('journalList').innerHTML=j.length?j.map((e,i)=>'<div class="card"><b>'+esc(WeaverApp.formatEntryDate(e,LANG))+'</b><p>'+esc(e.dream)+'</p><button type="button" class="secondary" onclick="delJournal('+i+')">'+(LANG==='ar'?'حذف':'Delete')+'</button></div>').join(''):'<p class="muted">'+(LANG==='ar'?'لا أحلام محفوظة بعد.':'No saved dreams yet.')+'</p>';}
+function saveJournal(){const t=document.getElementById('journalText').value.trim();if(!t)return;if(window.WeaverApp)WeaverApp.addToJournal(t,'lucid-lab');document.getElementById('journalText').value='';renderJournal();}
+function delJournal(i){if(window.WeaverApp&&WeaverApp.removeFromJournal(i,LANG))renderJournal();}
 window.onLang=()=>{renderTech();renderJournal();};
 document.getElementById('rcCount').textContent=localStorage.getItem(rcKey())||0;renderTech();renderJournal();
 </script></body></html>
