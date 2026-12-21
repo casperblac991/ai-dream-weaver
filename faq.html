@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الأسئلة الشائعة | FAQ | Weaver نَسَّاج</title>
-<meta name="description" content="كل ما تريد معرفته عن منصة Weaver — التفسير، الصور، الاشتراكات، والبوت">
+<meta name="description" content="كل ما تريد معرفته عن Weaver — التفسير المجاني، التقارير عبر واتساب، وكتب Gumroad">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"ما هي منصة Weaver نَسَّاج؟","acceptedAnswer":{"@type":"Answer","text":"Weaver هي منصة متكاملة لتفسير الأحلام بالذكاء الاصطناعي تجمع بين تقنيات الذكاء الاصطناعي والتراث الإسلامي والحضارات القديمة."}},
@@ -56,7 +56,16 @@ footer{text-align:center;padding:2.5rem 1.5rem;border-top:1px solid rgba(124,58,
 .fl a:hover{text-decoration:underline;}
 .fc2{color:rgba(226,217,243,.4);font-size:.8rem;}
 </style>
-</head>
+<style>/* truth/cosmetic 2026-12-21: contrast + no overlap */
+:root{--muted:rgba(237,233,248,.84)}
+body{overflow-x:hidden}
+p,li{overflow-wrap:break-word}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f0c060;outline-offset:2px}
+.footer-copy,.fc2,.page-title p{color:rgba(226,217,243,.82)!important}
+.faq-a p,.doc-section p,.doc-section ul{color:rgba(237,233,248,.88)}
+.faq-a a{color:#d8b4fe;text-decoration:underline}
+@media(max-width:640px){.container{padding-inline:1rem}.doc-section,.faq-item{padding-inline:1rem}}
+</style></head>
 <body class="ar">
 <div class="bg"></div>
 <canvas id="cv"></canvas>
@@ -77,7 +86,7 @@ footer{text-align:center;padding:2.5rem 1.5rem;border-top:1px solid rgba(124,58,
 <div class="container">
   <div class="page-title">
     <h1 id="pt">❓ الأسئلة الشائعة</h1>
-    <p id="pp">كل ما تريد معرفته عن Weaver — التفسير، الصور، الاشتراكات، والبوت</p>
+    <p id="pp">كل ما تريد معرفته عن Weaver — التفسير المجاني، التقارير عبر واتساب، وكتب Gumroad</p>
   </div>
 
   <!-- عن المنصة -->
@@ -86,7 +95,7 @@ footer{text-align:center;padding:2.5rem 1.5rem;border-top:1px solid rgba(124,58,
 
     <div class="faq-item">
       <div class="faq-q" onclick="toggle(this)"><span id="q1">ما هي منصة Weaver نَسَّاج؟</span><span class="faq-icon">+</span></div>
-      <div class="faq-a"><p id="a1">Weaver (نَسَّاج) منصة متكاملة لتفسير الأحلام بالذكاء الاصطناعي تجمع بين تراث الحضارات القديمة (مصر، بابل، يونان، الإسلام) وأحدث تقنيات الذكاء الاصطناعي <span class="tech-badge">AI</span> لتقديم تفسيرات تأملية، مع توليد صور فنية مستوحاة من حلمك.</p></div>
+      <div class="faq-a"><p id="a1">Weaver (نَسَّاج) منصة متكاملة لتفسير الأحلام بالذكاء الاصطناعي تجمع بين تراث الحضارات القديمة (مصر، بابل، يونان، الإسلام) وأحدث تقنيات الذكاء الاصطناعي <span class="tech-badge">AI</span> لتقديم تفسيرات تأملية، مع أدوات مجانية لقاموس الرموز ومختبر الأحلام الواعية وخريطة الحضارات.</p></div>
     </div>
 
     <div class="faq-item">
@@ -101,13 +110,13 @@ footer{text-align:center;padding:2.5rem 1.5rem;border-top:1px solid rgba(124,58,
 
     <div class="faq-item">
       <div class="faq-q" onclick="toggle(this)"><span id="q4">ما الفرق بين Weaver والمواقع الأخرى؟</span><span class="faq-icon">+</span></div>
-      <div class="faq-a"><p id="a4">Weaver يجمع: تفسير بالذكاء الاصطناعي + توليد صور فنية + موسوعة الحضارات القديمة + دعم كامل للعربية والإنجليزية. </p></div>
+      <div class="faq-a"><p id="a4">Weaver يجمع: تفسير مختصر مجاني + قاموس رموز + موسوعة الحضارات القديمة + دعم العربية والإنجليزية. لا نقدّم حالياً توليد صور 4K على الموقع. </p></div>
     </div>
   </div>
 
   <!-- الاشتراكات -->
   <div class="faq-section">
-    <div class="faq-section-title" id="sec2">💰 الاشتراكات والأسعار</div>
+    <div class="faq-section-title" id="sec2">💰 الأسعار وطريقة الطلب</div>
 
     <div class="faq-item">
       <div class="faq-q" onclick="toggle(this)"><span id="q5">ما الخيارات المدفوعة؟</span><span class="faq-icon">+</span></div>
@@ -116,7 +125,7 @@ footer{text-align:center;padding:2.5rem 1.5rem;border-top:1px solid rgba(124,58,
 
     <div class="faq-item">
       <div class="faq-q" onclick="toggle(this)"><span id="q6">كيف يتم الدفع؟</span><span class="faq-icon">+</span></div>
-      <div class="faq-a"><p id="a6">تقارير الأحلام تُطلب عبر <strong>واتساب</strong> ويُتفق على الدفع هناك (PayPal متوقف مؤقتاً). كتبنا الرقمية تُباع عبر <strong>Gumroad</strong> ببطاقة أو PayPal داخل Gumroad.</p></div>
+      <div class="faq-a"><p id="a6">تقارير الأحلام تُطلب يدوياً عبر <strong>واتساب</strong>: يُتفق على وسيلة الدفع ووقت التسليم في المحادثة قبل الدفع (أزرار PayPal على الموقع متوقفة حالياً، ولا نعد بتسليم فوري أو ضمان استرداد عام). كتبنا الرقمية تُباع وتُسلَّم عبر <strong>Gumroad</strong> بشروط Gumroad وسياسة الاسترداد الخاصة به، والسعر في صفحة Gumroad هو المعتمد.</p></div>
     </div>
 
     <div class="faq-item">
@@ -132,21 +141,21 @@ footer{text-align:center;padding:2.5rem 1.5rem;border-top:1px solid rgba(124,58,
 
   <!-- البوت والميزات -->
   <div class="faq-section">
-    <div class="faq-section-title" id="sec3">🤖 البوت والميزات</div>
+    <div class="faq-section-title" id="sec3">🔮 المفسّر المجاني والميزات</div>
 
     <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)"><span id="q9">كيف أستخدم بوت تيليجرام؟</span><span class="faq-icon">+</span></div>
-      <div class="faq-a"><p id="a9">1. افتح <a href="https://t.me/aidreamweaver_bot" target="_blank">@aidreamweaver_bot</a> على تيليجرام<br>2. اضغط Start أو أرسل /start<br>3. اكتب وصف حلمك بالعربية أو الإنجليزية<br>4. انتظر بضع ثوانٍ — ستصلك التفسير والصورة</p></div>
+      <div class="faq-q" onclick="toggle(this)"><span id="q9">أين أفسّر حلمي؟</span><span class="faq-icon">+</span></div>
+      <div class="faq-a"><p id="a9">ابدأ بأداة التفسير المجانية على المنصة: <a href="/app/analyze">/app/analyze</a> — تعمل في متصفحك بلا تسجيل. للتقرير الكامل PDF اطلبه عبر واتساب من الصفحة الرئيسية.</p></div>
     </div>
 
     <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)"><span id="q10">ما جودة الصور المولَّدة؟</span><span class="faq-icon">+</span></div>
-      <div class="faq-a"><p id="a10">الصور تُولَّد باستخدام نماذج توليد صور بدقة 1024×1024 (أساسي) وجودة أعلى حسب الخطة. جودة سينمائية مستوحاة من رموز حلمك.</p></div>
+      <div class="faq-q" onclick="toggle(this)"><span id="q10">هل تولّدون صوراً 4K من الحلم؟</span><span class="faq-icon">+</span></div>
+      <div class="faq-a"><p id="a10">لا — لا نقدّم حالياً خدمة توليد صور (4K أو غيرها) على الموقع، ولا نبيعها ضمن أي باقة. المتاح: التفسير المختصر المجاني، قاموس الرموز، والتقرير الكامل PDF عبر واتساب.</p></div>
     </div>
 
     <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)"><span id="q11">هل البوت يدعم العربية كاملاً؟</span><span class="faq-icon">+</span></div>
-      <div class="faq-a"><p id="a11">نعم، البوت يفهم العربية الفصحى والعامية ويرد بالعربية، كما يدعم الإنجليزية بشكل كامل. يترجم البوت تلقائياً لتوليد الصورة ثم يرسل التفسير بلغتك.</p></div>
+      <div class="faq-q" onclick="toggle(this)"><span id="q11">هل يدعم الموقع العربية والإنجليزية؟</span><span class="faq-icon">+</span></div>
+      <div class="faq-a"><p id="a11">نعم، الصفحات الرئيسية والأدوات بالعربية والإنجليزية. مساعد الموقع قد يرد بمساعدة خدمة ذكاء اصطناعي أو برد محلي احتياطي، وقد يخطئ — تحقق من الأسعار وطريقة الطلب في هذه الصفحة وقسم العروض.</p></div>
     </div>
   </div>
 
@@ -156,7 +165,7 @@ footer{text-align:center;padding:2.5rem 1.5rem;border-top:1px solid rgba(124,58,
 
     <div class="faq-item">
       <div class="faq-q" onclick="toggle(this)"><span id="q12">هل أحلامي خاصة وسرية؟</span><span class="faq-icon">+</span></div>
-      <div class="faq-a"><p id="a12">نعم. لا نشارك أحلامك أو بياناتك مع أطراف ثالثة. تُستخدم البيانات فقط لتحسين جودة التفسير. راجع <a href="/privacy.html">سياسة الخصوصية</a> لمزيد من التفاصيل.</p></div>
+      <div class="faq-a"><p id="a12">أداة التفسير المجانية تعمل في متصفحك. إذا استخدمت مساعد الموقع، تُرسل رسالتك إلى خدمة المساعد لمعالجتها وتُحفظ المحادثة في متصفحك (localStorage)؛ لا ترسل بيانات حساسة. طلبات واتساب وكتب Gumroad وعروض الشركاء تخضع لسياسات تلك الجهات. التفاصيل في <a href="/privacy.html">سياسة الخصوصية</a>.</p></div>
     </div>
   </div>
 
@@ -172,7 +181,7 @@ footer{text-align:center;padding:2.5rem 1.5rem;border-top:1px solid rgba(124,58,
     <a href="/blog.html" id="fl2">المدونة</a>
     <a href="/privacy.html" id="fl3">سياسة الخصوصية</a>
     <a href="/terms.html" id="fl4">شروط الاستخدام</a>
-    <a href="https://t.me/aidreamweaver_bot" id="fl5">بوت تيليجرام</a>
+    <a href="/app/analyze" id="fl5">المفسّر المجاني</a>
   </div>
   <p class="fc2" id="fcp">© 2026 Weaver | نَسَّاج — منصة نسيج الأحلام بالذكاء الاصطناعي</p>
 </footer>
@@ -194,42 +203,42 @@ function toggle(el) {
 const T = {
 ar:{
   n1:'الرئيسية',n2:'المدونة',n3:'الأسعار',ncta:'🔮 جرب المنصة',
-  pt:'❓ الأسئلة الشائعة',pp:'كل ما تريد معرفته عن Weaver — التفسير، الصور، الاشتراكات، والبوت',
-  sec1:'🔮 عن المنصة',sec2:'💰 الاشتراكات والأسعار',sec3:'🤖 البوت والميزات',sec4:'🔒 الخصوصية والأمان',
+  pt:'❓ الأسئلة الشائعة',pp:'كل ما تريد معرفته عن Weaver — التفسير المجاني، التقارير عبر واتساب، وكتب Gumroad',
+  sec1:'🔮 عن المنصة',sec2:'💰 الأسعار وطريقة الطلب',sec3:'🤖 الأدوات والميزات',sec4:'🔒 الخصوصية والأمان',
   q1:'ما هي منصة Weaver نَسَّاج؟',a1:'Weaver منصة متكاملة لتفسير الأحلام بالذكاء الاصطناعي تجمع تراث الحضارات القديمة مع تقنية <span class="tech-badge">AI</span> لتقديم تفسيرات تأملية وقراءة للرموز.',
   q2:'كيف يعمل التفسير بالذكاء الاصطناعي؟',a2:'يستخدم نظامنا نماذج ذكاء اصطناعي تستلهم تفسيرات ابن سيرين والنابلسي والموروث الإسلامي والحضارات القديمة.',
   q3:'هل التفسير يعتمد على منهجية إسلامية؟',a3:'نعم. يستند النظام إلى منهجية ابن سيرين (654–728م) ويعتمد على رمزية القرآن الكريم واللغة العربية. التفسير للاستئناس وليس فتوى دينية.',
   q4:'ما الفرق بين Weaver والمواقع الأخرى؟',a4:'Weaver يجمع: تفسير AI + قاموس رموز + موسوعة الحضارات + دعم عربي/إنجليزي كامل. ',
   q5:'ما الخيارات المدفوعة؟',a5:'التفسير المختصر مجاني. التقرير الكامل PDF لحلم واحد 4.99 €، وباقة 5 تقارير 14.99 € — الطلب عبر واتساب. لا اشتراكات شهرية حالياً.',
-  q6:'كيف يتم الدفع؟',a6:'تقارير الأحلام عبر واتساب (PayPal متوقف مؤقتاً). الكتب الرقمية عبر Gumroad.',
+  q6:'كيف يتم الدفع؟',a6:'التقارير تُطلب يدوياً عبر واتساب ويُتفق على الدفع والتسليم قبل الدفع؛ أزرار PayPal متوقفة، ولا وعد بتسليم فوري أو ضمان استرداد عام. الكتب عبر Gumroad بشروطه.',
   q7:'هل يوجد اشتراك شهري؟',a7:'لا، لا اشتراكات ولا تجديد تلقائي حالياً.',
   q8:'هل هناك نسخة مجانية؟',a8:'نعم: تحليل الحلم وقاموس الرموز ومختبر الأحلام مجانية بلا تسجيل.',
-  q9:'كيف أستخدم بوت تيليجرام؟',a9:'1. افتح @aidreamweaver_bot<br>2. اضغط /start<br>3. اكتب وصف حلمك<br>4. احصل على التفسير والصورة خلال ثوانٍ',
-  q10:'ما جودة الصور المولَّدة؟',a10:'صور سينمائية بنماذج توليد صور — 1024×1024 للأساسي وجودة أعلى حسب الخطة.',
-  q11:'هل البوت يدعم العربية كاملاً؟',a11:'نعم، يفهم الفصحى والعامية ويرد بالعربية. يدعم الإنجليزية كاملاً أيضاً.',
-  q12:'هل أحلامي خاصة وسرية؟',a12:'نعم. لا نشارك بياناتك مع أطراف ثالثة. راجع <a href="/privacy.html">سياسة الخصوصية</a>.',
+  q9:'أين أفسّر حلمي؟',a9:'ابدأ بأداة التفسير المجانية /app/analyze بلا تسجيل. التقرير الكامل PDF عبر واتساب من الصفحة الرئيسية.',
+  q10:'هل تولّدون صوراً 4K من الحلم؟',a10:'لا، لا نقدّم حالياً توليد صور على الموقع ولا نبيعه ضمن أي باقة.',
+  q11:'هل يدعم الموقع العربية والإنجليزية؟',a11:'نعم. مساعد الموقع قد يرد بخدمة ذكاء اصطناعي أو برد محلي احتياطي وقد يخطئ؛ تحقق من الأسعار هنا.',
+  q12:'هل أحلامي خاصة وسرية؟',a12:'المفسّر المجاني يعمل في متصفحك. رسائل المساعد تُرسل لخدمة المساعد وتُحفظ المحادثة في متصفحك؛ لا ترسل بيانات حساسة. راجع سياسة الخصوصية.',
   'cta-text':'لم تجد إجابتك؟ جرّب المنصة مباشرة','cta-btn':'🔮 جرب المنصة الآن',
-  fl1:'الرئيسية',fl2:'المدونة',fl3:'سياسة الخصوصية',fl4:'شروط الاستخدام',fl5:'بوت تيليجرام',
+  fl1:'الرئيسية',fl2:'المدونة',fl3:'سياسة الخصوصية',fl4:'شروط الاستخدام',fl5:'المفسّر المجاني',
   fcp:'© 2026 Weaver | نَسَّاج — منصة نسيج الأحلام بالذكاء الاصطناعي'
 },
 en:{
   n1:'Home',n2:'Blog',n3:'Pricing',ncta:'🔮 Try Platform',
-  pt:'❓ Frequently Asked Questions',pp:'Everything you need to know about Weaver — interpretation, images, subscriptions, and the bot',
-  sec1:'🔮 About the Platform',sec2:'💰 Subscriptions & Pricing',sec3:'🤖 Bot & Features',sec4:'🔒 Privacy & Security',
+  pt:'❓ Frequently Asked Questions',pp:'Everything you need to know about Weaver — free interpretation, WhatsApp reports, and Gumroad books',
+  sec1:'🔮 About the Platform',sec2:'💰 Prices & Ordering',sec3:'🔮 Free Interpreter & Features',sec4:'🔒 Privacy & Security',
   q1:'What is Weaver?',a1:'Weaver is a complete AI-powered dream interpretation platform combining ancient civilization heritage (Egypt, Babylon, Greece, Islam) with <span class="tech-badge">AI</span> technology to deliver reflective interpretations and AI-generated artwork.',
   q2:'How does AI interpretation work?',a2:'Your dream description is analyzed using AI models inspired by Ibn Sirin\'s methodology, Al-Nablusi, and Islamic heritage. The system considers context, emotions, and dream symbols for a complete interpretation.',
   q3:'Is the interpretation based on Islamic methodology?',a3:'Yes. The system is grounded in Ibn Sirin\'s methodology (654–728 CE) using Quranic symbolism and Arabic linguistics. Interpretations are for reflection and not religious rulings.',
   q4:'How is Weaver different from other sites?',a4:'Weaver combines: AI interpretation + symbol dictionary + ancient civilization encyclopedia + full Arabic/English support.',
   q5:'What are the paid options?',a5:'Short interpretation is free. A full PDF report for one dream is €4.99, a pack of 5 reports €14.99 — ordered via WhatsApp. No monthly subscriptions currently.',
-  q6:'How do I pay?',a6:'Dream reports are ordered via WhatsApp (PayPal paused). Digital books are sold via Gumroad.',
+  q6:'How do I pay?',a6:'Reports are ordered manually via WhatsApp; payment and delivery time are agreed before you pay. PayPal buttons are paused, and we promise no instant delivery or blanket refund guarantee. Books are sold by Gumroad under its terms.',
   q7:'Is there a monthly subscription?',a7:'No — no subscriptions or auto-renewal currently.',
   q8:'Is there a free version?',a8:'Yes: dream analysis, the symbol dictionary and the lucid lab are free with no sign-up.',
-  q9:'How do I use the Telegram bot?',a9:'1. Open @aidreamweaver_bot<br>2. Press /start<br>3. Type your dream description<br>4. Get interpretation and image within seconds',
-  q10:'What is the quality of generated images?',a10:'Cinematic quality images using image models — 1024×1024 for Basic, higher quality by plan.',
-  q11:'Does the bot fully support Arabic?',a11:'Yes, it understands both formal and colloquial Arabic and replies in Arabic. Full English support is also available.',
-  q12:'Are my dreams private and confidential?',a12:'Yes. We do not share your data with third parties. See our <a href="/privacy.html">Privacy Policy</a> for details.',
+  q9:'Where do I interpret my dream?',a9:'Start with the free interpreter at /app/analyze, no sign-up. The full PDF report is ordered via WhatsApp from the homepage.',
+  q10:'Do you generate 4K images from dreams?',a10:'No — we do not currently offer image generation on the site or in any bundle.',
+  q11:'Does the site support Arabic and English?',a11:'Yes. The site assistant may reply via an AI service or a local fallback and can be wrong; verify prices here.',
+  q12:'Are my dreams private and confidential?',a12:'The free interpreter runs in your browser. Assistant messages are sent to the assistant service and the chat is stored in your browser; do not send sensitive data. See the privacy policy.',
   'cta-text':'Didn\'t find your answer? Try the platform directly','cta-btn':'🔮 Try the Platform Now',
-  fl1:'Home',fl2:'Blog',fl3:'Privacy Policy',fl4:'Terms of Use',fl5:'Telegram Bot',
+  fl1:'Home',fl2:'Blog',fl3:'Privacy Policy',fl4:'Terms of Use',fl5:'Free Interpreter',
   fcp:'© 2026 Weaver — AI Dream Weaving Platform'
 }
 };

@@ -78,12 +78,11 @@
 (function () {
   'use strict';
   var NAV = {
-    ar: { n3: '👥 المجتمع', n4: '🧪 مختبر الأحلام', n_dict: '🌌 القاموس الكوني', n_map: '🌍 خارطة الأحلام', n_test: '🧠 تحليل الشخصية', n_offers: '💎 عروض خاصة', loginBtn: '🔐 تسجيل الدخول', signupBtn: '🚀 إنشاء حساب' },
-    en: { n3: '👥 Community', n4: '🧪 Dream Lab', n_dict: '🌌 Cosmic Dictionary', n_map: '🌍 Dream Map', n_test: '🧠 Personality Analysis', n_offers: '💎 Special Offers', loginBtn: '🔐 Log in', signupBtn: '🚀 Sign up' }
+    ar: { n3: '👥 المجتمع', n4: '🧪 مختبر الأحلام', n_dict: '🌌 القاموس الكوني', n_map: '🌍 خارطة الأحلام', n_test: '🧠 تحليل الشخصية', n_offers: '💎 عروض خاصة', n_symbols: '🌙 رموز الأحلام', n_journal: '📓 دفتر الأحلام', n_pricing: '💎 الأسعار', n_books: '📚 الكتب', loginBtn: '🔐 تسجيل الدخول', signupBtn: '🚀 إنشاء حساب' },
+    en: { n3: '👥 Community', n4: '🧪 Dream Lab', n_dict: '🌌 Cosmic Dictionary', n_map: '🌍 Dream Map', n_test: '🧠 Personality Analysis', n_offers: '💎 Special Offers', n_symbols: '🌙 Dream Symbols', n_journal: '📓 Dream Journal', n_pricing: '💎 Pricing', n_books: '📚 Books', loginBtn: '🔐 Log in', signupBtn: '🚀 Sign up' }
   };
   document.addEventListener('DOMContentLoaded', function () {
     var links = document.querySelectorAll('a[href^="/set-lang/"]');
-    if (!links.length) return;
     try {
       if (typeof T !== 'undefined' && T.ar && T.en) {
         Object.assign(T.ar, NAV.ar);

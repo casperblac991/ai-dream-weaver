@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Cinzel+Decorative:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
-:root{--bg:#04010e;--surface:rgba(18,6,46,.7);--surface2:rgba(30,10,60,.85);--purple:#7c3aed;--purple2:#a855f7;--purple3:#c084fc;--gold:#f0c060;--gold2:#fde68a;--pink:#ec4899;--text:#ede9f8;--muted:rgba(237,233,248,.58);--border:rgba(124,58,237,.25);--border2:rgba(240,192,96,.35);--r:16px;--r2:24px;--rp:50px;--ease:.3s cubic-bezier(.4,0,.2,1)}
+:root{--bg:#04010e;--surface:rgba(18,6,46,.7);--surface2:rgba(30,10,60,.85);--purple:#7c3aed;--purple2:#a855f7;--purple3:#c084fc;--gold:#f0c060;--gold2:#fde68a;--pink:#ec4899;--text:#ede9f8;--muted:rgba(237,233,248,.84);--border:rgba(124,58,237,.25);--border2:rgba(240,192,96,.35);--r:16px;--r2:24px;--rp:50px;--ease:.3s cubic-bezier(.4,0,.2,1)}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
 body{font-family:'Tajawal','DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.9;overflow-x:hidden}
 body[lang="en"]{font-family:'DM Sans','Tajawal',sans-serif}
@@ -86,7 +86,16 @@ footer{border-top:1px solid var(--border);padding:2.5rem 0 2rem;text-align:cente
 @media(max-width:900px){nav{padding:.85rem 1.2rem}.nav-menu{display:none}.hamburger{display:flex}}
 @media(max-width:600px){.container{padding:3rem 1rem 4rem}.doc-section{padding:1.5rem 1.2rem}}
   </style>
-</head>
+<style>/* truth/cosmetic 2026-12-21: contrast + no overlap */
+:root{--muted:rgba(237,233,248,.84)}
+body{overflow-x:hidden}
+p,li{overflow-wrap:break-word}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f0c060;outline-offset:2px}
+.footer-copy,.fc2,.page-title p{color:rgba(226,217,243,.82)!important}
+.faq-a p,.doc-section p,.doc-section ul{color:rgba(237,233,248,.88)}
+.faq-a a{color:#d8b4fe;text-decoration:underline}
+@media(max-width:640px){.container{padding-inline:1rem}.doc-section,.faq-item{padding-inline:1rem}}
+</style></head>
 <body lang="ar">
 <div class="bg-canvas"></div>
 <div class="stars-layer" id="stars"></div>
@@ -98,7 +107,7 @@ footer{border-top:1px solid var(--border);padding:2.5rem 0 2rem;text-align:cente
     <li><a href="index.html#pricing" id="nav-pricing">الأسعار</a></li>
     <li><a href="faq.html" id="nav-faq">الأسئلة</a></li>
     <li><div class="lang-group"><button class="lang-btn active" id="btn-ar" onclick="setLang('ar')">🇸🇦 عربي</button><button class="lang-btn" id="btn-en" onclick="setLang('en')">🇬🇧 English</button></div></li>
-    <li><a href="https://t.me/aidreamweaver_bot" class="nav-cta" id="nav-cta" target="_blank" rel="noopener">🤖 البوت</a></li>
+    <li><a href="/app/analyze" class="nav-cta" id="nav-cta" target="_blank" rel="noopener">🔮 المفسّر المجاني</a></li>
   </ul>
   <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
 </nav>
@@ -108,7 +117,7 @@ footer{border-top:1px solid var(--border);padding:2.5rem 0 2rem;text-align:cente
   <a href="index.html#pricing" onclick="closeMenu()" id="m-pricing">الأسعار</a>
   <a href="faq.html" onclick="closeMenu()" id="m-faq">الأسئلة</a>
   <div class="lang-group"><button class="lang-btn active" id="m-btn-ar" onclick="setLang('ar');closeMenu()">🇸🇦 عربي</button><button class="lang-btn" id="m-btn-en" onclick="setLang('en');closeMenu()">🇬🇧 English</button></div>
-  <a href="https://t.me/aidreamweaver_bot" class="mobile-cta-d" target="_blank" rel="noopener" id="m-cta">🤖 جرب البوت</a>
+  <a href="/app/analyze" class="mobile-cta-d" target="_blank" rel="noopener" id="m-cta">🔮 جرّب المفسّر</a>
 </div>
 
 <div class="container">
@@ -117,64 +126,41 @@ footer{border-top:1px solid var(--border);padding:2.5rem 0 2rem;text-align:cente
     <h1 id="hero-title">شروط الاستخدام</h1>
     <p id="hero-sub">يرجى قراءة هذه الشروط بعناية قبل استخدام منصة Weaver</p>
   </div>
-  <p class="last-updated" id="last-updated">آخر تحديث: 7 مارس 2026</p>
+  <p class="last-updated" id="last-updated">آخر تحديث: 21 ديسمبر 2026</p>
 
   <div class="doc-section reveal">
     <h2><span class="icon">📋</span> <span id="s1-title">قبول الشروط</span></h2>
-    <p id="s1-p1">باستخدامك لمنصة Weaver (نَسَّاج) — سواء عبر الموقع الإلكتروني على aidreamweaver.store أو بوت تيليجرام — فإنك توافق على الالتزام بهذه الشروط. إذا كنت لا توافق على أي من هذه الشروط، يرجى التوقف عن استخدام المنصة.</p>
-    <p id="s1-p2">نحتفظ بحق تعديل هذه الشروط في أي وقت. سيتم إشعارك بالتغييرات الجوهرية عبر البوت أو الموقع.</p>
+    <p id="s1-p1">باستخدامك منصة Weaver (نَسَّاج) على aidreamweaver.store فإنك توافق على هذه الشروط. الخدمات الحالية: أدوات تفسير مجانية، تقارير PDF تُطلب يدوياً عبر واتساب، وكتب رقمية عبر Gumroad. لا توجد اشتراكات حالياً.</p>
+    <p id="s1-p2">قد نعدّل هذه الشروط عند تغيّر الخدمات؛ النسخة المنشورة هنا بتاريخها هي السارية.</p>
   </div>
 
   <div class="doc-section reveal">
     <h2><span class="icon">🔮</span> <span id="s2-title">طبيعة الخدمة</span></h2>
-    <p id="s2-p1">تقدم Weaver خدمة تفسير الأحلام بالذكاء الاصطناعي استناداً إلى التراث الإسلامي ومنهجية ابن سيرين. يجب أن تكون على علم بما يلي:</p>
+    <p id="s2-p1">تقدّم Weaver قراءات تأملية لرموز الأحلام مستلهمة من التراث الإسلامي وحضارات قديمة وعلم النفس. يجب أن تعلم:</p>
     <div class="warning-box"><p id="s2-warn">⚠️ التفسيرات المقدمة هي للتأمل والاستئناس فقط وليست فتاوى دينية أو توجيهات قانونية أو طبية أو نفسية. لا تتخذ قرارات مصيرية بناءً على تفسيرات الأحلام.</p></div>
-    <ul id="s2-list">
-      <li>التفسيرات مولَّدة بالذكاء الاصطناعي وليست من عالم دين متخصص</li>
-      <li>دقة التفسير تعتمد على تفاصيل الوصف المقدَّم</li>
-      <li>الصور المولَّدة هي تعبير فني ولا تعكس بالضرورة الحقيقة الحرفية للحلم</li>
-    </ul>
+    <ul id="s2-list"><li>القراءات مولَّدة أو مساعَدة بالذكاء الاصطناعي وقد تخطئ، وليست من عالم دين أو مختص</li><li>لا نقدّم حالياً توليد صور 4K على الموقع</li><li>مساعد الموقع قد يرد بخدمة ذكاء اصطناعي أو برد محلي احتياطي؛ الأسعار المعتمدة هي المنشورة في قسم العروض والأسئلة الشائعة</li></ul>
   </div>
 
   <div class="doc-section reveal">
-    <h2><span class="icon">👤</span> <span id="s3-title">حساب المستخدم والاشتراك</span></h2>
-    <ul id="s3-list">
-      <li>يجب أن يكون عمرك 13 عاماً أو أكثر لاستخدام الخدمة</li>
-      <li>أنت مسؤول عن الحفاظ على سرية بيانات حسابك</li>
-      <li>الاشتراك شخصي غير قابل للتحويل لحساب آخر</li>
-      <li>يُمنع مشاركة حساب اشتراك واحد بين عدة مستخدمين</li>
-      <li>نحتفظ بحق تعليق أو إلغاء الحسابات التي تنتهك هذه الشروط</li>
-    </ul>
+    <h2><span class="icon">👤</span> <span id="s3-title">استخدام الأدوات المجانية</span></h2>
+    <ul id="s3-list"><li>الأدوات المجانية (المفسّر، القاموس، مختبر الأحلام) بلا حساب وبلا اشتراك</li><li>يجب أن يكون عمرك 13 عاماً أو أكثر، أو تستخدم الموقع بإشراف وليّ</li><li>لا ترسل بيانات حساسة (صحية، مالية، كلمات مرور) في المساعد أو واتساب</li><li>قد نوقف إساءة الاستخدام أو الأتمتة المفرطة</li></ul>
   </div>
 
   <div class="doc-section reveal">
-    <h2><span class="icon">💳</span> <span id="s4-title">المدفوعات والاسترداد</span></h2>
-    <ul id="s4-list">
-      <li>جميع المدفوعات تُعالَج عبر <span class="highlight">Gumroad</span> وتخضع لسياستهم</li>
-      <li>الاشتراكات تتجدد تلقائياً شهرياً حتى الإلغاء</li>
-      <li>يمكن إلغاء الاشتراك في أي وقت عبر لوحة Gumroad</li>
-      <li>لا توجد استردادات تلقائية للمدفوعات المكتملة — يُقيَّم كل طلب استرداد بشكل فردي</li>
-      <li>في حالة خلل تقني يمنعك من استخدام الخدمة، تواصل معنا لمناقشة التعويض</li>
-    </ul>
+    <h2><span class="icon">💳</span> <span id="s4-title">التقارير المدفوعة والكتب والاسترداد</span></h2>
+    <ul id="s4-list"><li>التقرير الكامل PDF: <span class="highlight">4.99 €</span> لحلم واحد، أو باقة 5 تقارير <span class="highlight">14.99 €</span> تُستخدم خلال شهر — باقة لمرة واحدة، ليست اشتراكاً ولا تتجدد تلقائياً</li><li>الطلب يدوي عبر واتساب؛ يُتفق على وسيلة الدفع ووقت التسليم في المحادثة قبل الدفع. أزرار PayPal على الموقع متوقفة حالياً</li><li>لا نعد بتسليم فوري ولا بضمان استرداد عام. إذا لم يصلك تقرير اتفقنا عليه، راسلنا عبر واتساب وسنعمل على إكماله أو حلّ الأمر معك؛ حقوقك القانونية كمستهلك لا تتأثر بهذه الشروط</li><li>الكتب الرقمية يبيعها ويسلّمها <span class="highlight">Gumroad</span> بشروطه وسياسة الاسترداد الخاصة به، والسعر في صفحة Gumroad هو المعتمد</li><li>عروض الشركاء في صفحة العروض من جهات خارجية بشروطها، وقد نحصل على عمولة؛ لسنا طرفاً في عقودها</li></ul>
   </div>
 
   <div class="doc-section reveal">
     <h2><span class="icon">🚫</span> <span id="s5-title">الاستخدام المحظور</span></h2>
     <p id="s5-intro">يُمنع منعاً باتاً استخدام المنصة في أي من التالي:</p>
-    <ul id="s5-list">
-      <li>نشر محتوى مسيء، تحريضي، أو مخالف للآداب العامة</li>
-      <li>محاولة استغلال أو إساءة استخدام نظام التفسير</li>
-      <li>إرسال معلومات كاذبة أو مضللة للحصول على تفسيرات</li>
-      <li>إعادة بيع أو توزيع التفسيرات أو الصور المولَّدة تجارياً دون إذن</li>
-      <li>محاولة اختراق أو تعطيل الخدمة أو البنية التحتية</li>
-      <li>استخدام البوت لأغراض SPAM أو الرسائل الجماعية</li>
-    </ul>
+    <ul id="s5-list"><li>نشر محتوى مسيء أو مخالف للقانون</li><li>إساءة استخدام الأدوات أو المساعد أو إغراقهما بالطلبات</li><li>إعادة بيع تقاريرنا أو كتبنا أو محتوى الموقع تجارياً دون إذن</li><li>محاولة اختراق الموقع أو تعطيله أو انتحال Weaver لطلب مال أو بيانات</li></ul>
   </div>
 
   <div class="doc-section reveal">
     <h2><span class="icon">🎨</span> <span id="s6-title">الملكية الفكرية</span></h2>
     <p id="s6-p1">جميع المحتويات على الموقع — نصوص، تصاميم، شعار Weaver، مقالات المدونة — هي ملكية فكرية لـ Weaver ومحمية بقوانين حقوق النشر.</p>
-    <p id="s6-p2">التفسيرات والصور المولَّدة لك شخصياً يمكنك استخدامها للأغراض الشخصية غير التجارية. يُمنع إعادة نشرها تجارياً أو نسبها لجهة أخرى.</p>
+    <p id="s6-p2">تقريرك الشخصي لاستخدامك الشخصي غير التجاري. نص حلمك يبقى لك.</p>
   </div>
 
   <div class="doc-section reveal">
@@ -195,13 +181,13 @@ footer{border-top:1px solid var(--border);padding:2.5rem 0 2rem;text-align:cente
 
   <div class="doc-section reveal">
     <h2><span class="icon">📞</span> <span id="s9-title">التواصل معنا</span></h2>
-    <p id="s9-p1">لأي استفسارات حول هذه الشروط، تواصل معنا مباشرة عبر بوت تيليجرام أو عبر الموقع.</p>
+    <p id="s9-p1">لأي استفسار حول هذه الشروط أو طلب تقرير، تواصل عبر واتساب من قسم العروض بالصفحة الرئيسية.</p>
   </div>
 
   <div class="contact-card reveal">
     <h3 id="contact-title">📬 هل لديك سؤال حول الشروط؟</h3>
     <p id="contact-text">فريقنا جاهز للإجابة على أي استفسار</p>
-    <a href="https://t.me/aidreamweaver_bot" class="btn btn-primary" target="_blank" rel="noopener" id="contact-btn">🤖 تواصل معنا</a>
+    <a href="/app/analyze" class="btn btn-primary" target="_blank" rel="noopener" id="contact-btn">🤖 تواصل معنا</a>
   </div>
 </div>
 
@@ -213,7 +199,7 @@ footer{border-top:1px solid var(--border);padding:2.5rem 0 2rem;text-align:cente
       <a href="faq.html" id="f-faq">الأسئلة</a>
       <a href="privacy.html" id="f-privacy">الخصوصية</a>
       <a href="terms.html" id="f-terms" style="color:var(--gold)">الشروط</a>
-      <a href="https://t.me/aidreamweaver_bot" target="_blank" rel="noopener" id="f-bot">بوت Weaver</a>
+      <a href="/app/analyze" target="_blank" rel="noopener" id="f-bot">المفسّر المجاني</a>
     </div>
     <p class="footer-copy" id="f-copy">© 2026 Weaver | نَسَّاج — منصة تفسير الأحلام بالذكاء الاصطناعي</p>
     <p class="footer-copy">aidreamweaver.store</p>
@@ -228,42 +214,42 @@ document.addEventListener('click',function(e){const d=document.getElementById('m
 (function(){const o=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');o.unobserve(x.target);}});},{threshold:.08,rootMargin:'0px 0px -30px 0px'});document.querySelectorAll('.reveal').forEach(el=>o.observe(el));})();
 const T={
   ar:{_dir:'rtl',_lang:'ar',_title:'شروط الاستخدام | Weaver نَسَّاج',
-    'nav-home':'الرئيسية','nav-blog':'المدونة','nav-pricing':'الأسعار','nav-faq':'الأسئلة','nav-cta':'🤖 البوت',
-    'm-home':'الرئيسية','m-blog':'المدونة','m-pricing':'الأسعار','m-faq':'الأسئلة','m-cta':'🤖 جرب البوت',
+    'nav-home':'الرئيسية','nav-blog':'المدونة','nav-pricing':'الأسعار','nav-faq':'الأسئلة','nav-cta':'🔮 المفسّر المجاني',
+    'm-home':'الرئيسية','m-blog':'المدونة','m-pricing':'الأسعار','m-faq':'الأسئلة','m-cta':'🔮 جرّب المفسّر',
     'hero-badge':'📜 شروط الاستخدام','hero-title':'شروط الاستخدام','hero-sub':'يرجى قراءة هذه الشروط بعناية قبل استخدام منصة Weaver',
-    'last-updated':'آخر تحديث: 7 مارس 2026',
-    's1-title':'قبول الشروط','s1-p1':'باستخدامك لمنصة Weaver، فإنك توافق على الالتزام بهذه الشروط.','s1-p2':'نحتفظ بحق تعديل الشروط. سيتم إشعارك بالتغييرات الجوهرية.',
-    's2-title':'طبيعة الخدمة','s2-p1':'تقدم Weaver تفسير الأحلام بالذكاء الاصطناعي استناداً إلى التراث الإسلامي ومنهجية ابن سيرين.',
+    'last-updated':'آخر تحديث: 21 ديسمبر 2026',
+    's1-title':'قبول الشروط','s1-p1':'باستخدامك Weaver على aidreamweaver.store توافق على هذه الشروط. الخدمات: أدوات مجانية، تقارير PDF عبر واتساب يدوياً، وكتب Gumroad. لا اشتراكات حالياً.','s1-p2':'قد نعدّل الشروط عند تغيّر الخدمات؛ النسخة المنشورة هنا هي السارية.',
+    's2-title':'طبيعة الخدمة','s2-p1':'قراءات تأملية لرموز الأحلام من التراث وعلم النفس:',
     's2-warn':'⚠️ التفسيرات للتأمل والاستئناس فقط وليست فتاوى دينية أو توجيهات قانونية أو طبية. لا تتخذ قرارات مصيرية بناءً على تفسيرات الأحلام.',
-    's2-list':'<li>التفسيرات مولَّدة بالذكاء الاصطناعي وليست من عالم دين</li><li>الدقة تعتمد على تفاصيل الوصف المقدَّم</li><li>الصور تعبير فني وليست حرفية</li>',
-    's3-title':'الاشتراك','s3-list':'<li>يجب أن يكون عمرك 13 عاماً أو أكثر</li><li>أنت مسؤول عن سرية بياناتك</li><li>الاشتراك شخصي غير قابل للتحويل</li><li>يُمنع مشاركة حساب واحد بين عدة مستخدمين</li>',
-    's4-title':'المدفوعات','s4-list':'<li>المدفوعات عبر <span class="highlight">Gumroad</span></li><li>الاشتراكات تتجدد تلقائياً شهرياً</li><li>يمكن الإلغاء في أي وقت</li><li>لا استردادات تلقائية — كل حالة تُقيَّم فردياً</li>',
-    's5-title':'الاستخدام المحظور','s5-intro':'يُمنع:','s5-list':'<li>المحتوى المسيء أو التحريضي</li><li>إساءة استخدام نظام التفسير</li><li>إعادة البيع التجاري للتفسيرات أو الصور</li><li>محاولة اختراق الخدمة</li><li>استخدام البوت للـ SPAM</li>',
-    's6-title':'الملكية الفكرية','s6-p1':'جميع محتويات الموقع ملكية فكرية لـ Weaver.','s6-p2':'التفسيرات والصور الشخصية للاستخدام الشخصي غير التجاري فقط.',
+    's2-list':'<li>قراءات مساعَدة بالذكاء الاصطناعي وقد تخطئ، وليست فتوى أو نصيحة طبية/مالية</li><li>لا توليد صور 4K حالياً على الموقع</li><li>المساعد قد يرد بخدمة AI أو رد محلي؛ الأسعار المعتمدة في قسم العروض والأسئلة</li>',
+    's3-title':'الأدوات المجانية','s3-list':'<li>المفسّر والقاموس والمختبر مجاناً بلا حساب أو اشتراك</li><li>العمر 13+ أو بإشراف وليّ</li><li>لا ترسل بيانات حساسة في المساعد أو واتساب</li>',
+    's4-title':'التقارير والكتب والاسترداد','s4-list':'<li>تقرير PDF بـ4.99 € أو باقة 5 تقارير بـ14.99 € خلال شهر — ليست اشتراكاً ولا تتجدد</li><li>الطلب يدوي عبر واتساب ويُتفق على الدفع والتسليم قبل الدفع؛ أزرار PayPal متوقفة</li><li>لا وعد بتسليم فوري أو ضمان استرداد عام؛ إن لم يصلك تقرير متفق عليه راسلنا لحلّه، وحقوقك القانونية محفوظة</li><li>الكتب عبر Gumroad بشروطه وسياسة استرداده</li><li>عروض الشركاء خارجية بشروطها وقد تدفع عمولة</li>',
+    's5-title':'الاستخدام المحظور','s5-intro':'يُمنع:','s5-list':'<li>محتوى مسيء أو مخالف للقانون</li><li>إساءة استخدام الأدوات أو المساعد</li><li>إعادة بيع تقاريرنا أو كتبنا دون إذن</li><li>اختراق الموقع أو انتحال Weaver</li>',
+    's6-title':'الملكية الفكرية','s6-p1':'جميع محتويات الموقع ملكية فكرية لـ Weaver.','s6-p2':'تقريرك لاستخدامك الشخصي غير التجاري، ونص حلمك يبقى لك.',
     's7-title':'تحديد المسؤولية','s7-p1':'تُقدَّم الخدمة "كما هي". لا نتحمل المسؤولية عن:','s7-list':'<li>القرارات المبنية على التفسيرات</li><li>انقطاعات الخدمة المؤقتة</li><li>دقة التفسيرات في جميع الحالات</li>',
     's8-title':'القانون المطبَّق','s8-p1':'نخضع لمبادئ القانون الدولي للإنترنت. النزاعات تُحل بالتسوية الودية أولاً.',
-    's9-title':'التواصل','s9-p1':'لأي استفسارات، تواصل عبر البوت أو الموقع.',
+    's9-title':'التواصل','s9-p1':'تواصل عبر واتساب من قسم العروض بالصفحة الرئيسية.',
     'contact-title':'📬 هل لديك سؤال حول الشروط؟','contact-text':'فريقنا جاهز للإجابة','contact-btn':'🤖 تواصل معنا',
-    'f-home':'الرئيسية','f-blog':'المدونة','f-faq':'الأسئلة','f-privacy':'الخصوصية','f-terms':'الشروط','f-bot':'بوت Weaver',
+    'f-home':'الرئيسية','f-blog':'المدونة','f-faq':'الأسئلة','f-privacy':'الخصوصية','f-terms':'الشروط','f-bot':'المفسّر المجاني',
     'f-copy':'© 2026 Weaver | نَسَّاج — منصة تفسير الأحلام بالذكاء الاصطناعي'},
   en:{_dir:'ltr',_lang:'en',_title:'Terms of Service | Weaver نَسَّاج',
-    'nav-home':'Home','nav-blog':'Blog','nav-pricing':'Pricing','nav-faq':'FAQ','nav-cta':'🤖 Bot',
-    'm-home':'Home','m-blog':'Blog','m-pricing':'Pricing','m-faq':'FAQ','m-cta':'🤖 Try the Bot',
+    'nav-home':'Home','nav-blog':'Blog','nav-pricing':'Pricing','nav-faq':'FAQ','nav-cta':'🔮 Free Interpreter',
+    'm-home':'Home','m-blog':'Blog','m-pricing':'Pricing','m-faq':'FAQ','m-cta':'🔮 Try the Interpreter',
     'hero-badge':'📜 Terms of Service','hero-title':'Terms of Service','hero-sub':'Please read these terms carefully before using the Weaver platform',
-    'last-updated':'Last updated: March 7, 2026',
-    's1-title':'Acceptance of Terms','s1-p1':'By using the Weaver (نَسَّاج) platform — via aidreamweaver.store or the Telegram bot — you agree to be bound by these terms.','s1-p2':'We reserve the right to modify these terms at any time. You will be notified of significant changes via the bot or website.',
-    's2-title':'Nature of Service','s2-p1':'Weaver provides AI-powered dream interpretation based on Islamic heritage and Ibn Sirin\'s methodology. Please be aware:',
+    'last-updated':'Last updated: December 21, 2026',
+    's1-title':'Acceptance of Terms','s1-p1':'By using Weaver at aidreamweaver.store you agree to these terms. Current services: free tools, PDF reports ordered manually via WhatsApp, and Gumroad books. There are currently no subscriptions.','s1-p2':'We may update these terms when services change; the version published here applies.',
+    's2-title':'Nature of Service','s2-p1':'Reflective readings of dream symbols from heritage and psychology:',
     's2-warn':'⚠️ Interpretations are for reflection and personal insight only — not religious rulings, legal advice, or medical/psychological guidance. Do not make life-altering decisions based solely on dream interpretations.',
-    's2-list':'<li>Interpretations are AI-generated, not from a qualified religious scholar</li><li>Accuracy depends on the level of detail in your description</li><li>Generated images are artistic expressions, not literal depictions of your dream</li>',
-    's3-title':'Account & Subscription','s3-list':'<li>You must be 13 years or older to use the service</li><li>You are responsible for keeping your account credentials secure</li><li>Subscriptions are personal and non-transferable</li><li>Sharing one subscription account among multiple users is prohibited</li>',
-    's4-title':'Payments & Refunds','s4-list':'<li>All payments processed through <span class="highlight">Gumroad</span></li><li>Subscriptions renew automatically monthly until cancelled</li><li>Cancel anytime via your Gumroad dashboard</li><li>No automatic refunds — each request evaluated individually</li>',
-    's5-title':'Prohibited Use','s5-intro':'Strictly prohibited:','s5-list':'<li>Offensive, inflammatory, or inappropriate content</li><li>Attempting to exploit or abuse the interpretation system</li><li>Commercially reselling generated interpretations or images without permission</li><li>Attempting to hack or disrupt the service</li><li>Using the bot for SPAM or mass messaging</li>',
-    's6-title':'Intellectual Property','s6-p1':'All site content — texts, designs, Weaver logo, blog articles — are intellectual property of Weaver.','s6-p2':'Your personal interpretations and generated images may be used for non-commercial personal purposes only.',
+    's2-list':'<li>AI-assisted readings can be wrong; not a fatwa or medical/financial advice</li><li>No 4K image generation is currently offered on the site</li><li>The assistant may reply via an AI service or local fallback; published offer/FAQ prices prevail</li>',
+    's3-title':'Free Tools','s3-list':'<li>Interpreter, dictionary and lab are free, no account or subscription</li><li>Age 13+ or with a guardian</li><li>Do not send sensitive data via the assistant or WhatsApp</li>',
+    's4-title':'Reports, Books & Refunds','s4-list':'<li>PDF report €4.99, or 5 reports €14.99 to use within a month — not a subscription, no auto-renewal</li><li>Ordered manually via WhatsApp; payment and delivery agreed before you pay; PayPal buttons are paused</li><li>No instant-delivery promise or blanket refund guarantee; if an agreed report does not arrive, message us to resolve it — your statutory rights are unaffected</li><li>Books are sold by Gumroad under its terms and refund policy</li><li>Partner offers are third-party, under their terms, and may pay us a commission</li>',
+    's5-title':'Prohibited Use','s5-intro':'Strictly prohibited:','s5-list':'<li>Offensive or unlawful content</li><li>Abusing the tools or assistant</li><li>Reselling our reports or books without permission</li><li>Hacking the site or impersonating Weaver</li>',
+    's6-title':'Intellectual Property','s6-p1':'All site content — texts, designs, Weaver logo, blog articles — are intellectual property of Weaver.','s6-p2':'Your report is for personal non-commercial use; your dream text remains yours.',
     's7-title':'Limitation of Liability','s7-p1':'The service is provided "as is". Weaver is not liable for:','s7-list':'<li>Decisions made based on dream interpretations</li><li>Temporary service interruptions</li><li>Accuracy of AI interpretations in all cases</li>',
     's8-title':'Governing Law','s8-p1':'These terms are governed by international internet and electronic commerce law principles. Disputes are resolved through amicable settlement first.',
-    's9-title':'Contact Us','s9-p1':'For any questions about these terms, contact us directly via the Telegram bot or website.',
+    's9-title':'Contact Us','s9-p1':'Contact us via WhatsApp from the homepage offers section.',
     'contact-title':'📬 Have a question about the terms?','contact-text':'Our team is ready to answer any inquiry','contact-btn':'🤖 Contact Us',
-    'f-home':'Home','f-blog':'Blog','f-faq':'FAQ','f-privacy':'Privacy','f-terms':'Terms','f-bot':'Weaver Bot',
+    'f-home':'Home','f-blog':'Blog','f-faq':'FAQ','f-privacy':'Privacy','f-terms':'Terms','f-bot':'Free Interpreter',
     'f-copy':'© 2026 Weaver | نَسَّاج — AI Dream Interpretation Platform'}
 };
 function setLang(lang){

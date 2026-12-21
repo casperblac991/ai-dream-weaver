@@ -9,6 +9,7 @@
     <meta name="description" content="Discover community dreams - اكتشف أحلام المجتمع">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/weaver-app.js"></script>
     <style>*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'Tajawal',sans-serif;background:#050210;color:#e2d9f3;line-height:1.6}body.en{font-family:'Inter',sans-serif;direction:ltr;text-align:left}body.ar{direction:rtl;text-align:right}:root{--gold:#f0c060;--purple:#a855f7;--deep:#7c3aed;--pink:#ec4899;--bg:#050210;--surface:rgba(30,10,60,0.75);--text:#e2d9f3;--muted:rgba(226,217,243,0.65)}.bg-layer{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 20% 50%,#1e0a3c 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,#0c0a3e 0%,transparent 50%),#050210}#star-canvas{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}nav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:.75rem 2rem;background:rgba(5,2,16,.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(124,58,237,.4);flex-wrap:wrap;gap:.5rem}.logo{font-size:1.5rem;font-weight:900;display:flex;align-items:center;gap:5px;flex-shrink:0}.logo-en{background:linear-gradient(135deg,#f0c060,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.logo-ar{color:#a855f7}.logo-sep{color:#f0c060}.nav-links{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}.nav-links a{color:var(--text);text-decoration:none;font-size:.85rem;transition:color .2s}.nav-links a:hover,.nav-links a.active{color:var(--gold)}.nav-cta{background:linear-gradient(135deg,#7c3aed,#ec4899);color:white!important;padding:.4rem 1.1rem;border-radius:50px;font-size:.82rem;font-weight:700}.lang-btns{display:flex;gap:5px}.lb{background:rgba(30,10,60,.8);color:var(--gold);border:1px solid rgba(124,58,237,.5);padding:.3rem .7rem;border-radius:50px;cursor:pointer;font-size:.78rem;font-weight:700;transition:all .2s;font-family:inherit}.lb.on,.lb:hover{background:#7c3aed;color:white;border-color:#7c3aed}.container{max-width:900px;margin:2rem auto;padding:0 1.5rem}.page-title{text-align:center;font-size:clamp(1.8rem,4vw,2.5rem);font-weight:900;color:var(--gold);margin-bottom:1rem}.page-subtitle{text-align:center;color:var(--muted);font-size:1rem;margin-bottom:2.5rem}.filters{display:flex;gap:.75rem;margin-bottom:2rem;background:var(--surface);padding:1rem;border-radius:18px;border:1px solid rgba(124,58,237,.3);justify-content:center;flex-wrap:wrap}.filter-btn{padding:.6rem 1.5rem;border:none;background:transparent;color:var(--muted);border-radius:50px;cursor:pointer;font-weight:600;font-size:.9rem;transition:all .3s;font-family:inherit}.filter-btn:hover{background:rgba(124,58,237,.2);color:var(--gold)}.filter-btn.active{background:linear-gradient(135deg,#7c3aed,#ec4899);color:white}.dream-card{background:var(--surface);border:1px solid rgba(124,58,237,.3);border-radius:18px;padding:1.75rem;margin-bottom:2rem;transition:all .3s}.dream-card:hover{transform:translateY(-2px);border-color:rgba(168,85,247,.6);box-shadow:0 8px 24px rgba(124,58,237,.25)}.dream-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem}.avatar{width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}.dream-author{flex:1}.author-name{font-weight:700;color:var(--text);margin-bottom:.2rem}.dream-time{font-size:.82rem;color:var(--muted)}.dream-title{font-size:1.35rem;font-weight:700;margin-bottom:.85rem;color:var(--gold)}.dream-text{color:var(--text);margin-bottom:1.25rem;line-height:1.8;font-size:.95rem}.dream-image{width:100%;border-radius:14px;margin-bottom:1.25rem;max-height:450px;object-fit:cover}.interpretation-box{background:rgba(124,58,237,.15);border-right:3px solid var(--purple);padding:1.25rem;border-radius:12px;margin-bottom:1rem}body.en .interpretation-box{border-right:none;border-left:3px solid var(--purple)}.interp-title{font-weight:700;color:var(--purple);margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem;font-size:.95rem}.interp-text{color:var(--text);line-height:1.75;font-size:.9rem}.dream-tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.25rem}.tag{background:rgba(168,85,247,.2);color:var(--purple);padding:.35rem .95rem;border-radius:50px;font-size:.82rem;font-weight:600}.dream-actions{display:flex;gap:1.25rem;padding-top:1.25rem;border-top:1px solid rgba(124,58,237,.25)}.action-btn{display:flex;align-items:center;gap:.5rem;background:none;border:none;color:var(--muted);cursor:pointer;font-size:.92rem;transition:all .3s;padding:.6rem 1.1rem;border-radius:50px;font-family:inherit;font-weight:600}.action-btn:hover{background:rgba(124,58,237,.15);color:var(--gold)}.action-btn.liked{color:#ec4899}.action-icon{font-size:1.15rem}.loading{text-align:center;padding:3rem 1.5rem}.spinner{border:3px solid rgba(124,58,237,.3);border-top:3px solid var(--gold);border-radius:50%;width:45px;height:45px;animation:spin 1s linear infinite;margin:0 auto 1.25rem}@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}.loading-text{color:var(--muted);font-size:.95rem}.empty-state{text-align:center;padding:4rem 2rem}.empty-icon{font-size:4.5rem;margin-bottom:1.5rem;opacity:.5}.empty-title{font-size:1.5rem;font-weight:700;color:var(--text);margin-bottom:.75rem}.empty-text{color:var(--muted);font-size:1rem}footer{text-align:center;padding:2.5rem 1.5rem;border-top:1px solid rgba(124,58,237,.25);margin-top:3rem}.footer-links{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-bottom:1rem}.footer-links a{color:var(--gold);text-decoration:none;font-size:.85rem}.footer-links a:hover{text-decoration:underline}.footer-copy{color:var(--muted);font-size:.8rem}@media(max-width:768px){nav{padding:.65rem 1rem}.filters{padding:.85rem;gap:.5rem}.dream-card{padding:1.25rem}.dream-actions{gap:.85rem;flex-wrap:wrap}}</style>
 <link rel="canonical" href="https://aidreamweaver.store/feed.html"></head>
 <body class="ar">
@@ -23,6 +24,9 @@
 <a href="/blog" id="n4">المدونة</a>
 <a href="/faq" id="n5">الأسئلة</a>
 <a href="feed.html" class="active" id="n6">🌙 الخلاصة</a>
+<a href="/app/community.html" id="n7">👥 المجتمع</a>
+<a href="/app/lucid-lab.html#journal" id="n8">📓 دفتر الأحلام</a>
+<a href="/#books" id="n9">📚 الكتب</a>
 <div class="lang-btns">
 <button class="lb on" id="btn-ar" onclick="setLang('ar')">🇸🇦 عربي</button>
 <button class="lb" id="btn-en" onclick="setLang('en')">🇬🇧 English</button>
@@ -56,10 +60,10 @@
 <script>
 (function(){const cv=document.getElementById('star-canvas');const ctx=cv.getContext('2d');let stars=[];function resize(){cv.width=window.innerWidth;cv.height=window.innerHeight}function spawn(){stars=[];for(let i=0;i<180;i++){stars.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.5+.3,o:Math.random(),d:(Math.random()*.016+.004)*(Math.random()<.5?1:-1)})}}function draw(){ctx.clearRect(0,0,cv.width,cv.height);stars.forEach(s=>{s.o+=s.d;if(s.o>1||s.o<0)s.d*=-1;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${s.o.toFixed(2)})`;ctx.fill()});requestAnimationFrame(draw)}window.addEventListener('resize',()=>{resize();spawn()});resize();spawn();draw()})();
 
-const T={ar:{n1:'الرئيسية',n2:'المميزات',n3:'الأسعار',n4:'المدونة',n5:'الأسئلة',n6:'🌙 الخلاصة','n-cta':'🔮 جرب المنصة','page-title':'🌙 الخلاصة الاجتماعية','page-subtitle':'اكتشف أحلام المجتمع وشارك تجربتك مع الآخرين','filter-recent':'🕐 الأحدث','filter-trending':'🔥 الرائجة','filter-featured':'⭐ المميزة','loading-text':'جاري تحميل الأحلام...',fl1:'الرئيسية',fl2:'المدونة',fl3:'الأسئلة الشائعة',fl4:'سياسة الخصوصية',fl5:'شروط الاستخدام',fl6:'بوت تيليجرام','footer-copy':'© 2026 Weaver | نَسَّاج — منصة نسيج الأحلام بالذكاء الاصطناعي'},
-en:{n1:'Home',n2:'Features',n3:'Pricing',n4:'Blog',n5:'FAQ',n6:'🌙 Feed','n-cta':'🔮 Try Platform','page-title':'🌙 Social Dream Feed','page-subtitle':'Discover community dreams and share your experience','filter-recent':'🕐 Recent','filter-trending':'🔥 Trending','filter-featured':'⭐ Featured','loading-text':'Loading dreams...',fl1:'Home',fl2:'Blog',fl3:'FAQ',fl4:'Privacy Policy',fl5:'Terms of Use',fl6:'Telegram Bot','footer-copy':'© 2026 Weaver — AI Dream Weaving Platform'}};
+const T={ar:{n1:'الرئيسية',n2:'المميزات',n3:'الأسعار',n4:'المدونة',n5:'الأسئلة',n6:'🌙 الخلاصة',n7:'👥 المجتمع',n8:'📓 دفتر الأحلام',n9:'📚 الكتب','n-cta':'🔮 جرب المنصة','page-title':'🌙 الخلاصة الاجتماعية','page-subtitle':'أحلام عامة من المجتمع عند توفرها — التفسير من صفحة المجتمع لا ينشر حلمك','filter-recent':'🕐 الأحدث','filter-trending':'🔥 الرائجة','filter-featured':'⭐ المميزة','loading-text':'جاري تحميل الأحلام...',fl1:'الرئيسية',fl2:'المدونة',fl3:'الأسئلة الشائعة',fl4:'سياسة الخصوصية',fl5:'شروط الاستخدام',fl6:'بوت تيليجرام','footer-copy':'© 2026 Weaver | نَسَّاج — منصة نسيج الأحلام بالذكاء الاصطناعي'},
+en:{n1:'Home',n2:'Features',n3:'Pricing',n4:'Blog',n5:'FAQ',n6:'🌙 Feed',n7:'👥 Community',n8:'📓 Journal',n9:'📚 Books','n-cta':'🔮 Try Platform','page-title':'🌙 Social Dream Feed','page-subtitle':'Public community dreams when available — interpreting from the community page does not post your dream','filter-recent':'🕐 Recent','filter-trending':'🔥 Trending','filter-featured':'⭐ Featured','loading-text':'Loading dreams...',fl1:'Home',fl2:'Blog',fl3:'FAQ',fl4:'Privacy Policy',fl5:'Terms of Use',fl6:'Telegram Bot','footer-copy':'© 2026 Weaver — AI Dream Weaving Platform'}};
 
-let currentLang='ar';function setLang(l){const body=document.body;const html=document.documentElement;body.className=l;html.setAttribute('lang',l);html.setAttribute('dir',l==='ar'?'rtl':'ltr');document.getElementById('btn-ar').classList.toggle('on',l==='ar');document.getElementById('btn-en').classList.toggle('on',l==='en');const t=T[l];Object.keys(t).forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=t[id]});try{localStorage.setItem('weaver_lang',l)}catch(e){}currentLang=l}
+let currentLang='ar';function setLang(l){const body=document.body;const html=document.documentElement;body.className=l;html.setAttribute('lang',l);html.setAttribute('dir',l==='ar'?'rtl':'ltr');document.getElementById('btn-ar').classList.toggle('on',l==='ar');document.getElementById('btn-en').classList.toggle('on',l==='en');const t=T[l];Object.keys(t).forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=t[id]});if(window.WeaverApp)WeaverApp.setLang(l);currentLang=l}
 
 // ✅ Supabase URL و KEY (تم التحديث)
 const SUPABASE_URL = 'https://xgmjonmivhwnhkvljbqs.supabase.co';
@@ -131,7 +135,7 @@ function displayDreams(dreams) {
         feedContainer.innerHTML = '';
     }
     if (dreams.length === 0 && currentPage === 1) {
-        feedContainer.innerHTML = `<div class="empty-state"><div class="empty-icon">🌙</div><h3 class="empty-title">${currentLang==='ar'?'لا توجد أحلام بعد':'No dreams yet'}</h3><p class="empty-text">${currentLang==='ar'?'كن أول من يشارك حلمه مع المجتمع!':'Be the first to share!'}</p></div>`;
+        feedContainer.innerHTML = `<div class="empty-state"><div class="empty-icon">🌙</div><h3 class="empty-title">${currentLang==='ar'?'لا توجد أحلام بعد':'No dreams yet'}</h3><p class="empty-text">${currentLang==='ar'?'لا أحلام عامة معروضة حالياً.':'No public dreams are shown right now.'}</p></div>`;
         return;
     }
     dreams.forEach(dream => {
@@ -143,7 +147,8 @@ function displayDreams(dreams) {
 function createDreamCard(dream) {
     const interpTitle = currentLang === 'ar' ? '💡 التفسير' : '💡 Interpretation';
     const shareText = currentLang === 'ar' ? 'مشاركة' : 'Share';
-    return `<div class="dream-card" data-dream-id="${dream.id}"><div class="dream-header"><img src="${dream.user.avatar || 'https://ui-avatars.com/api/?name='+encodeURIComponent(dream.user.username)+'&background=a855f7&color=fff'}" alt="${dream.user.username}" class="avatar"><div class="dream-author"><div class="author-name">${dream.user.username}</div><div class="dream-time">${formatTimeAgo(dream.created_at)}</div></div></div><h3 class="dream-title">${dream.dream_title}</h3><p class="dream-text">${truncateText(dream.dream_text,250)}</p>${dream.generated_image_url?`<img src="${dream.generated_image_url}" alt="Dream" class="dream-image" loading="lazy">`:''}<div class="interpretation-box"><div class="interp-title">${interpTitle}</div><div class="interp-text">${truncateText(dream.interpretation,180)}</div></div>${dream.tags&&dream.tags.length>0?`<div class="dream-tags">${dream.tags.map(tag=>`<span class="tag">#${tag}</span>`).join('')}</div>`:''}<div class="dream-actions"><button class="action-btn like-btn ${dream.user_has_liked?'liked':''}" data-dream-id="${dream.id}"><span class="action-icon">${dream.user_has_liked?'❤️':'🤍'}</span><span>${dream.likes_count}</span></button><button class="action-btn comment-btn" data-dream-id="${dream.id}"><span class="action-icon">💬</span><span>${dream.comments_count}</span></button><button class="action-btn share-btn" data-dream-id="${dream.id}"><span class="action-icon">🔗</span><span>${shareText}</span></button></div></div>`;
+    const esc=window.WeaverApp?WeaverApp.escapeHtml:function(s){return String(s==null?"":s)};
+    return `<div class="dream-card" id="dream-${esc(dream.id)}" data-dream-id="${esc(dream.id)}"><div class="dream-header"><img src="${dream.user.avatar || 'https://ui-avatars.com/api/?name='+encodeURIComponent(dream.user.username)+'&background=a855f7&color=fff'}" alt="${esc(dream.user.username)}" class="avatar"><div class="dream-author"><div class="author-name">${esc(dream.user.username)}</div><div class="dream-time">${formatTimeAgo(dream.created_at)}</div></div></div><h3 class="dream-title">${esc(dream.dream_title)}</h3><p class="dream-text">${esc(truncateText(dream.dream_text,250))}</p>${dream.generated_image_url?`<img src="${dream.generated_image_url}" alt="Dream" class="dream-image" loading="lazy">`:''}<div class="interpretation-box"><div class="interp-title">${interpTitle}</div><div class="interp-text">${esc(truncateText(dream.interpretation,180))}</div></div>${dream.tags&&dream.tags.length>0?`<div class="dream-tags">${dream.tags.map(tag=>`<span class="tag">#${esc(tag)}</span>`).join('')}</div>`:''}<div class="dream-actions"><button class="action-btn like-btn ${dream.user_has_liked?'liked':''}" data-dream-id="${dream.id}"><span class="action-icon">${dream.user_has_liked?'❤️':'🤍'}</span><span>${dream.likes_count}</span></button><button class="action-btn comment-btn" data-dream-id="${dream.id}"><span class="action-icon">💬</span><span>${dream.comments_count}</span></button><button class="action-btn share-btn" data-dream-id="${dream.id}"><span class="action-icon">🔗</span><span>${shareText}</span></button></div></div>`;
 }
 
 function setupActionButtons() {
@@ -178,7 +183,7 @@ async function toggleLike(dreamId, btn) {
 }
 
 function shareDream(dreamId) {
-    const url = `${window.location.origin}/dream/${dreamId}`;
+    const url = `${window.location.origin}/feed.html#dream-${encodeURIComponent(dreamId)}`;
     if (navigator.share) {
         navigator.share({
             title: currentLang === 'ar' ? 'شارك هذا الحلم' : 'Share this dream',
@@ -231,7 +236,12 @@ function getMockDreams() {
 }
 
 function displayMockDreams() {
-    displayDreams(getMockDreams());
+    const feedContainer = document.getElementById('dreamsFeed');
+    feedContainer.innerHTML = '<div class="empty-state"><p class="empty-text">' +
+        (currentLang==='ar'?'⚠️ تعذّر تحميل الأحلام العامة الآن. الأمثلة التالية توضيحية فقط وليست منشورات حقيقية من المجتمع.':'⚠️ Public dreams could not be loaded right now. The examples below are illustrative only, not real community posts.') +
+        '</p></div>';
+    getMockDreams().forEach(dream => { feedContainer.innerHTML += createDreamCard(dream); });
+    setupActionButtons();
 }
 
 document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -255,7 +265,7 @@ window.addEventListener('scroll', () => {
 
 document.addEventListener('DOMContentLoaded', function() {
     let lang = 'ar';
-    try { lang = localStorage.getItem('weaver_lang') || 'ar'; } catch(e) {}
+    lang = window.WeaverApp ? WeaverApp.getLang() : 'ar';
     setLang(lang);
     loadDreams();
 });

@@ -5,41 +5,64 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KEHTRWRYB"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0KEHTRWRYB');</script>
 
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="العروض المتاحة من شركاء Weaver حسب موقع الزائر.">
+  <meta name="description" content="عروض Weaver: تفسير مجاني وتقارير واتساب 4.99€/14.99€، إضافة إلى عروض شركاء خارجية قد تدفع عمولة. Weaver offers and third-party partner offers.">
   <title>العروض الخاصة | نَسَّاج</title>
   <link rel="stylesheet" href="/app/css/cpagrip-offers.css">
+  <script src="/js/weaver-app.js"></script>
   <script src="/app/js/cpagrip-offers.js" defer></script>
 </head>
 <body>
   <nav class="nav" aria-label="التنقل الرئيسي">
-    <a href="/">Weaver | نَسَّاج</a>
-    <a href="/app/community">المجتمع</a>
+    <a href="/">🌙 Weaver | نَسَّاج</a>
+    <a href="/" data-ar="🏠 الرئيسية" data-en="🏠 Home">🏠 الرئيسية</a>
+    <a href="/app/analyze.html" data-ar="فسّر حلمك" data-en="Interpret">فسّر حلمك</a>
+    <a href="/app/community.html" data-ar="المجتمع" data-en="Community">المجتمع</a>
+    <a href="/app/lucid-lab.html#journal" data-ar="📓 دفتر الأحلام" data-en="📓 Journal">📓 دفتر الأحلام</a>
+    <a href="/blog.html" data-ar="المدونة" data-en="Blog">المدونة</a>
+    <a href="/#pricing" data-ar="الأسعار" data-en="Pricing">الأسعار</a>
+    <a href="/#books" data-ar="📚 الكتب" data-en="📚 Books">📚 الكتب</a>
+    <button type="button" id="langToggle" onclick="toggleLang()" style="background:#7445c5;color:#fff;border:0;border-radius:999px;padding:.45rem 1rem;font:inherit;font-weight:700;cursor:pointer">EN</button>
   </nav>
   <main class="offers-main">
     <section class="hero" aria-labelledby="offers-heading">
       <div class="icon" aria-hidden="true">💎</div>
-      <h1 id="offers-heading">العروض الخاصة</h1>
-      <p>خطط Weaver وخيارات الاستخدام المتاحة للمجتمع العالمي.</p>
-      <a class="cta" href="/app/analyze">ابدأ الآن</a>
-      <a class="cta secondary" href="/blog">استكشف المدونة</a>
+      <h1 id="offers-heading" data-ar="العروض الخاصة" data-en="Special offers">العروض الخاصة</h1>
+      <p data-ar="التفسير المختصر مجاني. لا توجد اشتراكات حالياً." data-en="Free short interpretation; no subscriptions currently.">التفسير المختصر مجاني. لا توجد اشتراكات حالياً.</p>
+      <a class="cta" href="/app/analyze.html" data-ar="ابدأ الآن" data-en="Start now">ابدأ الآن</a>
+      <a class="cta secondary" href="/blog.html" data-ar="استكشف المدونة" data-en="Explore the blog">استكشف المدونة</a>
     </section>
     <section class="hero" aria-labelledby="own-offers-heading" style="margin-top:1.5rem">
-      <h2 id="own-offers-heading">🌙 عروض Weaver نفسها</h2>
-      <p>التفسير المختصر <strong>مجاني</strong> على المنصة. التقرير الكامل PDF لحلم واحد <strong>4.99 €</strong>، وباقة 5 تقارير خلال الشهر <strong>14.99 €</strong> — الطلب حالياً عبر واتساب من قسم العروض بالصفحة الرئيسية (الدفع بـ PayPal متوقف مؤقتاً)، والتسليم مستهدف خلال ساعة تقريباً بعد استلام نص الحلم.</p>
-      <a class="cta" href="/#paid-offer">شاهد العروض واطلب</a>
-      <a class="cta secondary" href="/app/analyze">جرّب التفسير المجاني</a>
-      <p>اسأل مساعد الذكاء الاصطناعي 🌙 أسفل الصفحة عن أي عرض أو عن حلمك. التفسير للتأمل والترفيه، ليس تنبؤاً ولا نصيحة طبية أو مالية.</p>
+      <h2 id="own-offers-heading" data-ar="🌙 عروض Weaver نفسها" data-en="🌙 Weaver's own offers">🌙 عروض Weaver نفسها</h2>
+      <p id="ownOffersText">التفسير المختصر <strong>مجاني</strong> على المنصة. التقرير الكامل PDF لحلم واحد <strong>4.99 €</strong>، وباقة 5 تقارير خلال الشهر <strong>14.99 €</strong> — الطلب حالياً عبر واتساب من قسم العروض بالصفحة الرئيسية (الدفع بـ PayPal متوقف مؤقتاً)، يُتفق على وسيلة الدفع ووقت التسليم في محادثة واتساب قبل الدفع — لا وعد بتسليم فوري أو ضمان استرداد عام، والباقة لمرة واحدة لا تتجدد تلقائياً. كتبنا الرقمية تُباع عبر Gumroad بشروطه.</p>
+      <a class="cta" href="/#paid-offer" data-ar="شاهد العروض واطلب" data-en="See offers and order">شاهد العروض واطلب</a>
+      <a class="cta secondary" href="/app/analyze.html" data-ar="جرّب التفسير المجاني" data-en="Try the free interpretation">جرّب التفسير المجاني</a>
+      <p id="assistantNote">اسأل مساعد الذكاء الاصطناعي 🌙 أسفل الصفحة عن أي عرض أو عن حلمك. التفسير للتأمل والترفيه، ليس تنبؤاً ولا نصيحة طبية أو مالية.</p>
     </section>
     <section class="cpagrip-section" id="cpagrip-offers" aria-labelledby="cpagrip-heading">
-      <h2 id="cpagrip-heading">عروض متاحة حسب موقعك</h2>
-      <p class="cpagrip-section-intro">تُحمَّل العروض بحسب موقعك بعد الضغط على الزر. قد يحصل الموقع على عمولة عند إكمال إجراء مؤهل عبر أحد الروابط.</p>
-      <p class="cpagrip-disclosure">العروض مقدمة من جهات خارجية وقد تتطلب تسجيلًا أو إكمال خطوات. راجع الشروط قبل المتابعة.</p>
+      <h2 id="cpagrip-heading" data-ar="عروض متاحة حسب موقعك" data-en="Offers available for your location">عروض متاحة حسب موقعك</h2>
+      <p class="cpagrip-section-intro" data-ar="تُحمَّل العروض بحسب موقعك بعد الضغط على الزر. قد يحصل الموقع على عمولة عند إكمال إجراء مؤهل عبر أحد الروابط." data-en="Offers load based on your location after you press the button. This site may earn a commission when a qualifying action is completed through one of the links.">تُحمَّل العروض بحسب موقعك بعد الضغط على الزر. قد يحصل الموقع على عمولة عند إكمال إجراء مؤهل عبر أحد الروابط.</p>
+      <p class="cpagrip-disclosure">إفصاح: هذه عروض شركاء خارجية (إعلانات/عمولة)، ليست منتجات Weaver، وقد تتطلب تسجيلاً أو دفعاً لتلك الجهات. قد يحصل الموقع على عمولة عند إكمال إجراء مؤهل. راجع شروط كل عرض وسعره قبل المتابعة، ولا ترسل بيانات حساسة.</p>
+      <p class="cpagrip-disclosure" lang="en" dir="ltr">Disclosure: partner offers below are third-party ads/affiliate offers, not Weaver products. They may require sign-up or payment to those providers, and this site may earn a commission for a qualifying action. Check each offer's terms and price first.</p>
+      <p class="cpagrip-disclosure" lang="en" dir="ltr">Weaver's own offers: free short interpretation; full PDF report €4.99 or 5 reports €14.99 ordered manually via WhatsApp (payment and delivery agreed before you pay; PayPal buttons paused; no subscriptions, no instant-delivery or blanket refund guarantee). Digital books are sold by Gumroad under its terms.</p>
       <div class="cpagrip-offers" data-cpagrip-offers aria-live="polite">
-        <button class="cpagrip-load-button" type="button" data-cpagrip-load>اعرض العروض المناسبة لبلدك</button>
-        <p class="cpagrip-privacy-note" data-cpagrip-privacy>بالضغط، يرسل متصفحك طلبًا إلى CPAGrip مع بيانات تقنية مثل عنوان IP ونوع المتصفح لتحديد العروض المناسبة لموقعك.</p>
+        <button class="cpagrip-load-button" type="button" data-cpagrip-load data-ar="اعرض العروض المناسبة لبلدك" data-en="Show offers for your country">اعرض العروض المناسبة لبلدك</button>
+        <p class="cpagrip-privacy-note" data-cpagrip-privacy data-ar="بالضغط، يرسل متصفحك طلبًا إلى CPAGrip مع بيانات تقنية مثل عنوان IP ونوع المتصفح لتحديد العروض المناسبة لموقعك." data-en="When you press it, your browser sends a request to CPAGrip with technical data such as your IP address and browser type to determine offers suitable for your location.">بالضغط، يرسل متصفحك طلبًا إلى CPAGrip مع بيانات تقنية مثل عنوان IP ونوع المتصفح لتحديد العروض المناسبة لموقعك.</p>
       </div>
     </section>
   </main>
-  <script src="/js/customer-assistant.js?v=20261218" defer></script>
+  <script src="/js/customer-assistant.js?v=20261221" defer></script>
+<script>
+var LANG=window.WeaverApp?WeaverApp.getLang():'ar';
+var OFFERS_T={ar:{title:'العروض الخاصة | نَسَّاج',own:'التفسير المختصر <strong>مجاني</strong> على المنصة. التقرير الكامل PDF لحلم واحد <strong>4.99 €</strong>، وباقة 5 تقارير خلال الشهر <strong>14.99 €</strong> — الطلب حالياً عبر واتساب من قسم العروض بالصفحة الرئيسية (الدفع بـ PayPal متوقف مؤقتاً)، يُتفق على وسيلة الدفع ووقت التسليم في محادثة واتساب قبل الدفع — لا وعد بتسليم فوري أو ضمان استرداد عام، والباقة لمرة واحدة لا تتجدد تلقائياً. كتبنا الرقمية تُباع عبر Gumroad بشروطه.',note:'اسأل مساعد الذكاء الاصطناعي 🌙 أسفل الصفحة عن أي عرض أو عن حلمك. التفسير للتأمل والترفيه، ليس تنبؤاً ولا نصيحة طبية أو مالية.',toggle:'EN'},
+en:{title:'Special offers | Weaver',own:'The short interpretation is <strong>free</strong> on the platform. A full PDF report for one dream is <strong>4.99 €</strong>, and a pack of 5 reports to use within a month is <strong>14.99 €</strong> — ordering is currently manual via WhatsApp from the offers section on the home page (PayPal buttons are paused); payment method and delivery time are agreed in the WhatsApp chat before you pay — no instant-delivery promise or blanket refund guarantee, and the pack is a one-off bundle with no auto-renewal. Our digital books are sold by Gumroad under its terms.',note:'Ask the AI assistant 🌙 at the bottom of the page about any offer or your dream. Interpretation is for reflection and entertainment, not prediction or medical/financial advice.',toggle:'عربي'}};
+function applyLang(l){if(l!=='en')l='ar';LANG=l;if(window.WeaverApp)WeaverApp.setLang(l);
+document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.title=OFFERS_T[l].title;
+document.querySelectorAll('[data-ar]').forEach(function(el){el.innerHTML=el.dataset[l];});
+document.getElementById('ownOffersText').innerHTML=OFFERS_T[l].own;
+document.getElementById('assistantNote').textContent=OFFERS_T[l].note;
+document.getElementById('langToggle').textContent=OFFERS_T[l].toggle;}
+function toggleLang(){applyLang(LANG==='ar'?'en':'ar');location.reload();}
+applyLang(LANG);
+</script>
 </body>
 </html>

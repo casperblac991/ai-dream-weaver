@@ -18,12 +18,18 @@ textarea{min-height:160px;resize:vertical}.chip{display:inline-block;margin:.25r
 .chip:hover{border-color:#f0c060;color:#f0c060}.result{display:none;white-space:pre-wrap;background:#110b22;border:1px solid #7445c5;border-radius:16px;padding:1.25rem;margin-top:1.25rem}
 .muted{color:rgba(226,217,243,.7);font-size:.92rem}.err{color:#ffb4a8}.icon{font-size:2rem}
 footer{text-align:center;padding:2rem 1rem;color:rgba(226,217,243,.6);border-top:1px solid rgba(124,58,237,.3)}
-:focus-visible{outline:3px solid #f0c060;outline-offset:2px}</style><script src="/js/dream-engine.js"></script></head><body>
+:focus-visible{outline:3px solid #f0c060;outline-offset:2px}</style><script src="/js/dream-engine.js"></script><script src="/js/weaver-app.js"></script></head><body>
 <nav><a class="logo" href="/">🌙 Weaver | نَسَّاج</a><div>
+<a href="/" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
 <a href="/app/analyze.html" data-ar="فسّر حلمك" data-en="Interpret">فسّر حلمك</a>
+<a href="/app/community.html" data-ar="المجتمع" data-en="Community">المجتمع</a>
+<a href="/app/lucid-lab.html#journal" data-ar="📓 دفتر الأحلام" data-en="📓 Journal">📓 دفتر الأحلام</a>
 <a href="/app/cosmic-dictionary.html" data-ar="قاموس الرموز" data-en="Symbols">قاموس الرموز</a>
 <a href="/app/lucid-lab.html" data-ar="مختبر الأحلام" data-en="Lucid Lab">مختبر الأحلام</a>
 <a href="/blog.html" data-ar="المدونة" data-en="Blog">المدونة</a>
+<a href="/#pricing" data-ar="الأسعار" data-en="Pricing">الأسعار</a>
+<a href="/#books" data-ar="📚 الكتب" data-en="📚 Books">📚 الكتب</a>
+<a href="/app/login.html" data-ar="تسجيل الدخول" data-en="Log in">تسجيل الدخول</a>
 <button type="button" id="langToggle" class="secondary" onclick="toggleLang()">EN</button></div></nav>
 <main><h1 data-ar="🌌 القاموس الكوني للرموز" data-en="🌌 Cosmic Symbol Dictionary">🌌 القاموس الكوني للرموز</h1>
 <p class="sub" data-ar="ابحث في رموز الأحلام كما وردت في التراث العربي والإسلامي وعلم النفس الحديث." data-en="Search dream symbols from Arab/Islamic tradition and modern psychology.">ابحث…</p>
@@ -34,12 +40,12 @@ footer{text-align:center;padding:2rem 1rem;color:rgba(226,217,243,.6);border-top
 <span class="chip" onclick="setTone(-1)" data-ar="⚠️ تنبيهية" data-en="⚠️ Caution">⚠️ تنبيهية</span></div>
 <p id="count" class="muted" style="margin:1rem 0"></p><section id="grid" class="grid"></section></main>
 <footer>© 2026 Weaver | نَسَّاج — <span data-ar="قراءات تأملية للترفيه، ليست فتوى أو تشخيصاً." data-en="Reflective readings for entertainment, not a fatwa or diagnosis.">قراءات تأملية للترفيه، ليست فتوى أو تشخيصاً.</span></footer>
-<script>let LANG='ar';try{LANG=localStorage.getItem('weaver_lang')||'ar'}catch(e){}if(!['ar','en'].includes(LANG))LANG='ar';
+<script>let LANG=window.WeaverApp?WeaverApp.getLang():'ar';
 function applyLang(l){LANG=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
 document.querySelectorAll('[data-ar]').forEach(el=>{el.innerHTML=el.dataset[l]});
 document.querySelectorAll('[data-ar-ph]').forEach(el=>{el.placeholder=l==='ar'?el.dataset.arPh:el.dataset.enPh});
 const b=document.getElementById('langToggle');if(b)b.textContent=l==='ar'?'EN':'عربي';
-try{localStorage.setItem('weaver_lang',l)}catch(e){}if(window.onLang)onLang(l);}
+if(window.WeaverApp)WeaverApp.setLang(l);if(window.onLang)onLang(l);}
 function toggleLang(){applyLang(LANG==='ar'?'en':'ar')}
 document.addEventListener('DOMContentLoaded',()=>applyLang(LANG));</script><script>
 let tone='all';function setTone(t){tone=t;render();}

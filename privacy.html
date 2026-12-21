@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Cinzel+Decorative:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
-:root{--bg:#04010e;--surface:rgba(18,6,46,.7);--surface2:rgba(30,10,60,.85);--purple:#7c3aed;--purple2:#a855f7;--purple3:#c084fc;--gold:#f0c060;--gold2:#fde68a;--pink:#ec4899;--text:#ede9f8;--muted:rgba(237,233,248,.58);--border:rgba(124,58,237,.25);--border2:rgba(240,192,96,.35);--r:16px;--r2:24px;--rp:50px;--ease:.3s cubic-bezier(.4,0,.2,1)}
+:root{--bg:#04010e;--surface:rgba(18,6,46,.7);--surface2:rgba(30,10,60,.85);--purple:#7c3aed;--purple2:#a855f7;--purple3:#c084fc;--gold:#f0c060;--gold2:#fde68a;--pink:#ec4899;--text:#ede9f8;--muted:rgba(237,233,248,.84);--border:rgba(124,58,237,.25);--border2:rgba(240,192,96,.35);--r:16px;--r2:24px;--rp:50px;--ease:.3s cubic-bezier(.4,0,.2,1)}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
 body{font-family:'Tajawal','DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.9;overflow-x:hidden}
 body[lang="en"]{font-family:'DM Sans','Tajawal',sans-serif}
@@ -87,7 +87,16 @@ footer{border-top:1px solid var(--border);padding:2.5rem 0 2rem;text-align:cente
 @media(max-width:900px){nav{padding:.85rem 1.2rem}.nav-menu{display:none}.hamburger{display:flex}}
 @media(max-width:600px){.container{padding:3rem 1rem 4rem}.doc-section{padding:1.5rem 1.2rem}}
   </style>
-</head>
+<style>/* truth/cosmetic 2026-12-21: contrast + no overlap */
+:root{--muted:rgba(237,233,248,.84)}
+body{overflow-x:hidden}
+p,li{overflow-wrap:break-word}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f0c060;outline-offset:2px}
+.footer-copy,.fc2,.page-title p{color:rgba(226,217,243,.82)!important}
+.faq-a p,.doc-section p,.doc-section ul{color:rgba(237,233,248,.88)}
+.faq-a a{color:#d8b4fe;text-decoration:underline}
+@media(max-width:640px){.container{padding-inline:1rem}.doc-section,.faq-item{padding-inline:1rem}}
+</style></head>
 <body lang="ar">
 <div class="bg-canvas"></div>
 <div class="stars-layer" id="stars"></div>
@@ -99,7 +108,7 @@ footer{border-top:1px solid var(--border);padding:2.5rem 0 2rem;text-align:cente
     <li><a href="index.html#pricing" id="nav-pricing">الأسعار</a></li>
     <li><a href="faq.html" id="nav-faq">الأسئلة</a></li>
     <li><div class="lang-group"><button class="lang-btn active" id="btn-ar" onclick="setLang('ar')">🇸🇦 عربي</button><button class="lang-btn" id="btn-en" onclick="setLang('en')">🇬🇧 English</button></div></li>
-    <li><a href="https://t.me/aidreamweaver_bot" class="nav-cta" id="nav-cta" target="_blank" rel="noopener">🤖 البوت</a></li>
+    <li><a href="/app/analyze" class="nav-cta" id="nav-cta" target="_blank" rel="noopener">🔮 المفسّر المجاني</a></li>
   </ul>
   <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
 </nav>
@@ -109,7 +118,7 @@ footer{border-top:1px solid var(--border);padding:2.5rem 0 2rem;text-align:cente
   <a href="index.html#pricing" onclick="closeMenu()" id="m-pricing">الأسعار</a>
   <a href="faq.html" onclick="closeMenu()" id="m-faq">الأسئلة</a>
   <div class="lang-group"><button class="lang-btn active" id="m-btn-ar" onclick="setLang('ar');closeMenu()">🇸🇦 عربي</button><button class="lang-btn" id="m-btn-en" onclick="setLang('en');closeMenu()">🇬🇧 English</button></div>
-  <a href="https://t.me/aidreamweaver_bot" class="mobile-cta-d" target="_blank" rel="noopener" id="m-cta">🤖 جرب البوت</a>
+  <a href="/app/analyze" class="mobile-cta-d" target="_blank" rel="noopener" id="m-cta">🔮 جرّب المفسّر</a>
 </div>
 
 <div class="container">
@@ -118,66 +127,43 @@ footer{border-top:1px solid var(--border);padding:2.5rem 0 2rem;text-align:cente
     <h1 id="hero-title">سياسة الخصوصية</h1>
     <p id="hero-sub">خصوصيتك أمانة لدينا — نحن ملتزمون بحماية بياناتك الشخصية</p>
   </div>
-  <p class="last-updated" id="last-updated">آخر تحديث: 7 مارس 2026</p>
+  <p class="last-updated" id="last-updated">آخر تحديث: 21 ديسمبر 2026</p>
 
   <div class="doc-section reveal">
     <h2><span class="icon">📋</span> <span id="s1-title">مقدمة</span></h2>
-    <p id="s1-p1">تصف سياسة الخصوصية هذه كيفية جمع واستخدام وحماية المعلومات التي تقدمها عند استخدامك لمنصة Weaver (نَسَّاج) — بوت تيليجرام والموقع الإلكتروني على aidreamweaver.store.</p>
+    <p id="s1-p1">تصف سياسة الخصوصية هذه ما يحدث لبياناتك عند استخدام منصة Weaver (نَسَّاج) على aidreamweaver.store: أدوات مجانية تعمل في متصفحك، مساعد موقع، تقارير تُطلب يدوياً عبر واتساب، وكتب تُباع عبر Gumroad. لا توجد اشتراكات حالياً.</p>
     <p id="s1-p2">باستخدامك لخدماتنا، فإنك توافق على الشروط المذكورة في هذه السياسة. نشجعك على قراءتها بعناية.</p>
   </div>
 
   <div class="doc-section reveal">
     <h2><span class="icon">📊</span> <span id="s2-title">البيانات التي نجمعها</span></h2>
     <p id="s2-intro">نجمع الحد الأدنى الضروري من البيانات لتقديم خدمتنا:</p>
-    <ul id="s2-list">
-      <li><span class="highlight">معرّف تيليجرام (User ID):</span> لتحديد هويتك والتحقق من اشتراكك</li>
-      <li><span class="highlight">اسم المستخدم على تيليجرام:</span> للتواصل وتخصيص التجربة</li>
-      <li><span class="highlight">وصف الأحلام المُرسَلة:</span> لمعالجتها وتفسيرها فورياً عبر Gemini AI</li>
-      <li><span class="highlight">تاريخ ووقت الاستخدام:</span> لإحصاءات الخدمة وتحسين الأداء</li>
-      <li><span class="highlight">بيانات الاشتراك:</span> نوع الخطة وتاريخ الانتهاء (عبر Gumroad)</li>
-    </ul>
-    <p id="s2-note"><strong>ملاحظة:</strong> لا نجمع أي بيانات مالية أو بطاقات ائتمانية — جميع المدفوعات تتم عبر Gumroad.</p>
+    <ul id="s2-list"><li><span class="highlight">أداة التفسير المجانية وقاموس الرموز:</span> تعمل في متصفحك؛ لا تُرسل نص حلمك إلى خادمنا لتشغيلها</li><li><span class="highlight">مساعد الموقع:</span> رسالتك تُرسل إلى خدمة المساعد (خادم MindWeave الشريك ومزودو ذكاء اصطناعي قد يعالجونها) لإنتاج الرد، وتُحفظ المحادثة في متصفحك (localStorage) حتى تمسحها</li><li><span class="highlight">طلب تقرير عبر واتساب:</span> اسمك ورقمك ونص الحلم الذي ترسله بنفسك لإعداد التقرير والرد عليك</li><li><span class="highlight">كتب Gumroad:</span> بيانات الشراء عند Gumroad، لا عندنا</li><li><span class="highlight">إحصاءات الزيارة:</span> Google Analytics (GA4) لقياس استخدام الصفحات</li></ul>
+    <p id="s2-note"><strong>ملاحظة:</strong> لا نجمع بيانات بطاقات ائتمانية على هذا الموقع. أزرار PayPal متوقفة حالياً؛ دفع تقارير واتساب يُتفق عليه في المحادثة، وكتب Gumroad تُدفع داخل Gumroad.</p>
   </div>
 
   <div class="doc-section reveal">
     <h2><span class="icon">🎯</span> <span id="s3-title">كيف نستخدم البيانات</span></h2>
-    <ul id="s3-list">
-      <li>تفسير الأحلام عبر Google Gemini AI</li>
-      <li>توليد الصور الفنية عبر SiliconFlow</li>
-      <li>التحقق من صلاحية الاشتراك وإدارة الحصص اليومية</li>
-      <li>تحسين جودة التفسيرات والخدمة العامة</li>
-      <li>الرد على استفساراتك ودعمك الفني</li>
-      <li>الإحصاءات الداخلية لتطوير المنصة</li>
-    </ul>
+    <ul id="s3-list"><li>تشغيل الأدوات المجانية والمساعد والرد على أسئلتك</li><li>إعداد تقرير الحلم الذي تطلبه عبر واتساب وتسليمه</li><li>قياس استخدام الموقع وتحسينه (GA4)</li><li>حفظ تفضيل اللغة ومحادثة المساعد ودفتر الأحلام في متصفحك فقط</li></ul>
   </div>
 
   <div class="doc-section reveal">
     <h2><span class="icon">🤝</span> <span id="s4-title">مشاركة البيانات مع أطراف ثالثة</span></h2>
     <p id="s4-p1">نحن <span class="highlight">لا نبيع ولا نؤجر</span> بياناتك الشخصية لأي طرف ثالث بأي شكل من الأشكال.</p>
     <p id="s4-p2">نشارك الحد الأدنى الضروري مع مزودي الخدمة التاليين لتشغيل المنصة:</p>
-    <ul id="s4-list">
-      <li><span class="highlight">Google Gemini AI:</span> نص الحلم فقط للتفسير — لا يُخزَّن من طرفهم</li>
-      <li><span class="highlight">SiliconFlow:</span> وصف إنجليزي للصورة فقط — لا يُخزَّن</li>
-      <li><span class="highlight">Gumroad:</span> بيانات الاشتراك والمدفوعات (يخضع لسياسة خصوصية Gumroad)</li>
-      <li><span class="highlight">Telegram:</span> يخضع لسياسة خصوصية تيليجرام المستقلة</li>
-    </ul>
+    <ul id="s4-list"><li><span class="highlight">خدمة المساعد ومزودو الذكاء الاصطناعي:</span> نص رسالتك للمساعد فقط، وقد يحتفظ المزود بسجلات وفق سياسته — لا ترسل بيانات حساسة</li><li><span class="highlight">WhatsApp:</span> عند طلب تقرير، وفق سياسة واتساب</li><li><span class="highlight">Gumroad:</span> عند شراء كتاب، وفق سياسة Gumroad</li><li><span class="highlight">Google Analytics:</span> بيانات استخدام الصفحات</li><li><span class="highlight">عروض الشركاء (CPAGrip) في صفحة العروض:</span> لا تُحمَّل إلا بعد ضغطك الزر، وعندها يصلها عنوان IP ونوع المتصفح لتحديد عروض بلدك</li></ul>
   </div>
 
   <div class="doc-section reveal">
     <h2><span class="icon">🔐</span> <span id="s5-title">أمان البيانات</span></h2>
     <p id="s5-p1">نلتزم بأفضل الممارسات الأمنية لحماية بياناتك:</p>
-    <ul id="s5-list">
-      <li>اتصالات مشفرة بـ HTTPS/TLS لجميع البيانات المنقولة</li>
-      <li>لا نخزن مفاتيح API في الكود المصدري — نستخدم متغيرات بيئية</li>
-      <li>بيانات الأحلام لا تُشارك مع أي جهة تسويقية</li>
-      <li>وصول محدود للبيانات — فريق التطوير فقط في حالات الضرورة القصوى</li>
-    </ul>
+    <ul id="s5-list"><li>اتصالات HTTPS للموقع</li><li>لا نبيع بياناتك ولا نشارك أحلامك مع جهات تسويقية</li><li>لا نطلب كلمات مرور أو بيانات بطاقة على هذا الموقع — احذر من يطلبها باسم Weaver</li></ul>
   </div>
 
   <div class="doc-section reveal">
     <h2><span class="icon">⏱️</span> <span id="s6-title">مدة الاحتفاظ بالبيانات</span></h2>
-    <p id="s6-p1">نحتفظ ببيانات المستخدم طالما كان الاشتراك فعّالاً. عند إلغاء الاشتراك أو طلب الحذف، يتم حذف البيانات خلال 30 يوماً.</p>
-    <p id="s6-p2">وصف الأحلام يُحذف من خوادمنا بعد معالجته مباشرة — لا نحتفظ بأرشيف لأحلامك.</p>
+    <p id="s6-p1">محادثة المساعد ودفتر الأحلام وتفضيل اللغة محفوظة في متصفحك وتمسحها بمسح بيانات الموقع من المتصفح. رسائل طلبات واتساب نحتفظ بها بقدر ما يلزم لتنفيذ الطلب والدعم والمحاسبة، ويمكنك طلب حذفها عبر واتساب وسنحذف ما يمكن حذفه قانونياً.</p>
+    <p id="s6-p2">لا ندّعي حذفاً فورياً من أنظمة مزودي الذكاء الاصطناعي أو واتساب أو Gumroad؛ تلك الجهات تحتفظ بالبيانات وفق سياساتها.</p>
   </div>
 
   <div class="doc-section reveal">
@@ -193,7 +179,7 @@ footer{border-top:1px solid var(--border);padding:2.5rem 0 2rem;text-align:cente
 
   <div class="doc-section reveal">
     <h2><span class="icon">🍪</span> <span id="s8-title">الكوكيز وتتبع الزوار</span></h2>
-    <p id="s8-p1">يستخدم موقعنا <span class="highlight">localStorage</span> فقط لحفظ تفضيل اللغة — لا نستخدم كوكيز تتبع إلزامية.</p>
+    <p id="s8-p1">يستخدم الموقع <span class="highlight">localStorage</span> لحفظ تفضيل اللغة ومحادثة المساعد ودفتر الأحلام في متصفحك.</p>
     <p id="s8-p2">نستخدم Google Analytics (GA4) لتحليل حركة الزوار بشكل مجهول لتحسين تجربة الموقع. يمكنك إيقافه عبر إضافات المتصفح.</p>
   </div>
 
@@ -204,13 +190,13 @@ footer{border-top:1px solid var(--border);padding:2.5rem 0 2rem;text-align:cente
 
   <div class="doc-section reveal">
     <h2><span class="icon">🔄</span> <span id="s10-title">تحديثات السياسة</span></h2>
-    <p id="s10-p1">نحتفظ بحق تحديث هذه السياسة دورياً. سيتم إشعارك بأي تغييرات جوهرية عبر بوت تيليجرام. تاريخ "آخر تحديث" في أعلى الصفحة يعكس دائماً النسخة الأحدث.</p>
+    <p id="s10-p1">نحدّث هذه السياسة عند تغيّر الخدمات، ويعكس تاريخ «آخر تحديث» أعلى الصفحة النسخة الحالية. راجعها دورياً.</p>
   </div>
 
   <div class="contact-card reveal">
     <h3 id="contact-title">📬 تواصل معنا بشأن خصوصيتك</h3>
-    <p id="contact-text">هل لديك سؤال حول بياناتك؟ تواصل معنا مباشرة عبر بوت تيليجرام</p>
-    <a href="https://t.me/aidreamweaver_bot" class="btn btn-primary" target="_blank" rel="noopener" id="contact-btn">🤖 تواصل عبر البوت</a>
+    <p id="contact-text">هل لديك سؤال حول بياناتك؟ تواصل عبر واتساب من قسم العروض بالصفحة الرئيسية</p>
+    <a href="/app/analyze" class="btn btn-primary" target="_blank" rel="noopener" id="contact-btn">💬 تواصل عبر واتساب</a>
   </div>
 </div>
 
@@ -222,7 +208,7 @@ footer{border-top:1px solid var(--border);padding:2.5rem 0 2rem;text-align:cente
       <a href="faq.html" id="f-faq">الأسئلة</a>
       <a href="privacy.html" id="f-privacy" style="color:var(--gold)">الخصوصية</a>
       <a href="terms.html" id="f-terms">الشروط</a>
-      <a href="https://t.me/aidreamweaver_bot" target="_blank" rel="noopener" id="f-bot">بوت Weaver</a>
+      <a href="/app/analyze" target="_blank" rel="noopener" id="f-bot">المفسّر المجاني</a>
     </div>
     <p class="footer-copy" id="f-copy">© 2026 Weaver | نَسَّاج — منصة تفسير الأحلام بالذكاء الاصطناعي</p>
     <p class="footer-copy">aidreamweaver.store</p>
@@ -237,42 +223,42 @@ document.addEventListener('click',function(e){const d=document.getElementById('m
 (function(){const o=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');o.unobserve(x.target);}});},{threshold:.08,rootMargin:'0px 0px -30px 0px'});document.querySelectorAll('.reveal').forEach(el=>o.observe(el));})();
 const T={
   ar:{_dir:'rtl',_lang:'ar',_title:'سياسة الخصوصية | Weaver نَسَّاج',
-    'nav-home':'الرئيسية','nav-blog':'المدونة','nav-pricing':'الأسعار','nav-faq':'الأسئلة','nav-cta':'🤖 البوت',
-    'm-home':'الرئيسية','m-blog':'المدونة','m-pricing':'الأسعار','m-faq':'الأسئلة','m-cta':'🤖 جرب البوت',
+    'nav-home':'الرئيسية','nav-blog':'المدونة','nav-pricing':'الأسعار','nav-faq':'الأسئلة','nav-cta':'🔮 المفسّر المجاني',
+    'm-home':'الرئيسية','m-blog':'المدونة','m-pricing':'الأسعار','m-faq':'الأسئلة','m-cta':'🔮 جرّب المفسّر',
     'hero-badge':'🔒 سياسة الخصوصية','hero-title':'سياسة الخصوصية',
     'hero-sub':'خصوصيتك أمانة لدينا — نحن ملتزمون بحماية بياناتك الشخصية',
-    'last-updated':'آخر تحديث: 7 مارس 2026',
-    's1-title':'مقدمة','s1-p1':'تصف سياسة الخصوصية هذه كيفية جمع واستخدام وحماية المعلومات التي تقدمها عند استخدامك لمنصة Weaver (نَسَّاج) على aidreamweaver.store وبوت تيليجرام.','s1-p2':'باستخدامك لخدماتنا، فإنك توافق على الشروط المذكورة في هذه السياسة.',
-    's2-title':'البيانات التي نجمعها','s2-intro':'نجمع الحد الأدنى الضروري من البيانات لتقديم خدمتنا:','s2-list':'<li><span class="highlight">معرّف تيليجرام (User ID):</span> لتحديد هويتك والتحقق من اشتراكك</li><li><span class="highlight">اسم المستخدم:</span> للتواصل وتخصيص التجربة</li><li><span class="highlight">وصف الأحلام:</span> لمعالجتها وتفسيرها فورياً</li><li><span class="highlight">تاريخ الاستخدام:</span> لإحصاءات الخدمة وتحسين الأداء</li><li><span class="highlight">بيانات الاشتراك:</span> نوع الخطة وتاريخ الانتهاء</li>','s2-note':'<strong>ملاحظة:</strong> لا نجمع أي بيانات مالية — جميع المدفوعات عبر Gumroad.',
-    's3-title':'كيف نستخدم البيانات','s3-list':'<li>تفسير الأحلام عبر Google Gemini AI</li><li>توليد الصور الفنية عبر SiliconFlow</li><li>التحقق من صلاحية الاشتراك</li><li>تحسين جودة التفسيرات</li><li>الرد على استفساراتك</li>',
-    's4-title':'مشاركة البيانات','s4-p1':'نحن <span class="highlight">لا نبيع ولا نؤجر</span> بياناتك الشخصية لأي طرف ثالث.','s4-p2':'نشارك الحد الأدنى مع:','s4-list':'<li><span class="highlight">Google Gemini:</span> نص الحلم للتفسير فقط</li><li><span class="highlight">SiliconFlow:</span> وصف الصورة فقط</li><li><span class="highlight">Gumroad:</span> بيانات الاشتراك</li><li><span class="highlight">Telegram:</span> يخضع لسياستهم المستقلة</li>',
-    's5-title':'أمان البيانات','s5-p1':'نلتزم بأفضل الممارسات الأمنية:','s5-list':'<li>اتصالات مشفرة HTTPS/TLS</li><li>مفاتيح API في متغيرات بيئية آمنة</li><li>بيانات الأحلام لا تُشارك تسويقياً</li><li>وصول محدود للبيانات</li>',
-    's6-title':'مدة الاحتفاظ','s6-p1':'نحتفظ ببياناتك طالما الاشتراك فعّال. عند الإلغاء تُحذف خلال 30 يوماً.','s6-p2':'وصف الأحلام يُحذف بعد المعالجة مباشرة.',
+    'last-updated':'آخر تحديث: 21 ديسمبر 2026',
+    's1-title':'مقدمة','s1-p1':'تصف هذه السياسة ما يحدث لبياناتك: أدوات مجانية في متصفحك، مساعد موقع، تقارير واتساب يدوية، وكتب Gumroad. لا اشتراكات حالياً.','s1-p2':'باستخدامك لخدماتنا، فإنك توافق على الشروط المذكورة في هذه السياسة.',
+    's2-title':'البيانات التي نجمعها','s2-intro':'نجمع الحد الأدنى الضروري من البيانات لتقديم خدمتنا:','s2-list':'<li><span class="highlight">المفسّر المجاني:</span> يعمل في متصفحك ولا يرسل حلمك لخادمنا</li><li><span class="highlight">المساعد:</span> رسالتك تُرسل لخدمة المساعد ومزودي ذكاء اصطناعي، والمحادثة تُحفظ في متصفحك</li><li><span class="highlight">واتساب:</span> ما ترسله بنفسك لطلب تقرير</li><li><span class="highlight">Gumroad:</span> بيانات شراء الكتب عند Gumroad</li><li><span class="highlight">GA4:</span> إحصاءات استخدام الصفحات</li>','s2-note':'<strong>ملاحظة:</strong> لا نجمع أي بيانات مالية — جميع المدفوعات عبر Gumroad.',
+    's3-title':'كيف نستخدم البيانات','s3-list':'<li>تشغيل الأدوات والمساعد</li><li>إعداد تقرير واتساب وتسليمه</li><li>قياس الاستخدام وتحسين الموقع</li><li>حفظ اللغة والمحادثة والدفتر في متصفحك</li>',
+    's4-title':'مشاركة البيانات','s4-p1':'نحن <span class="highlight">لا نبيع ولا نؤجر</span> بياناتك الشخصية لأي طرف ثالث.','s4-p2':'نشارك الحد الأدنى مع:','s4-list':'<li><span class="highlight">خدمة المساعد ومزودو AI:</span> رسالتك فقط، وقد يحتفظون بسجلات وفق سياساتهم</li><li><span class="highlight">WhatsApp / Gumroad / GA4:</span> كلٌّ وفق سياسته عند استخدامك له</li><li><span class="highlight">CPAGrip:</span> في صفحة العروض بعد ضغطك فقط (IP ونوع المتصفح)</li>',
+    's5-title':'أمان البيانات','s5-p1':'نلتزم بأفضل الممارسات الأمنية:','s5-list':'<li>HTTPS للموقع</li><li>لا نبيع بياناتك ولا نشارك أحلامك تسويقياً</li><li>لا نطلب كلمات مرور أو بيانات بطاقة على الموقع</li>',
+    's6-title':'مدة الاحتفاظ','s6-p1':'بيانات المتصفح (اللغة، المحادثة، الدفتر) تمسحها من متصفحك. رسائل واتساب نحتفظ بها بقدر تنفيذ الطلب والدعم والمحاسبة، ويمكنك طلب حذف ما يمكن حذفه قانونياً.','s6-p2':'لا ندّعي حذفاً فورياً لدى مزودي AI أو واتساب أو Gumroad؛ يحتفظون بالبيانات وفق سياساتهم.',
     's7-title':'حقوقك','s7-list':'<li><span class="highlight">الوصول:</span> طلب نسخة من بياناتك</li><li><span class="highlight">التصحيح:</span> تصحيح بيانات غير دقيقة</li><li><span class="highlight">الحذف:</span> حذف جميع بياناتك</li><li><span class="highlight">الاعتراض:</span> الاعتراض على المعالجة</li>',
-    's8-title':'الكوكيز','s8-p1':'نستخدم localStorage فقط لحفظ تفضيل اللغة.','s8-p2':'نستخدم Google Analytics (GA4) بشكل مجهول لتحسين الموقع.',
+    's8-title':'الكوكيز','s8-p1':'نستخدم localStorage لحفظ اللغة ومحادثة المساعد ودفتر الأحلام في متصفحك.','s8-p2':'نستخدم Google Analytics (GA4) بشكل مجهول لتحسين الموقع.',
     's9-title':'حماية الأطفال','s9-p1':'خدماتنا للأشخاص فوق 13 عاماً. إذا علمت بحالة طفل دون 13، تواصل معنا فوراً.',
-    's10-title':'تحديثات السياسة','s10-p1':'نحتفظ بحق التحديث. سيتم إشعارك بالتغييرات عبر البوت.',
-    'contact-title':'📬 تواصل معنا بشأن خصوصيتك','contact-text':'هل لديك سؤال حول بياناتك؟ تواصل معنا مباشرة','contact-btn':'🤖 تواصل عبر البوت',
-    'f-home':'الرئيسية','f-blog':'المدونة','f-faq':'الأسئلة','f-privacy':'الخصوصية','f-terms':'الشروط','f-bot':'بوت Weaver',
+    's10-title':'تحديثات السياسة','s10-p1':'نحدّث السياسة عند تغيّر الخدمات؛ تاريخ أعلى الصفحة هو النسخة الحالية.',
+    'contact-title':'📬 تواصل معنا بشأن خصوصيتك','contact-text':'تواصل عبر واتساب من قسم العروض بالصفحة الرئيسية','contact-btn':'💬 تواصل عبر واتساب',
+    'f-home':'الرئيسية','f-blog':'المدونة','f-faq':'الأسئلة','f-privacy':'الخصوصية','f-terms':'الشروط','f-bot':'المفسّر المجاني',
     'f-copy':'© 2026 Weaver | نَسَّاج — منصة تفسير الأحلام بالذكاء الاصطناعي'},
   en:{_dir:'ltr',_lang:'en',_title:'Privacy Policy | Weaver نَسَّاج',
-    'nav-home':'Home','nav-blog':'Blog','nav-pricing':'Pricing','nav-faq':'FAQ','nav-cta':'🤖 Bot',
-    'm-home':'Home','m-blog':'Blog','m-pricing':'Pricing','m-faq':'FAQ','m-cta':'🤖 Try the Bot',
+    'nav-home':'Home','nav-blog':'Blog','nav-pricing':'Pricing','nav-faq':'FAQ','nav-cta':'🔮 Free Interpreter',
+    'm-home':'Home','m-blog':'Blog','m-pricing':'Pricing','m-faq':'FAQ','m-cta':'🔮 Try the Interpreter',
     'hero-badge':'🔒 Privacy Policy','hero-title':'Privacy Policy',
     'hero-sub':'Your privacy is a trust — we are committed to protecting your personal data',
-    'last-updated':'Last updated: March 7, 2026',
-    's1-title':'Introduction','s1-p1':'This Privacy Policy describes how Weaver (نَسَّاج) collects, uses, and protects information you provide when using our platform at aidreamweaver.store and our Telegram bot.','s1-p2':'By using our services, you agree to the terms described in this policy. We encourage you to read it carefully.',
-    's2-title':'Data We Collect','s2-intro':'We collect the minimum data necessary to provide our service:','s2-list':'<li><span class="highlight">Telegram User ID:</span> To identify you and verify your subscription</li><li><span class="highlight">Telegram username:</span> For communication and personalization</li><li><span class="highlight">Dream descriptions:</span> To process and interpret immediately via Gemini AI</li><li><span class="highlight">Usage timestamps:</span> For service statistics and performance improvement</li><li><span class="highlight">Subscription data:</span> Plan type and expiry (via Gumroad)</li>','s2-note':'<strong>Note:</strong> We never collect financial data or card details — all payments go through Gumroad.',
-    's3-title':'How We Use Data','s3-list':'<li>Interpret dreams via Google Gemini AI</li><li>Generate artistic images via SiliconFlow</li><li>Verify subscription validity and manage daily quotas</li><li>Improve interpretation quality and overall service</li><li>Respond to your inquiries and provide support</li>',
-    's4-title':'Third-Party Data Sharing','s4-p1':'We <span class="highlight">never sell or rent</span> your personal data to any third party.','s4-p2':'We share the minimum necessary with:','s4-list':'<li><span class="highlight">Google Gemini AI:</span> Dream text only for interpretation</li><li><span class="highlight">SiliconFlow:</span> Image description only</li><li><span class="highlight">Gumroad:</span> Subscription and payment data</li><li><span class="highlight">Telegram:</span> Subject to Telegram\'s independent privacy policy</li>',
-    's5-title':'Data Security','s5-p1':'We follow security best practices:','s5-list':'<li>HTTPS/TLS encrypted connections for all data in transit</li><li>API keys stored in secure environment variables</li><li>Dream data never shared with marketing parties</li><li>Limited data access — development team only when strictly necessary</li>',
-    's6-title':'Data Retention','s6-p1':'We retain your data as long as your subscription is active. Upon cancellation, data is deleted within 30 days.','s6-p2':'Dream descriptions are deleted from our servers immediately after processing — we keep no dream archive.',
+    'last-updated':'Last updated: December 21, 2026',
+    's1-title':'Introduction','s1-p1':'This policy describes what happens to your data: free in-browser tools, a site assistant, manual WhatsApp reports, and Gumroad books. There are currently no subscriptions.','s1-p2':'By using our services, you agree to the terms described in this policy. We encourage you to read it carefully.',
+    's2-title':'Data We Collect','s2-intro':'We collect the minimum data necessary to provide our service:','s2-list':'<li><span class="highlight">Free interpreter:</span> runs in your browser; your dream is not sent to our server</li><li><span class="highlight">Assistant:</span> your message is sent to the assistant service and AI providers; the chat is stored in your browser</li><li><span class="highlight">WhatsApp:</span> what you send us to order a report</li><li><span class="highlight">Gumroad:</span> book purchase data held by Gumroad</li><li><span class="highlight">GA4:</span> page-usage statistics</li>','s2-note':'<strong>Note:</strong> We never collect financial data or card details — all payments go through Gumroad.',
+    's3-title':'How We Use Data','s3-list':'<li>Run the tools and assistant</li><li>Prepare and deliver your WhatsApp report</li><li>Measure usage and improve the site</li><li>Store language, chat and journal in your browser</li>',
+    's4-title':'Third-Party Data Sharing','s4-p1':'We <span class="highlight">never sell or rent</span> your personal data to any third party.','s4-p2':'We share the minimum necessary with:','s4-list':'<li><span class="highlight">Assistant service & AI providers:</span> your message only; they may keep logs under their policies</li><li><span class="highlight">WhatsApp / Gumroad / GA4:</span> each under its own policy when you use it</li><li><span class="highlight">CPAGrip:</span> on the offers page only after you click (IP and browser type)</li>',
+    's5-title':'Data Security','s5-p1':'We follow security best practices:','s5-list':'<li>HTTPS for the site</li><li>We do not sell your data or share dreams for marketing</li><li>We never ask for passwords or card details on this site</li>',
+    's6-title':'Data Retention','s6-p1':'Browser data (language, chat, journal) is cleared from your browser. WhatsApp order messages are kept as needed for the order, support and accounting; you may request deletion of what can lawfully be deleted.','s6-p2':'We do not claim instant deletion at AI providers, WhatsApp or Gumroad; they retain data under their own policies.',
     's7-title':'Your Rights','s7-list':'<li><span class="highlight">Access:</span> Request a copy of your stored data</li><li><span class="highlight">Rectification:</span> Request correction of inaccurate data</li><li><span class="highlight">Erasure:</span> Request deletion of all your data ("right to be forgotten")</li><li><span class="highlight">Objection:</span> Object to data processing at any time</li>',
-    's8-title':'Cookies & Tracking','s8-p1':'Our site uses localStorage only to save your language preference — no mandatory tracking cookies.','s8-p2':'We use Google Analytics (GA4) anonymously to improve site experience. You can disable it via browser extensions.',
+    's8-title':'Cookies & Tracking','s8-p1':'We use localStorage for language, assistant chat and dream journal in your browser.','s8-p2':'We use Google Analytics (GA4) anonymously to improve site experience. You can disable it via browser extensions.',
     's9-title':'Child Protection','s9-p1':'Our services are intended for persons over 13 years old. If you believe a child under 13 has submitted data, please contact us immediately.',
-    's10-title':'Policy Updates','s10-p1':'We reserve the right to update this policy periodically. You will be notified of significant changes via the Telegram bot.',
-    'contact-title':'📬 Contact Us About Your Privacy','contact-text':'Have a question about your data? Contact us directly via the bot','contact-btn':'🤖 Contact via Bot',
-    'f-home':'Home','f-blog':'Blog','f-faq':'FAQ','f-privacy':'Privacy','f-terms':'Terms','f-bot':'Weaver Bot',
+    's10-title':'Policy Updates','s10-p1':'We update this policy when services change; the date at the top is the current version.',
+    'contact-title':'📬 Contact Us About Your Privacy','contact-text':'Contact us via WhatsApp from the homepage offers section','contact-btn':'💬 Contact via WhatsApp',
+    'f-home':'Home','f-blog':'Blog','f-faq':'FAQ','f-privacy':'Privacy','f-terms':'Terms','f-bot':'Free Interpreter',
     'f-copy':'© 2026 Weaver | نَسَّاج — AI Dream Interpretation Platform'}
 };
 function setLang(lang){

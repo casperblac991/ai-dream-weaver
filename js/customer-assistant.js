@@ -17,8 +17,13 @@
     const s = String(q || '').toLowerCase();
     if (/عرض|عروض|سعر|أسعار|شراء|دفع|paypal|واتساب|offer|price|buy|pay|order|طلب/.test(s)) {
       return ar
-        ? 'عروض Weaver واضحة: التفسير المختصر مجاني (/app/analyze). التقرير الكامل PDF لحلم واحد بـ4.99 €، وباقة 5 تقارير خلال الشهر بـ14.99 €. الطلب من أزرار PayPal أو واتساب في قسم العروض بالصفحة الرئيسية، والتسليم مستهدف خلال ساعة تقريباً بعد استلام نص الحلم. عروض الشركاء في /app/offers خارجية وقد تدفع عمولة للموقع، راجع شروطها أولاً.'
-        : 'Weaver offers: short interpretation is free (/app/analyze). A full PDF report is 4.99 EUR for one dream or 14.99 EUR for 5 reports in a month, via the PayPal or WhatsApp buttons in the homepage offers section; delivery is aimed within about an hour after we receive your dream text. Partner offers at /app/offers are third-party and may pay the site a commission; check their terms first.';
+        ? 'عروض Weaver واضحة: التفسير المختصر مجاني (/app/analyze). التقرير الكامل PDF لحلم واحد بـ4.99 €، وباقة 5 تقارير خلال الشهر بـ14.99 €. الطلب يدوياً عبر واتساب من قسم العروض بالصفحة الرئيسية (أزرار PayPal متوقفة حالياً، ولا اشتراكات)، ويُتفق على الدفع ووقت التسليم قبل الدفع — لا وعد بتسليم فوري. كتبنا عبر Gumroad بشروطه. عروض الشركاء في /app/offers خارجية وقد تدفع عمولة للموقع، راجع شروطها أولاً.'
+        : 'Weaver offers: short interpretation is free (/app/analyze). A full PDF report is 4.99 EUR for one dream or 14.99 EUR for 5 reports in a month, ordered manually via WhatsApp from the homepage offers section (PayPal buttons are paused; no subscriptions). Payment and delivery time are agreed before you pay — no instant-delivery promise. Our books are sold by Gumroad under its terms. Partner offers at /app/offers are third-party and may pay the site a commission; check their terms first.';
+    }
+    if (/اشتراك|استرداد|refund|subscription|cancel|إلغاء/.test(s)) {
+      return ar
+        ? 'لا توجد اشتراكات حالياً ولا تجديد تلقائي، ولا نعد بضمان استرداد عام أو تسليم فوري. التقرير يُطلب يدوياً عبر واتساب ويُتفق على الدفع والتسليم قبل الدفع؛ إن لم يصلك تقرير متفق عليه راسلنا عبر واتساب لحلّه. كتب Gumroad تخضع لسياسة استرداد Gumroad.'
+        : 'There are currently no subscriptions or auto-renewal, and we promise no blanket refund guarantee or instant delivery. Reports are ordered manually via WhatsApp with payment and delivery agreed first; if an agreed report does not arrive, message us on WhatsApp to resolve it. Gumroad books follow Gumroad refund policy.';
     }
     if (/حلم|رؤيا|منام|تفسير|dream|أطير|طيران|flying/.test(s)) {
       return ar
@@ -36,7 +41,7 @@
     .wv-ai-toggle{position:fixed;z-index:9998;bottom:22px;inset-inline-end:22px;width:58px;height:58px;border:0;border-radius:50%;background:linear-gradient(135deg,#ec4899,#7c3aed);color:#fff;box-shadow:0 14px 34px rgba(124,58,237,.35);font-size:24px;cursor:pointer}
     .wv-ai-panel{position:fixed;z-index:9999;bottom:92px;inset-inline-end:22px;width:min(390px,calc(100vw - 28px));height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;overflow:hidden;background:#120826;color:#f5efff;border:1px solid rgba(236,72,153,.4);border-radius:20px;box-shadow:0 24px 64px rgba(0,0,0,.5);font-family:inherit;text-align:start}
     .wv-ai-panel.is-open{display:flex}.wv-ai-head{display:flex;gap:10px;padding:16px;background:linear-gradient(135deg,rgba(236,72,153,.2),rgba(124,58,237,.25));border-bottom:1px solid rgba(236,72,153,.3)}
-    .wv-ai-title{font-weight:900;font-size:15px}.wv-ai-subtitle{margin-top:2px;color:#cdbcf5;font-size:11px;line-height:1.45}
+    .wv-ai-title{font-weight:900;font-size:15px}.wv-ai-subtitle{margin-top:2px;color:#e2d5ff;font-size:12px;line-height:1.45}
     .wv-ai-close{margin-inline-start:auto;width:29px;height:29px;border:1px solid rgba(255,255,255,.3);border-radius:8px;background:transparent;color:#fff;cursor:pointer}
     .wv-ai-messages{display:flex;flex:1;flex-direction:column;gap:10px;overflow:auto;padding:14px}
     .wv-ai-message{max-width:86%;padding:10px 12px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.65}
@@ -46,10 +51,10 @@
     .wv-ai-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 0;background:#0d0620}
     .wv-ai-chip{border:1px solid rgba(236,72,153,.5);background:rgba(236,72,153,.1);color:#f5efff;border-radius:999px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
     .wv-ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(236,72,153,.3);background:#0d0620}
-    .wv-ai-input{min-width:0;flex:1;padding:10px 11px;border:1px solid rgba(236,72,153,.4);border-radius:10px;background:#1a0f38;color:#fff;font:inherit;font-size:13px;outline:none}
+    .wv-ai-input{min-width:0;flex:1;padding:10px 11px;border:1px solid rgba(236,72,153,.4);border-radius:10px;background:#1a0f38;color:#fff;font:inherit;font-size:16px;outline:none}
     .wv-ai-send{padding:9px 12px;border:0;border-radius:10px;background:#ec4899;color:#fff;font:inherit;font-weight:800;cursor:pointer}
     .wv-ai-send:disabled,.wv-ai-input:disabled{opacity:.58;cursor:not-allowed}
-    @media(max-width:520px){.wv-ai-toggle{bottom:16px;inset-inline-end:16px}.wv-ai-panel{bottom:82px;inset-inline-end:14px}}`;
+    @media(max-width:768px){.wv-ai-toggle{bottom:92px;inset-inline-end:16px}.wv-ai-panel{bottom:160px;inset-inline-end:14px;height:min(520px,calc(100vh - 190px))}}`;
   document.head.appendChild(style);
 
   const toggle = document.createElement('button');

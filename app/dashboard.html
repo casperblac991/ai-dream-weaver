@@ -1,103 +1,83 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="ar" dir="rtl">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحتي | Weaver نَسَّاج</title>
 <script src="/js/api-client.js"></script>
-
-<title>Dashboard - Dreamora AI</title>
-
+<script src="/js/weaver-app.js"></script>
 <style>
-
-body{
-font-family:Arial;
-background:#0f172a;
-color:white;
-padding:40px;
-}
-
-.container{
-max-width:800px;
-margin:auto;
-}
-
-textarea{
-width:100%;
-height:120px;
-padding:10px;
-border-radius:8px;
-border:none;
-}
-
-button{
-margin-top:10px;
-padding:10px 20px;
-border:none;
-border-radius:8px;
-background:#6366f1;
-color:white;
-cursor:pointer;
-}
-
-.result{
-margin-top:30px;
-background:#1e293b;
-padding:20px;
-border-radius:12px;
-}
-
+body{margin:0;background:#07051a;color:#eee;font-family:Arial,Tahoma,sans-serif}
+nav,main{max-width:900px;margin:auto}
+nav{padding:18px 20px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+nav a{color:#ffd166;text-decoration:none}
+main{padding:20px}
+.card{background:#17123a;border:1px solid #7445c5;border-radius:18px;padding:20px;margin:18px 0}
+.card a{color:#ffd166}
+button{cursor:pointer;border-radius:999px;padding:4px 14px}
+.muted{color:#b8acd5}
 </style>
-
 </head>
-
 <body>
-
-<div class="container">
-
-<h1>🧠 Dream Analyzer</h1>
-
-<textarea id="dreamText" placeholder="Write your dream here..."></textarea>
-
-<br>
-
-<label>
-<input type="checkbox" id="publicDream">
-Publish dream to Dream Feed
-</label>
-
-<br>
-
-<button onclick="analyzeDream()">Analyze Dream</button>
-
-<div id="result" class="result"></div>
-
-</div>
-
+<nav>
+<a href="/">🌙 Weaver | نَسَّاج</a>
+<a href="/" data-nav="home">🏠 الرئيسية</a>
+<a href="/app/analyze.html" data-nav="interpret">فسّر حلمك</a>
+<a href="/app/community.html" data-nav="community">المجتمع</a>
+<a href="/app/lucid-lab.html#journal" data-nav="journal">📓 دفتر الأحلام</a>
+<a href="/blog.html" data-nav="blog">المدونة</a>
+<a href="/#pricing" data-nav="pricing">الأسعار</a>
+<a href="/#books" data-nav="books">📚 الكتب</a>
+<button type="button" id="langToggle" onclick="toggleLang()">EN</button>
+</nav>
+<main>
+<h1 id="pageTitle">لوحتي</h1>
+<p class="muted" id="welcome"></p>
+<section class="card">
+<h2 id="journalTitle">📓 دفتر أحلامي</h2>
+<p id="journalCount"></p>
+<p class="muted" id="journalNote">أحلامك المحفوظة تبقى في متصفحك فقط ولا تُنشر تلقائياً في أي مكان.</p>
+<p><a href="/app/lucid-lab.html#journal" id="openJournal">افتح الدفتر</a> · <a href="/app/history.html" id="openHistory">سجل الأحلام</a></p>
+</section>
+<section class="card">
+<h2 id="interpretTitle">🔮 فسّر حلماً جديداً</h2>
+<p class="muted" id="interpretNote">التفسير يعمل في متصفحك، ويُحفظ الحلم في دفترك المحلي عند التحليل.</p>
+<p><a href="/app/analyze.html" id="goInterpret">ابدأ التفسير</a></p>
+</section>
+</main>
 <script>
-const resultEl = document.getElementById('result');
-const dreamTextEl = document.getElementById('dreamText');
-
-async function analyzeDream() {
-  const dream = dreamTextEl.value.trim();
-  if (!dream) {
-    resultEl.textContent = 'Please write your dream first.';
-    return;
-  }
-  resultEl.textContent = 'Analyzing...';
-  try {
-    const response = await fetch('/api/interpret', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ dream, language: 'en', style: 'general' })
-    });
-    const data = await response.json();
-    if (!response.ok || data.error) throw new Error(data.error || 'Request failed');
-    resultEl.textContent = data.interpretation || 'No interpretation returned.';
-  } catch (error) {
-    console.error(error);
-    resultEl.textContent = 'The AI service is unavailable right now. Please try again.';
-  }
-}
+var T={
+ar:{title:'لوحتي | Weaver نَسَّاج',h1:'لوحتي',welcome:function(n){return n?('مرحباً '+n):'مرحباً بك في Weaver';},
+journalTitle:'📓 دفتر أحلامي',count:function(n){return n?('عندك '+n+' حلم محفوظ في هذا المتصفح.'):'لا أحلام محفوظة بعد في هذا المتصفح.';},
+journalNote:'أحلامك المحفوظة تبقى في متصفحك فقط ولا تُنشر تلقائياً في أي مكان.',
+openJournal:'افتح الدفتر',openHistory:'سجل الأحلام',interpretTitle:'🔮 فسّر حلماً جديداً',
+interpretNote:'التفسير يعمل في متصفحك، ويُحفظ الحلم في دفترك المحلي عند التحليل.',goInterpret:'ابدأ التفسير',toggle:'EN',
+nav:{home:'🏠 الرئيسية',interpret:'فسّر حلمك',community:'المجتمع',journal:'📓 دفتر الأحلام',blog:'المدونة',pricing:'الأسعار',books:'📚 الكتب'}},
+en:{title:'My dashboard | Weaver',h1:'My dashboard',welcome:function(n){return n?('Welcome, '+n):'Welcome to Weaver';},
+journalTitle:'📓 My dream journal',count:function(n){return n?('You have '+n+' saved dream(s) in this browser.'):'No saved dreams in this browser yet.';},
+journalNote:'Your saved dreams stay in your browser only and are never published automatically.',
+openJournal:'Open journal',openHistory:'Dream history',interpretTitle:'🔮 Interpret a new dream',
+interpretNote:'Interpretation runs in your browser; the dream is saved to your local journal when analyzed.',goInterpret:'Start interpreting',toggle:'عربي',
+nav:{home:'🏠 Home',interpret:'Interpret',community:'Community',journal:'📓 Journal',blog:'Blog',pricing:'Pricing',books:'📚 Books'}}};
+var LANG=window.WeaverApp?WeaverApp.getLang():'ar';
+function applyLang(l){LANG=l;if(window.WeaverApp)WeaverApp.setLang(l);
+document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.title=T[l].title;
+document.getElementById('pageTitle').textContent=T[l].h1;
+var name='';try{name=localStorage.getItem('username')||'';}catch(e){}
+document.getElementById('welcome').textContent=T[l].welcome(name);
+document.getElementById('journalTitle').textContent=T[l].journalTitle;
+var n=window.WeaverApp?WeaverApp.loadJournal().length:0;
+document.getElementById('journalCount').textContent=T[l].count(n);
+document.getElementById('journalNote').textContent=T[l].journalNote;
+document.getElementById('openJournal').textContent=T[l].openJournal;
+document.getElementById('openHistory').textContent=T[l].openHistory;
+document.getElementById('interpretTitle').textContent=T[l].interpretTitle;
+document.getElementById('interpretNote').textContent=T[l].interpretNote;
+document.getElementById('goInterpret').textContent=T[l].goInterpret;
+document.querySelectorAll('[data-nav]').forEach(function(a){a.textContent=T[l].nav[a.dataset.nav]||a.textContent;});
+document.getElementById('langToggle').textContent=T[l].toggle;}
+function toggleLang(){applyLang(LANG==='ar'?'en':'ar');}
+applyLang(LANG);
 </script>
-
 </body>
 </html>
