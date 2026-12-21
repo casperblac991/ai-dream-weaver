@@ -78,4 +78,14 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addSettingsLink);
   else addSettingsLink();
+  /* Conversion click events (only after analytics consent loaded GA) */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !window.__analyticsLoaded || typeof window.gtag !== 'function') return;
+    var h = a.href || '';
+    var ev = /gumroad\.com\//i.test(h) ? 'purchase_click'
+      : (/free-sample/i.test(h) ? 'free_sample_click'
+      : (/paypal\.com/i.test(h) ? 'checkout_click' : null));
+    if (ev) window.gtag('event', ev, { link_url: h.slice(0, 120), page_path: location.pathname });
+  }, true);
 })();
