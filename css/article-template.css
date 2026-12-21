@@ -14,3 +14,5 @@
 .wv-cta a{margin:.3rem;font-weight:700}
 @media(max-width:640px){.wv-article,.wv-share,.wv-related,.wv-cta{padding:.8rem}.wv-meta{font-size:.85rem;gap:.4rem .8rem}.wv-hero{max-height:220px}}
 @media(min-width:641px) and (max-width:1024px){.wv-article{max-width:760px}}
+
+html,body{overflow-x:clip}img,video,iframe{max-width:100%}img{height:auto}

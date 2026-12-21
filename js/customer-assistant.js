@@ -108,6 +108,18 @@
     input.disabled = send.disabled = true;
     const pending = addMessage('assistant', text.loading, 'status');
     let answer;
+    // Offers/prices/ordering are answered locally: deterministic and honest
+    // (the shared AI fallback has claimed PayPal buttons / 1-hour delivery).
+    if (/عرض|عروض|سعر|أسعار|شراء|دفع|paypal|واتساب|offer|price|buy|pay|order|طلب|اشتراك|استرداد|refund|subscription|cancel|إلغاء/i.test(question)) {
+      answer = localAnswer(question);
+      pending.remove();
+      history.push({ role: 'assistant', content: answer });
+      try { localStorage.setItem('weaver-ai-chat-v1', JSON.stringify(history.slice(-12))); } catch { /* optional */ }
+      addMessage('assistant', answer);
+      input.disabled = send.disabled = false;
+      input.focus();
+      return;
+    }
     try {
       const response = await fetch('https://mindweave.store/api/assistant', {
         method: 'POST',

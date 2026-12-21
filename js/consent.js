@@ -4,7 +4,7 @@
    Rejecting is one click and never blocks content. */
 (function () {
   var script = document.currentScript;
-  var GA_ID = (script && script.getAttribute('data-ga-id')) || 'G-DWEYWYWTM3';
+  var GA_ID = (script && script.getAttribute('data-ga-id')) || 'G-0KEHTRWRYB';
   var KEY = 'analytics_consent_' + location.hostname;
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
