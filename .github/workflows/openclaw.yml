@@ -8,9 +8,6 @@ on:
     - cron: '0 14 * * *'   # 2 PM
     - cron: '0 19 * * *'   # 7 PM
   workflow_dispatch:
-  push:
-    branches:
-      - main
 
 jobs:
   openclaw:
@@ -43,7 +40,7 @@ jobs:
 
       - name: Copy articles to blog folder
         run: |
-          cp articles/*.html blog/ 2>/dev/null || true
+          cp -n articles/*.html blog/ 2>/dev/null || true
 
       - name: Configure git and push
         run: |
