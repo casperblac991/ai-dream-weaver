@@ -60,57 +60,45 @@ def generate_with_groq(prompt, system="", max_tokens=1500):
 # دالة تحديث blog.html (مع استيراد مؤجل لـ BeautifulSoup)
 # -------------------------------------------------------------------
 def update_main_blog_page(article_info):
-    """يضيف المقال الجديد إلى blog.html - استيراد bs4 يحدث هنا فقط"""
-    try:
-        from bs4 import BeautifulSoup
-    except ImportError:
-        print("⚠️ BeautifulSoup غير مثبتة، لن يتم تحديث blog.html")
-        return
+    """يضيف المقال الجديد إلى blog_index.json فقط.
 
-    blog_index_path = Path(__file__).parent.parent / "blog.html"
-    if not blog_index_path.exists():
-        print("⚠️ blog.html غير موجود")
-        return
+    blog.html تعرض المقالات من الفهرس كبطاقات منسقة؛ لا تُحقن بطاقات
+    غير منسقة في الصفحة (كانت تظهر قائمة مكررة فوق العنوان).
+    """
+    import json as _json
+    import re as _re
 
+    index_path = Path(__file__).parent.parent / "blog_index.json"
     try:
-        with open(blog_index_path, "r", encoding="utf-8") as f:
-            soup = BeautifulSoup(f.read(), "html.parser")
+        data = _json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else []
+        if not isinstance(data, list):
+            data = []
     except Exception as e:
-        print(f"⚠️ خطأ قراءة blog.html: {e}")
+        print(f"⚠️ خطأ قراءة blog_index.json: {e}")
         return
 
-    container = soup.find("div", class_="blog-posts") or soup.find("div", id="blog-posts") or soup.find("main")
-    if not container:
-        print("⚠️ لم يتم العثور على حاوية المقالات")
+    url = article_info["url"]
+    if any(isinstance(x, dict) and x.get("url") == url for x in data):
+        print(f"ℹ️ المقال موجود أصلاً في الفهرس: {article_info['title']}")
         return
 
-    new_card = soup.new_tag("div", **{"class": "blog-card"})
-    if article_info.get("image"):
-        img = soup.new_tag("img", src=article_info["image"], alt=article_info["title"])
-        new_card.append(img)
+    summary = _re.sub(r"<[^>]+>", " ", str(article_info.get("summary", "")))
+    summary = summary.replace("##", " ").replace("**", " ").replace("#", " ")
+    summary = _re.sub(r"\s+", " ", summary).strip()
+    summary = _re.sub(r"^(مقدمة[^.。]{0,60}?)(Introduction)?\s*", "", summary).strip()
+    if len(summary) > 180:
+        summary = summary[:180].rsplit(" ", 1)[0] + "…"
 
-    h3 = soup.new_tag("h3")
-    h3.string = article_info["title"]
-    new_card.append(h3)
-
-    p_date = soup.new_tag("p", **{"class": "date"})
-    p_date.string = article_info["date"]
-    new_card.append(p_date)
-
-    p_sum = soup.new_tag("p", **{"class": "summary"})
-    summary = article_info["summary"][:150] + "..." if len(article_info["summary"]) > 150 else article_info["summary"]
-    p_sum.string = summary
-    new_card.append(p_sum)
-
-    link = soup.new_tag("a", href=article_info["url"], **{"class": "read-more"})
-    link.string = "اقرأ المزيد"
-    new_card.append(link)
-
-    container.insert(0, new_card)
-
-    with open(blog_index_path, "w", encoding="utf-8") as f:
-        f.write(str(soup))
-    print(f"✅ تم تحديث blog.html بإضافة: {article_info['title']}")
+    data.insert(0, {
+        "title": article_info["title"],
+        "url": url,
+        "date": article_info["date"],
+        "category": article_info.get("category", "تفسير الأحلام"),
+        "summary": summary,
+        "lang": article_info.get("lang", "ar"),
+    })
+    index_path.write_text(_json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"✅ تم تحديث blog_index.json بإضافة: {article_info['title']}")
 
 def save_blog_as_html(title, content, topic):
     blog_dir = Path(__file__).parent.parent / "blog"
