@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>بحث الأحلام | Weaver نَسَّاج</title>
+<script src="/js/api-client.js"></script>
+<style>*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:#0a0514;color:#e2d9f3;padding:1.25rem;line-height:1.7}.container{max-width:800px;margin:auto}.card{background:#17123a;border:1px solid #7445c5;border-radius:14px;padding:1rem 1.25rem;margin-top:1rem;overflow-wrap:anywhere}h1{color:#f0c060;font-size:clamp(1.4rem,5vw,2rem)}a{color:#c084fc}input{width:min(70%,420px);padding:.65rem;border-radius:8px;border:1px solid #7445c5;background:#0d0924;color:#fff;font:inherit}button{padding:.65rem 1rem;background:#7c3aed;color:#fff;border:0;border-radius:8px;cursor:pointer;font:inherit}.muted{color:#b8acd5}</style>
+</head>
+<body>
+<div class="container">
+<h1>🔎 بحث الأحلام</h1><input id="keyword" placeholder="ابحث عن رمز أو كلمة…" aria-label="كلمة البحث"> <button onclick="searchDreams()">بحث</button><div id="results"></div>
+<p class="muted"><a href="/">الرئيسية</a> · <a href="/app/analyze.html">فسّر حلمك مجاناً</a> · <a href="/app/community.html">المجتمع</a></p>
+</div>
+<script>
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+async function searchDreams(){var k=document.getElementById('keyword').value.trim();var box=document.getElementById('results');
+if(!k){box.innerHTML='<div class="card">اكتب كلمة للبحث، أو تصفّح <a href="/dream-symbols.html">قاموس رموز الأحلام</a>.</div>';return;}
+box.innerHTML='<p class="muted">جارٍ البحث…</p>';
+try{var r=await fetch('/blog_index.json');var items=await r.json();var q=k.toLowerCase();
+var hits=(Array.isArray(items)?items:[]).filter(function(x){return ((x.title||'')+' '+(x.summary||'')+' '+(x.category||'')).toLowerCase().indexOf(q)>-1;});
+if(!hits.length){box.innerHTML='<div class="card">لا توجد مقالات مطابقة لهذه الكلمة حالياً. جرّب <a href="/dream-symbols.html">قاموس الرموز</a> أو <a href="/blog.html">المدونة</a> أو <a href="/app/analyze.html">فسّر حلمك</a>.</div>';return;}
+box.innerHTML=hits.map(function(x){return '<div class="card"><b><a href="'+esc(encodeURI(x.url))+'">'+esc(x.title)+'</a></b>'+(x.date?' <span class="muted">'+esc(x.date)+'</span>':'')+'<br>'+esc(x.summary||'')+'</div>';}).join('');
+}catch(e){box.innerHTML='<div class="card">تعذّر تحميل فهرس البحث حالياً. جرّب <a href="/dream-symbols.html">قاموس الرموز</a> أو <a href="/blog.html">المدونة</a>.</div>';}}
+</script>
+</body>
+</html>
