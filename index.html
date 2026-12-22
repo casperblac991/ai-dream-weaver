@@ -15,6 +15,10 @@
     <meta name="keywords" content="تفسير الأحلام, تفسير حلم, تفسير الأحلام بالذكاء الاصطناعي, Weaver, نساج">
     <meta name="author" content="Weaver">
     <link rel="canonical" href="https://aidreamweaver.store/">
+<!-- intl-seo 2026-12-22 -->
+<link rel="alternate" hreflang="ar" href="https://aidreamweaver.store/?lang=ar">
+<link rel="alternate" hreflang="en" href="https://aidreamweaver.store/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://aidreamweaver.store/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://aidreamweaver.store/">
     <meta property="og:title" content="Weaver | نَسَّاج - تفسير الأحلام بالذكاء الاصطناعي">
@@ -271,7 +275,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f0
 .faq-a a{color:#d8b4fe;text-decoration:underline}
 @media(max-width:640px){.container{padding-inline:1rem}.doc-section,.faq-item{padding-inline:1rem}}
 </style><style>.hero-btns{flex-wrap:wrap}.feat-card p,.civ-card p{overflow-wrap:break-word}
-@media(max-width:480px){.hero-btns{flex-direction:column;align-items:stretch}.stats-grid{grid-template-columns:1fr 1fr}}</style><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" href="/favicon.ico"><style>/* weaver-final-qa */img,video,iframe{max-width:100%}html{overflow-x:clip}</style></head>
+@media(max-width:480px){.hero-btns{flex-direction:column;align-items:stretch}.stats-grid{grid-template-columns:1fr 1fr}}</style><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" href="/favicon.ico"><style>/* weaver-final-qa */img,video,iframe{max-width:100%}html{overflow-x:clip}</style><!-- intl-seo-ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aidreamweaver.store/#organization","name":"Weaver","alternateName":"نَسَّاج","url":"https://aidreamweaver.store/","logo":{"@type":"ImageObject","url":"https://aidreamweaver.store/og-image.jpg"}},{"@type":"WebSite","@id":"https://aidreamweaver.store/#website","url":"https://aidreamweaver.store/","name":"Weaver","alternateName":"نَسَّاج","inLanguage":["ar","en"],"publisher":{"@id":"https://aidreamweaver.store/#organization"}}]}</script>
+</head>
 <body class="ar">
 
 <div class="bg-layer"></div>
@@ -542,7 +548,7 @@ function setLang(l) {
 
 document.addEventListener('DOMContentLoaded', function() {
     let lang = 'ar';
-    lang = window.WeaverApp ? WeaverApp.getLang() : (function(){ try { return localStorage.getItem('weaver_lang') || 'ar'; } catch(e) { return 'ar'; } })();
+    lang = (function(){ try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'ar' || q === 'en') return q; } catch(e) {} return window.WeaverApp ? WeaverApp.getLang() : (function(){ try { return localStorage.getItem('weaver_lang') || 'ar'; } catch(e) { return 'ar'; } })(); })();
     setLang(lang);
 });
 </script>
