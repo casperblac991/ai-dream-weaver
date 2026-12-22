@@ -31,6 +31,7 @@ KEY_PAGES = [
     "/freud-dreams.html", "/rem-sleep-dreams.html", "/lucid-dreaming.html",
     "/app/analyze.html", "/app/offers.html", "/app/cosmic-dictionary.html",
     "/app/lucid-lab.html", "/app/personality-test.html", "/app/global-map.html",
+    "/free-dream-journal.html", "/dream-card.html",
 ]
 
 
@@ -44,7 +45,7 @@ def hreflang_alts(path):
         r'<link[^>]+hreflang=["\'](ar|en|x-default)["\'][^>]*href=["\']([^"\']+)', head)
     return "".join(
         f'<xhtml:link rel="alternate" hreflang="{lang}" href="{escape(href)}"/>'
-        for lang, href in alts)
+        for lang, href in alts if "?lang=" not in href)
 
 
 def is_noindex(path):
@@ -65,13 +66,7 @@ def main():
         loc = BASE + rel
         seen.add(loc)
         alt = hreflang_alts(path)
-        if rel in ("/", "/blog.html") and not alt:
-            p = "" if rel == "/" else "blog.html"
-            alt = "".join(
-                f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}/{p}?lang={l}"/>'
-                for l in ("ar", "en"))
-            alt += f'<xhtml:link rel="alternate" hreflang="x-default" href="{loc}"/>'
-        pri = "1.0" if rel == "/" else "0.8" if rel.startswith("/app/") or rel == "/blog.html" else "0.7"
+        pri = "1.0" if rel == "/" else "0.9" if rel in ("/free-dream-journal.html", "/dream-card.html") else "0.8" if rel.startswith("/app/") or rel == "/blog.html" else "0.7"
         entries.append(
             f"  <url><loc>{escape(loc)}</loc>{alt}"
             f"<changefreq>weekly</changefreq><priority>{pri}</priority></url>")
