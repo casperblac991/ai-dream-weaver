@@ -573,6 +573,13 @@ document.addEventListener('DOMContentLoaded', function() {
         <a href="https://www.neo-pulse-hub.it.com" target="_blank" rel="noopener">NEO PULSE HUB</a>
     </div>
     <p class="footer-copy" id="footer-copy">© 2026 Weaver | نَسَّاج — منصة نسيج الأحلام بالذكاء الاصطناعي</p>
-</footer>
+<section id="newsletter" style="max-width:760px;margin:2.5rem auto;padding:1.5rem;border:1px solid rgba(255,255,255,.25);border-radius:18px;text-align:center">
+<h2>🌙 نشرة Weaver المجانية</h2><p>رمز حلم جديد وتفسيرات مختصرة كل أسبوع — مجاناً في بريدك. Free weekly dream symbols and short interpretations.</p>
+<form id="nl-form"><input id="nl-email" type="email" required autocomplete="email" placeholder="بريدك الإلكتروني / Your email" style="width:min(100%,420px);padding:.8rem;border-radius:12px">
+
+<label style="display:block;margin:.6rem 0"><input type="checkbox" id="nl-consent"> أوافق على استلام النشرة والعروض، ويمكنني إلغاء الاشتراك في أي وقت. I agree to receive the newsletter and offers; unsubscribe anytime.</label>
+<button type="submit" style="padding:.8rem 1.4rem;border-radius:12px;cursor:pointer">اشترك مجاناً / Subscribe free</button>
+<p id="nl-msg" role="status"></p><p style="font-size:.85rem">اختياري تماماً — بلا حساب وبلا تسجيل دخول. Optional — no account or login needed. <a href="https://mindweave.store/unsubscribe.html">إلغاء الاشتراك / Unsubscribe</a></p></form></section>
+<script>document.getElementById('nl-form').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('nl-msg');if(!document.getElementById('nl-consent').checked){m.textContent='يرجى وضع علامة الموافقة أولاً / Please tick consent first';return;}const email=document.getElementById('nl-email').value.trim().toLowerCase();try{const r=await fetch('https://mtirzcuntupkuavmjtcv.supabase.co/rest/v1/rpc/subscribe_to_newsletter',{method:'POST',headers:{apikey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im10aXJ6Y3VudHVwa3Vhdm1qdGN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcyMDEwNjEsImV4cCI6MjA5Mjc3NzA2MX0.npI70eZJU5PB-Si0cST_iYJnRFzomn8tBx1IeVU7wHU',Authorization:'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im10aXJ6Y3VudHVwa3Vhdm1qdGN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcyMDEwNjEsImV4cCI6MjA5Mjc3NzA2MX0.npI70eZJU5PB-Si0cST_iYJnRFzomn8tBx1IeVU7wHU','Content-Type':'application/json'},body:JSON.stringify({p_email:email,p_source:'weaver-home',p_consent:true})});if(!r.ok)throw 0;m.textContent='تم التسجيل بنجاح ✅ Subscribed';e.target.reset();}catch(_){m.textContent='حدث خطأ، حاول لاحقاً / Something went wrong';}});</script></footer>
 </body>
 </html>
