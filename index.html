@@ -541,7 +541,7 @@ function setLang(l) {
         const el = document.getElementById(id);
         if (el) el.innerHTML = t[id];
     });
-    if (window.WeaverApp) WeaverApp.setLang(l); else try { localStorage.setItem('weaver_lang', l); } catch(e) {}
+    if (window.WeaverApp) WeaverApp.setLang(l); else try { localStorage.setItem('weaver_lang', l);localStorage.setItem('weaver_lang_v2', l); } catch(e) {}
 }
 
 document.addEventListener('DOMContentLoaded', function() {

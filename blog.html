@@ -63,7 +63,7 @@ html.touch-1col .container{padding:1rem}
 <footer class="wv-footer" id="foot">© 2026 Weaver | نَسَّاج — موسوعة الأحلام والرموز بالذكاء الاصطناعي</footer>
 <script>
 const PER_PAGE=24;let all=[],filtered=[],page=1,BLANG='ar';
-try{const q=new URLSearchParams(location.search).get('lang');BLANG=q==='en'||q==='ar'?q:(localStorage.getItem('weaver_lang_v2')==='en'?'en':'ar')}catch(e){}
+try{const q=new URLSearchParams(location.search).get('lang');BLANG=q==='en'||q==='ar'?q:((localStorage.getItem('weaver_lang_v2')||localStorage.getItem('weaver_lang'))==='en'?'en':'ar')}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T={
@@ -71,11 +71,11 @@ const T={
  en:{home:'Home',community:'Community',reports:'Reports',blog:'Blog',h:'📚 Reports & Blog Encyclopedia',p:'An organised archive of dream-interpretation articles, symbols and heritage reports — each article once, newest first.',ph:'Search article titles and summaries...',scope:'Search covers the titles, summaries and categories of the articles listed on this page only.',all:'All categories',prev:'Previous',next:'Next',foot:'© 2026 Weaver — AI Dream & Symbol Encyclopedia',read:'Read article →',noDate:'Date not recorded',fallback:'An article from the Weaver dream & symbol archive.',none:'No results match your search on this page.',loading:'Loading the index...',error:'Could not load the blog index. Please try again later.',showing:(a,b)=>`Showing ${a} of ${b} articles and reports`,page:(a,b)=>`Page ${a} of ${b}`}
 };
 function fmtDate(raw){if(!raw)return T[BLANG].noDate;const m=String(raw).match(/^(20\d{2})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/);if(!m)return raw;const months={ar:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};let out=(+m[3])+' '+months[BLANG][+m[2]-1]+' '+m[1];if(m[4])out+=' — '+m[4]+':'+m[5];return out}
-function cleanSummary(s){return String(s||'').replace(/<[^>]+>/g,' ').replace(/[#*`>]/g,'').replace(/\s+/g,' ').trim()}
+function cleanSummary(s,title){const out=String(s||'').replace(/<[^>]+>/g,' ').replace(/[#*`>]/g,'').replace(/\s+/g,' ').trim();const t=String(title||'').replace(/\s+/g,' ').trim();return out.toLowerCase().startsWith(t.toLowerCase())&&out.length<t.length+30?'':out}
 function render(){const t=T[BLANG],total=Math.max(1,Math.ceil(filtered.length/PER_PAGE));page=Math.min(page,total);const visible=filtered.slice((page-1)*PER_PAGE,page*PER_PAGE);
  $('status').textContent=all.length?t.showing(filtered.length,all.filter(x=>(x.lang||'ar')===BLANG).length):t.loading;
  $('pageInfo').textContent=t.page(page,total);$('prev').disabled=page<=1;$('next').disabled=page>=total;
- $('grid').innerHTML=visible.map(x=>`<a class="card" href="${encodeURI(x.url)}${x.url.includes('?')?'&':'?'}v=20261222f" lang="${esc(x.lang||'')}" dir="${x.lang==='en'?'ltr':'rtl'}"><div class="card-img">📜</div><div class="card-body"><span class="tag">${esc(x.category)}</span><h2>${esc(x.title)}</h2><p>${esc(cleanSummary(x.summary)||t.fallback)}</p><div class="meta"><span dir="${BLANG==='ar'?'rtl':'ltr'}">📅 ${x.date?`<time datetime="${esc(x.date)}"><bdi>${esc(fmtDate(x.date))}</bdi></time>`:esc(t.noDate)}</span><span class="read">${esc(t.read)}</span></div></div></a>`).join('')||`<p class="status">${esc(t.none)}</p>`;}
+ $('grid').innerHTML=visible.map(x=>`<a class="card" href="${encodeURI(x.url)}${x.url.includes('?')?'&':'?'}v=20261222f" lang="${esc(x.lang||'')}" dir="${x.lang==='en'?'ltr':'rtl'}"><div class="card-img">📜</div><div class="card-body"><span class="tag">${esc(x.category)}</span><h2>${esc(x.title)}</h2><p>${esc(cleanSummary(x.summary,x.title)||t.fallback)}</p><div class="meta"><span dir="${BLANG==='ar'?'rtl':'ltr'}">📅 ${x.date?`<time datetime="${esc(x.date)}"><bdi>${esc(fmtDate(x.date))}</bdi></time>`:esc(t.noDate)}</span><span class="read">${esc(t.read)}</span></div></div></a>`).join('')||`<p class="status">${esc(t.none)}</p>`;}
 function filter(){const q=$('search').value.trim().toLowerCase(),c=$('category').value;
  filtered=all.filter(x=>(x.lang||'ar')===BLANG&&(!q||`${x.title} ${x.summary||''} ${x.category}`.toLowerCase().includes(q))&&(!c||x.category===c));page=1;render();}
 function applyLang(l){BLANG=l;const t=T[l];document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
@@ -96,7 +96,7 @@ fetch('/blog_index.json?v=20261222f',{cache:'no-store'}).then(r=>{if(!r.ok)throw
  const seen=new Set();
  all=(Array.isArray(data)?data:[]).filter(x=>x&&x.url&&x.title)
    .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))
-   .filter(x=>{const k=x.url;if(seen.has(k))return false;seen.add(k);return true;});
+   .filter(x=>{const k=(x.lang||'ar')+'|'+String(x.title).trim().toLowerCase();if(seen.has(k))return false;seen.add(k);return true;});
  filtered=all;
  applyLang(BLANG);
 }).catch(()=>{$('status').textContent=T[BLANG].error});
