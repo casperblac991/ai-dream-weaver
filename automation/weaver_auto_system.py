@@ -100,12 +100,33 @@ def update_main_blog_page(article_info):
     index_path.write_text(_json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"✅ تم تحديث blog_index.json بإضافة: {article_info['title']}")
 
+
+def _md_to_html(content):
+    """Markdown بسيط -> HTML: ## عناوين، **عريض**، فقرات. بلا رموز خام."""
+    import re as _re
+    out = []
+    for block in _re.split(r"\n\s*\n", str(content).strip()):
+        block = block.strip()
+        if not block:
+            continue
+        block = _re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", block)
+        if block.startswith("## "):
+            out.append(f"<h2>{block[3:].strip()}</h2>")
+        elif block.startswith("# "):
+            out.append(f"<h2>{block[2:].strip()}</h2>")
+        else:
+            out.append("<p>" + block.replace("\n", "<br>") + "</p>")
+    return "\n".join(out)
+
 def save_blog_as_html(title, content, topic):
     blog_dir = Path(__file__).parent.parent / "blog"
     blog_dir.mkdir(exist_ok=True)
     slug = title.replace(" ", "-").replace("،", "").replace("؟", "")[:50]
     filename = f"{slug}-{date.today().strftime('%Y%m%d')}.html"
-    plain_content = content.replace("<br>", " ").replace("\n", " ").replace("  ", " ")
+    import re as _re
+    plain_content = _re.sub(r"<[^>]+>", " ", content).replace("##", " ").replace("**", " ").replace("#", " ")
+    plain_content = _re.sub(r"\s+", " ", plain_content).strip()
+    plain_content = _re.sub(r"^(مقدمة[^.。]{0,60}?)(Introduction)?\s*", "", plain_content).strip()
     summary = plain_content[:200].strip()
     
     # Get related posts for the article
@@ -126,8 +147,12 @@ def save_blog_as_html(title, content, topic):
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{title} | مدونة حالم</title>
+    <title>{title} | Weaver نَسَّاج</title>
     <meta name="description" content="{summary[:150]}">
+    <link rel="canonical" href="{SITE_URL}/blog/{filename}">
+    <meta property="article:published_time" content="{date.today().isoformat()}">
+    <link rel="stylesheet" href="/css/article-template.css">
+    <style>@media(max-width:760px){{nav{{padding:1rem;flex-wrap:wrap;gap:.8rem;justify-content:center}}.nav-links{{gap:1rem;flex-wrap:wrap;justify-content:center}}.container{{padding:1rem}}.article-content{{padding:1.2rem}}.article-title{{font-size:1.9rem}}}}</style>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <style>
         :root {{
@@ -284,7 +309,7 @@ def save_blog_as_html(title, content, topic):
     <div class="bg-layer"></div>
     
     <nav>
-        <div class="logo"><a href="{SITE_URL}">حالم</a></div>
+        <div class="logo"><a href="{SITE_URL}">Weaver نَسَّاج</a></div>
         <ul class="nav-links">
             <li><a href="{SITE_URL}">الرئيسية</a></li>
             <li><a href="{SITE_URL}/blog.html">المدونة</a></li>
@@ -302,7 +327,7 @@ def save_blog_as_html(title, content, topic):
             </div>
             
             <div class="article-content">
-                {content.replace(chr(10), '</p><p>')}
+                {_md_to_html(content)}
             </div>
             
             <div class="related-posts">
@@ -320,9 +345,9 @@ def save_blog_as_html(title, content, topic):
             <a href="{SITE_URL}/blog.html" style="color: var(--gold); text-decoration: none; margin: 0 1rem;">المدونة</a>
             <a href="https://t.me/aidreamweaver_bot" style="color: var(--gold); text-decoration: none; margin: 0 1rem;">البوت</a>
         </div>
-        <p>© 2026 حالم - منصة الأحلام الذكية</p>
+        <p>© 2026 Weaver نَسَّاج — موسوعة الأحلام والرموز</p>
     </footer>
-</body>
+<script src="/js/article-template.js" defer></script></body>
 </html>"""
     with open(blog_dir / filename, "w", encoding="utf-8") as f:
         f.write(html)
