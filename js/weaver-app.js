@@ -17,6 +17,19 @@
     (document.head || document.documentElement).appendChild(guardStyle);
   } catch (e) { /* non-fatal */ }
 
+  /* QA 2026-12-22: app/login/register pages also get consent + assistant. */
+  try {
+    if (!document.querySelector('script[src*="/js/consent.js"]')) {
+      var cs = document.createElement('script'); cs.src = '/js/consent.js';
+      cs.setAttribute('data-ga-id', 'G-0KEHTRWRYB');
+      (document.head || document.documentElement).appendChild(cs);
+    }
+    if (!document.querySelector('script[src*="customer-assistant"]') && !window.__weaverAssistantLoaded) {
+      var as = document.createElement('script'); as.src = '/js/customer-assistant.js'; as.defer = true;
+      (document.head || document.documentElement).appendChild(as);
+    }
+  } catch (e) { /* non-fatal */ }
+
   function storeGet(key) {
     try { return window.localStorage.getItem(key); } catch (e) { return null; }
   }

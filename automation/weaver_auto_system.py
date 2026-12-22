@@ -106,16 +106,27 @@ def _md_to_html(content):
     import re as _re
     out = []
     for block in _re.split(r"\n\s*\n", str(content).strip()):
-        block = block.strip()
-        if not block:
-            continue
-        block = _re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", block)
-        if block.startswith("## "):
-            out.append(f"<h2>{block[3:].strip()}</h2>")
-        elif block.startswith("# "):
-            out.append(f"<h2>{block[2:].strip()}</h2>")
-        else:
-            out.append("<p>" + block.replace("\n", "<br>") + "</p>")
+        # QA 2026-12-22: heading may share a block with its body (single
+        # newline) — split lines so no raw "##" ever reaches the page.
+        para = []
+        def flush():
+            if para:
+                out.append("<p>" + "<br>".join(para) + "</p>")
+                para.clear()
+        for line in block.split("\n"):
+            line = line.strip()
+            if not line:
+                continue
+            line = _re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", line)
+            if line.startswith("### "):
+                flush(); out.append(f"<h3>{line[4:].strip()}</h3>")
+            elif line.startswith("## "):
+                flush(); out.append(f"<h2>{line[3:].strip()}</h2>")
+            elif line.startswith("# "):
+                flush(); out.append(f"<h2>{line[2:].strip()}</h2>")
+            else:
+                para.append(line)
+        flush()
     return "\n".join(out)
 
 def save_blog_as_html(title, content, topic):
@@ -131,9 +142,9 @@ def save_blog_as_html(title, content, topic):
     
     # Get related posts for the article
     related = [
-        {"title": "الإمام ابن سيرين: إمام المفسرين", "url": "#ibnsireen"},
-        {"title": "الأحلام في مصر القديمة", "url": "#egypt"},
-        {"title": "معجم الرموز", "url": "#dictionary"},
+        {"title": "الإمام ابن سيرين: إمام المفسرين", "url": "/ibn-sirin-book.html"},
+        {"title": "الأحلام في مصر القديمة", "url": "/ancient-egypt-dreams.html"},
+        {"title": "معجم الرموز", "url": "/dream-symbols.html"},
     ]
     related_html = "\n".join([f'<li><a href="{r["url"]}">📖 {r["title"]}</a></li>' for r in related])
     
@@ -152,6 +163,7 @@ def save_blog_as_html(title, content, topic):
     <link rel="canonical" href="{SITE_URL}/blog/{filename}">
     <meta property="article:published_time" content="{date.today().isoformat()}">
     <link rel="stylesheet" href="/css/article-template.css">
+    <script src="/js/consent.js" data-ga-id="G-0KEHTRWRYB"></script>
     <style>@media(max-width:760px){{nav{{padding:1rem;flex-wrap:wrap;gap:.8rem;justify-content:center}}.nav-links{{gap:1rem;flex-wrap:wrap;justify-content:center}}.container{{padding:1rem}}.article-content{{padding:1.2rem}}.article-title{{font-size:1.9rem}}}}</style>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <style>
@@ -347,7 +359,7 @@ def save_blog_as_html(title, content, topic):
         </div>
         <p>© 2026 Weaver نَسَّاج — موسوعة الأحلام والرموز</p>
     </footer>
-<script src="/js/article-template.js" defer></script></body>
+<script src="/js/article-template.js" defer></script><script defer src="/js/customer-assistant.js"></script></body>
 </html>"""
     with open(blog_dir / filename, "w", encoding="utf-8") as f:
         f.write(html)
