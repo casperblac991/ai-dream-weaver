@@ -29,6 +29,7 @@
 
   /* ---- Language: canonical key weaver_lang, migrated from older keys ---- */
   function getLang() {
+    try { var q = new URLSearchParams(window.location.search).get('lang'); if (q === 'ar' || q === 'en') { storeSet(LANG_KEY, q); return q; } } catch (e) {}
     var lang = storeGet(LANG_KEY);
     if (lang !== 'ar' && lang !== 'en') {
       for (var i = 0; i < LEGACY_LANG_KEYS.length; i++) {
