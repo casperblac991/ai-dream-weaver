@@ -36,7 +36,7 @@
 </nav>
 <div class="container">
 <h1 class="page-title" id="page-title">🌙 الخلاصة الاجتماعية</h1>
-<p class="page-subtitle" id="page-subtitle">اكتشف أحلام المجتمع وشارك تجربتك مع الآخرين</p>
+<p class="page-subtitle" id="page-subtitle">أحلام عامة من المجتمع عند توفرها — النشر في المجتمع غير متاح حالياً، والتفسير من صفحة المجتمع لا ينشر حلمك</p>
 <div class="filters">
 <button class="filter-btn active" data-filter="recent" id="filter-recent">🕐 الأحدث</button>
 <button class="filter-btn" data-filter="trending" id="filter-trending">🔥 الرائجة</button>
@@ -60,8 +60,8 @@
 <script>
 (function(){const cv=document.getElementById('star-canvas');const ctx=cv.getContext('2d');let stars=[];function resize(){cv.width=window.innerWidth;cv.height=window.innerHeight}function spawn(){stars=[];for(let i=0;i<180;i++){stars.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.5+.3,o:Math.random(),d:(Math.random()*.016+.004)*(Math.random()<.5?1:-1)})}}function draw(){ctx.clearRect(0,0,cv.width,cv.height);stars.forEach(s=>{s.o+=s.d;if(s.o>1||s.o<0)s.d*=-1;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${s.o.toFixed(2)})`;ctx.fill()});requestAnimationFrame(draw)}window.addEventListener('resize',()=>{resize();spawn()});resize();spawn();draw()})();
 
-const T={ar:{n1:'الرئيسية',n2:'المميزات',n3:'الأسعار',n4:'المدونة',n5:'الأسئلة',n6:'🌙 الخلاصة',n7:'👥 المجتمع',n8:'📓 دفتر الأحلام',n9:'📚 الكتب','n-cta':'🔮 جرب المنصة','page-title':'🌙 الخلاصة الاجتماعية','page-subtitle':'أحلام عامة من المجتمع عند توفرها — التفسير من صفحة المجتمع لا ينشر حلمك','filter-recent':'🕐 الأحدث','filter-trending':'🔥 الرائجة','filter-featured':'⭐ المميزة','loading-text':'جاري تحميل الأحلام...',fl1:'الرئيسية',fl2:'المدونة',fl3:'الأسئلة الشائعة',fl4:'سياسة الخصوصية',fl5:'شروط الاستخدام',fl6:'بوت تيليجرام','footer-copy':'© 2026 Weaver | نَسَّاج — منصة نسيج الأحلام بالذكاء الاصطناعي'},
-en:{n1:'Home',n2:'Features',n3:'Pricing',n4:'Blog',n5:'FAQ',n6:'🌙 Feed',n7:'👥 Community',n8:'📓 Journal',n9:'📚 Books','n-cta':'🔮 Try Platform','page-title':'🌙 Social Dream Feed','page-subtitle':'Public community dreams when available — interpreting from the community page does not post your dream','filter-recent':'🕐 Recent','filter-trending':'🔥 Trending','filter-featured':'⭐ Featured','loading-text':'Loading dreams...',fl1:'Home',fl2:'Blog',fl3:'FAQ',fl4:'Privacy Policy',fl5:'Terms of Use',fl6:'Telegram Bot','footer-copy':'© 2026 Weaver — AI Dream Weaving Platform'}};
+const T={ar:{n1:'الرئيسية',n2:'المميزات',n3:'الأسعار',n4:'المدونة',n5:'الأسئلة',n6:'🌙 الخلاصة',n7:'👥 المجتمع',n8:'📓 دفتر الأحلام',n9:'📚 الكتب','n-cta':'🔮 جرب المنصة','page-title':'🌙 الخلاصة الاجتماعية','page-subtitle':'أحلام عامة من المجتمع عند توفرها — النشر في المجتمع غير متاح حالياً، والتفسير من صفحة المجتمع لا ينشر حلمك','filter-recent':'🕐 الأحدث','filter-trending':'🔥 الرائجة','filter-featured':'⭐ المميزة','loading-text':'جاري تحميل الأحلام...',fl1:'الرئيسية',fl2:'المدونة',fl3:'الأسئلة الشائعة',fl4:'سياسة الخصوصية',fl5:'شروط الاستخدام',fl6:'بوت تيليجرام','footer-copy':'© 2026 Weaver | نَسَّاج — منصة نسيج الأحلام بالذكاء الاصطناعي'},
+en:{n1:'Home',n2:'Features',n3:'Pricing',n4:'Blog',n5:'FAQ',n6:'🌙 Feed',n7:'👥 Community',n8:'📓 Journal',n9:'📚 Books','n-cta':'🔮 Try Platform','page-title':'🌙 Social Dream Feed','page-subtitle':'Public community dreams when available — community posting is not available yet, and interpreting from the community page does not post your dream','filter-recent':'🕐 Recent','filter-trending':'🔥 Trending','filter-featured':'⭐ Featured','loading-text':'Loading dreams...',fl1:'Home',fl2:'Blog',fl3:'FAQ',fl4:'Privacy Policy',fl5:'Terms of Use',fl6:'Telegram Bot','footer-copy':'© 2026 Weaver — AI Dream Weaving Platform'}};
 
 let currentLang='ar';function setLang(l){const body=document.body;const html=document.documentElement;body.className=l;html.setAttribute('lang',l);html.setAttribute('dir',l==='ar'?'rtl':'ltr');document.getElementById('btn-ar').classList.toggle('on',l==='ar');document.getElementById('btn-en').classList.toggle('on',l==='en');const t=T[l];Object.keys(t).forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=t[id]});if(window.WeaverApp)WeaverApp.setLang(l);currentLang=l}
 
@@ -135,7 +135,7 @@ function displayDreams(dreams) {
         feedContainer.innerHTML = '';
     }
     if (dreams.length === 0 && currentPage === 1) {
-        feedContainer.innerHTML = `<div class="empty-state"><div class="empty-icon">🌙</div><h3 class="empty-title">${currentLang==='ar'?'لا توجد أحلام بعد':'No dreams yet'}</h3><p class="empty-text">${currentLang==='ar'?'لا أحلام عامة معروضة حالياً.':'No public dreams are shown right now.'}</p></div>`;
+        feedContainer.innerHTML = `<div class="empty-state"><div class="empty-icon">🌙</div><h3 class="empty-title">${currentLang==='ar'?'لا توجد أحلام بعد':'No dreams yet'}</h3><p class="empty-text">${currentLang==='ar'?'لا أحلام عامة معروضة حالياً، والنشر في المجتمع غير متاح بعد.':'No public dreams are shown right now, and community posting is not available yet.'}</p></div>`;
         return;
     }
     dreams.forEach(dream => {
@@ -237,13 +237,12 @@ function getMockDreams() {
 
 function displayMockDreams() {
     const feedContainer = document.getElementById('dreamsFeed');
-    feedContainer.innerHTML = '<div class="empty-state"><p class="empty-text">' +
-        (currentLang==='ar'?'⚠️ تعذّر تحميل الأحلام العامة الآن. الأمثلة التالية توضيحية فقط وليست منشورات حقيقية من المجتمع.':'⚠️ Public dreams could not be loaded right now. The examples below are illustrative only, not real community posts.') +
+    feedContainer.innerHTML = '<div class="empty-state"><div class="empty-icon">🌙</div><h3 class="empty-title">' +
+        (currentLang==='ar'?'لا توجد أحلام عامة حالياً':'No public dreams right now') +
+        '</h3><p class="empty-text">' +
+        (currentLang==='ar'?'النشر في المجتمع غير متاح بعد، فلا توجد منشورات عامة لعرضها. يمكنك تفسير حلمك من صفحة المجتمع دون نشره.':'Community posting is not available yet, so there are no public posts to show. You can interpret your dream from the community page without posting it.') +
         '</p></div>';
-    getMockDreams().forEach(dream => { feedContainer.innerHTML += createDreamCard(dream); });
-    setupActionButtons();
 }
-
 document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
