@@ -22,6 +22,8 @@ exclude:
   - automation
   - exports
   - templates
+  - "templates/**"
+  - "templates/*.html"
   - logs
   - n8n-workflows
   - Secrets.json
