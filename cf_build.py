@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Weaver -> Cloudflare Pages build: copy ONLY public static files to dist/.
+
+Why: the repo root also contains internal files (weaver.db, exports/ email
+CSVs, marketing_emails.txt, *.py bots, logs) that GitHub Pages hides via
+_config.yml (Jekyll exclude). Cloudflare Pages has no such exclude, so
+publishing the root as-is would expose them. This allowlist build is the
+equivalent guard. Run by Pages as:  python3 cf_build.py   (output: dist)
+"""
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+DIST = ROOT / "dist"
+
+# Only these extensions are ever published.
+ALLOWED_EXT = {
+    ".html", ".css", ".js", ".json", ".xml", ".txt", ".pdf",
+    ".jpg", ".jpeg", ".png", ".svg", ".ico", ".webp", ".gif",
+    ".woff", ".woff2", ".ttf",
+}
+# Directories that are never published (internal code, data, agent skills).
+BLOCKED_DIRS = {
+    ".git", ".github", ".agents", ".openclaw_skills", "__pycache__",
+    "automation", "exports", "logs", "n8n-workflows", "scripts",
+    "services", "tools", "gitpilot", "investigate", "retro",
+    "office-hours", "plan-ceo-review", "dist", "cf",
+}
+# Individual files that must never be published even though the extension
+# is allowed (contact lists, hosting configs of other platforms).
+BLOCKED_FILES = {
+    "marketing_emails.txt", "requirements.txt", "runtime.txt",
+    "render.txt", "vercel.json",
+}
+# Anything with these extensions reaching dist/ is a build failure.
+FORBIDDEN_EXT = {".py", ".pyc", ".db", ".log", ".csv", ".md", ".yml",
+                 ".yaml", ".sh", ".patch", ".toml", ".tmpl"}
+
+MAX_FILES = 19000            # Pages Free limit is 20,000 files/site
+MAX_FILE_BYTES = 24 * 1024 * 1024  # Pages limit is 25 MiB/file
+
+
+def main() -> int:
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    copied = 0
+    for src in ROOT.rglob("*"):
+        if not src.is_file():
+            continue
+        rel = src.relative_to(ROOT)
+        if any(part in BLOCKED_DIRS or part.startswith(".")
+               for part in rel.parts[:-1]):
+            continue
+        if src.name.startswith(".") or src.name in BLOCKED_FILES:
+            continue
+        if src.suffix.lower() not in ALLOWED_EXT:
+            continue
+        if src.stat().st_size > MAX_FILE_BYTES:
+            print(f"FAIL: {rel} exceeds 24 MiB Pages asset limit")
+            return 1
+        dst = DIST / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+        copied += 1
+
+    # Cloudflare Pages config files live in cf/ in the repo, root of dist/.
+    for name in ("_headers", "_redirects"):
+        cfg = ROOT / "cf" / name
+        if cfg.is_file():
+            shutil.copy2(cfg, DIST / name)
+            copied += 1
+
+    # Guards: nothing internal leaked, essentials present.
+    leaked = [str(p.relative_to(DIST)) for p in DIST.rglob("*")
+              if p.is_file() and p.suffix.lower() in FORBIDDEN_EXT]
+    if leaked:
+        print("FAIL: internal files leaked into dist/:", leaked[:20])
+        return 1
+    for required in ("index.html", "404.html", "robots.txt", "sitemap.xml",
+                     "3afde1708dfb8afcf51b373d8a62d2b9.txt"):
+        if not (DIST / required).is_file():
+            print(f"FAIL: required file missing from dist/: {required}")
+            return 1
+    if "G-0KEHTRWRYB" not in (DIST / "index.html").read_text(
+            encoding="utf-8", errors="ignore"):
+        print("FAIL: GA4 id G-0KEHTRWRYB not found in dist/index.html")
+        return 1
+    if copied > MAX_FILES:
+        print(f"FAIL: {copied} files exceeds safe limit {MAX_FILES}")
+        return 1
+    print(f"OK: dist/ ready with {copied} public files")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
