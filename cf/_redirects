@@ -2,3 +2,7 @@
 # If Pages ignores the domain-level rule, replace it with ONE zone
 # Redirect Rule (www -> apex) and delete this line; never run both.
 https://www.aidreamweaver.store/* https://aidreamweaver.store/:splat 301
+# Workers Static Assets html_handling:"none" serves exact files only,
+# so map directory URLs to their index.html without redirecting .html.
+/ /index.html 200
+/*/ /:splat/index.html 200
