@@ -21,6 +21,7 @@ exclude:
   - app/__pycache__
   - automation
   - exports
+  - templates
   - logs
   - n8n-workflows
   - Secrets.json

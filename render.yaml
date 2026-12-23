@@ -16,5 +16,9 @@ services:
         sync: false
       - key: DATABASE_URL
         value: sqlite:///weaver.db
+      - key: SESSION_SECRET
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
       - key: SITE_URL
         value: https://aidreamweaver.store

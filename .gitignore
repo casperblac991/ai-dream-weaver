@@ -16,3 +16,5 @@ weaver.db
 *.pem
 *.key
 credentials*.json
+exports/
+marketing_emails.txt

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weaver | نَسَّاج - تفسير الأحلام بالذكاء الاصطناعي</title><script src="/js/consent.js" data-ga-id="G-0KEHTRWRYB"></script>
 
-    <meta name="description" content="Weaver (نَسَّاج): أول منصة عربية لتفسير الأحلام بالذكاء الاصطناعي. تفسير دقيق، توليد صور 4K، مدونة ثقافية.">
+    <meta name="description" content="Weaver (نَسَّاج): أول منصة عربية لتفسير الأحلام بالذكاء الاصطناعي. قاموس رموز محلي، عيّنة تقرير عربية وإنجليزية، مدونة ثقافية.">
     <meta name="keywords" content="تفسير الأحلام, تفسير حلم, تفسير الأحلام بالذكاء الاصطناعي, Weaver, نساج">
     <meta name="author" content="Weaver">
 
@@ -293,15 +293,16 @@
             <a href="/app/analyze" class="btn-fire" id="hero-btn1">🎬 {{ t('btn_try_now') }}</a>
             <a href="/app/community" class="btn-ghost" id="hero-btn2">👥 {{ t('btn_discover') }}</a>
         </div>
+        <p style="margin:1rem auto 0;font-size:.92rem;opacity:.92"><a href="/sample-dream-report-ar.pdf" download data-sample-pdf="ar" style="color:#f0c060">📄 نموذج عيّنة بالعربية — Arabic sample (PDF مجاناً)</a> · <a href="/sample-dream-report.pdf" download data-sample-pdf="en" style="color:#f0c060">📄 نموذج عيّنة بالإنجليزية — English sample (PDF)</a></p>
     </section>
 
     <div class="stats-box">
         <div class="section-title" style="margin-bottom:0;font-size:1.25rem;" id="stats-title">📊 إحصائيات المنصة</div>
         <div class="stats-grid">
-            <div class="stat-item"><span class="stat-num">212</span><div class="stat-lbl" id="s1">مستخدم نشط (30 يوم)</div></div>
-            <div class="stat-item"><span class="stat-num">+50K</span><div class="stat-lbl" id="s2">حلم مُفسَّر</div></div>
-            <div class="stat-item"><span class="stat-num">3</span><div class="stat-lbl" id="s3">دول</div></div>
-            <div class="stat-item"><span class="stat-num">106</span><div class="stat-lbl" id="s4">مشاهدة اليوم</div></div>
+            <div class="stat-item"><span class="stat-num">41</span><div class="stat-lbl" id="s1">رمز حلم في القاموس</div></div>
+            <div class="stat-item"><span class="stat-num">2</span><div class="stat-lbl" id="s2">لغتان: العربية والإنجليزية</div></div>
+            <div class="stat-item"><span class="stat-num">مجاني</span><div class="stat-lbl" id="s3">تفسير قصير بدون تسجيل</div></div>
+            <div class="stat-item"><span class="stat-num">PDF</span><div class="stat-lbl" id="s4">عيّنة عربية وإنجليزية مجانية</div></div>
         </div>
     </div>
 
@@ -335,9 +336,9 @@
         <h2 class="section-title" id="feat-title">كل ما تحتاجه في نول واحد</h2>
         <div class="feat-grid">
             <div class="feat-card"><span class="feat-icon">🧠</span><h3 id="f1h">تفسير عميق بالذكاء الاصطناعي</h3><p id="f1p">Groq + Llama 4 ينسج خيوط أحلامك بتفسير دقيق ومراعاة للثقافة العربية والإسلامية.</p></div>
-            <div class="feat-card"><span class="feat-icon">🎨</span><h3 id="f2h">توليد صور 4K</h3><p id="f2p">حوّل حلمك إلى لوحة فنية منسوجة بخيوط الضوء باستخدام تقنيات SiliconFlow.</p></div>
+            <div class="feat-card"><span class="feat-icon">🌌</span><h3 id="f2h">قاموس رموز الأحلام</h3><p id="f2p">تصفّح معاني 41 رمزاً شائعاً في التراث العربي والإسلامي وعلم النفس، مع عيّنة تقرير PDF بالعربية والإنجليزية.</p></div>
             <div class="feat-card"><span class="feat-icon">📚</span><h3 id="f3h">مدونة ثقافية</h3><p id="f3p">موسوعة متكاملة عن نسيج الأحلام في الحضارات المصرية والبابلية واليونانية والإسلامية.</p></div>
-            <div class="feat-card"><span class="feat-icon">🤖</span><h3 id="f4h">بوت تيليجرام</h3><p id="f4p">تفاعل مع @aidreamweaver_bot لتفسير أحلامك وتوليد الصور بلمسة واحدة.</p></div>
+            <div class="feat-card"><span class="feat-icon">🤖</span><h3 id="f4h">بوت تيليجرام</h3><p id="f4p">تفاعل مع @aidreamweaver_bot لتفسير أحلامك بلمسة واحدة.</p></div>
         </div>
     </section>
 
@@ -416,10 +417,10 @@ const T = {
         n1:'الرئيسية', n2:'المدونة', n3:'الخلاصة', n4:'🌌 عيش حلمك', n5:'المميزات', n6:'الأسعار', n7:'الأسئلة', 'nav-cta':'🔮 جرب المنصة',
         'hero-badge':'✨ نَسَّاج الأحلام بالذكاء الاصطناعي',
         'hero-title':'حوّل أحلامك إلى<br><span class="gold">عوالم بصرية</span><br><span class="purple">منسوجة بخيوط الذكاء</span>',
-        'hero-text':'منصة Weaver (نَسَّاج): تفسير الأحلام بالذكاء الاصطناعي، توليد صور 4K، مدونة ثقافية غنية بتراث الحضارات.',
+        'hero-text':'منصة Weaver (نَسَّاج): تفسير الأحلام وقاموس رموز محلي، مدونة ثقافية غنية بتراث الحضارات، وعيّنة تقرير عربية وإنجليزية مجانية.',
         'hero-btn1':'🌙 جرب المنصة الآن', 'hero-btn2':'✨ اكتشف المميزات',
         'stats-title':'📊 إحصائيات المنصة',
-        s1:'مستخدم نشط (30 يوم)', s2:'حلم مُفسَّر', s3:'دول', s4:'مشاهدة اليوم',
+        s1:'رمز حلم في القاموس', s2:'لغتان: العربية والإنجليزية', s3:'تفسير قصير بدون تسجيل', s4:'عيّنة عربية وإنجليزية مجانية',
         'civ-title':'📜 الأحلام في الحضارات القديمة',
         c1h:'مصر القديمة', c1p:'بردية تشيستر بيتي وأحلام الفراعنة — رموز التمساح والقطة والميزان.',
         c2h:'بلاد الرافدين', c2p:'ألواح نينوى وأحلام الملك جلجامش — الطيران والثعبان في تفسير البابليين.',
@@ -427,9 +428,9 @@ const T = {
         c4h:'التراث الإسلامي', c4p:'الإمام ابن سيرين وتقسيم الرؤيا — منهجية تفسير الأحلام في الإسلام.',
         'feat-title':'كل ما تحتاجه في نول واحد',
         f1h:'تفسير عميق بالذكاء الاصطناعي', f1p:'Groq + Llama 4 ينسج خيوط أحلامك بتفسير دقيق ومراعاة للثقافة العربية والإسلامية.',
-        f2h:'توليد صور 4K', f2p:'حوّل حلمك إلى لوحة فنية منسوجة بخيوط الضوء باستخدام تقنيات SiliconFlow.',
+        f2h:'قاموس رموز الأحلام', f2p:'تصفّح معاني 41 رمزاً شائعاً في التراث العربي والإسلامي وعلم النفس، مع عيّنة تقرير PDF بالعربية والإنجليزية.',
         f3h:'مدونة ثقافية', f3p:'موسوعة متكاملة عن نسيج الأحلام في الحضارات المصرية والبابلية واليونانية والإسلامية.',
-        f4h:'بوت تيليجرام', f4p:'تفاعل مع @aidreamweaver_bot لتفسير أحلامك وتوليد الصور بلمسة واحدة.',
+        f4h:'بوت تيليجرام', f4p:'تفاعل مع @aidreamweaver_bot لتفسير أحلامك بلمسة واحدة.',
         'price-title':'أدوات أحلام مجانية',
         p1n:'مفسّر الأحلام', p1per:'بدون اشتراك', p1f1:'اكتب حلمك واحصل على تفسيره', p1f2:'مراعاة للثقافة العربية والإسلامية', p1btn:'جرّب التفسير مجاناً',
         p2tag:'⭐ ابدأ من هنا', p2n:'مختبر الأحلام', p2per:'بدون اشتراك',
@@ -444,10 +445,10 @@ const T = {
         n1:'Home', n2:'Blog', n3:'Feed', n4:'🌌 Live Your Dream', n5:'Features', n6:'Pricing', n7:'FAQ', 'nav-cta':'🔮 Try Platform',
         'hero-badge':'✨ AI Dream Weaver',
         'hero-title':'Turn Your Dreams Into<br><span class="gold">Visual Worlds</span><br><span class="purple">Woven with Intelligence</span>',
-        'hero-text':'Weaver: AI-powered dream interpretation, 4K image generation, and a cultural blog spanning ancient civilizations.',
+        'hero-text':'Weaver: Dream interpretation with a local symbol dictionary, a cultural blog spanning ancient civilizations, and free Arabic and English sample reports.',
         'hero-btn1':'🌙 Try Now', 'hero-btn2':'✨ Explore Features',
         'stats-title':'📊 Platform Statistics',
-        s1:'Active Users (30d)', s2:'Dreams Interpreted', s3:'Countries', s4:'Views Today',
+        s1:'Dream symbols in the dictionary', s2:'Languages: Arabic and English', s3:'Short interpretation, no sign-up', s4:'Free Arabic and English samples',
         'civ-title':'📜 Dreams in Ancient Civilizations',
         c1h:'Ancient Egypt', c1p:'The Chester Beatty Papyrus and Pharaoh dreams — crocodile, cat, and scales symbols.',
         c2h:'Mesopotamia', c2p:'Nineveh clay tablets and King Gilgamesh dreams — flying and serpent in Babylonian lore.',
@@ -455,9 +456,9 @@ const T = {
         c4h:'Islamic Heritage', c4p:'Ibn Sirin\'s classification of visions and Islamic dream interpretation methodology.',
         'feat-title':'Everything You Need in One Loom',
         f1h:'Deep AI Interpretation', f1p:'Groq + Llama 4 weaves your dreams with cultural sensitivity toward Arab and Islamic heritage.',
-        f2h:'4K Image Generation', f2p:'Transform your dream into stunning artwork woven with light using SiliconFlow technology.',
+        f2h:'Dream Symbol Dictionary', f2p:'Browse meanings of 41 common symbols in Arab and Islamic heritage and psychology, with Arabic and English sample PDF reports.',
         f3h:'Cultural Blog', f3p:'An encyclopedia of dream traditions across Egyptian, Babylonian, Greek, and Islamic civilizations.',
-        f4h:'Telegram Bot', f4p:'Chat with @aidreamweaver_bot to interpret dreams and generate images with a single tap.',
+        f4h:'Telegram Bot', f4p:'Chat with @aidreamweaver_bot to interpret dreams with a single tap.',
         'price-title':'Free Dream Tools',
         p1n:'Dream Interpreter', p1per:'No subscription', p1f1:'Write your dream and get its interpretation', p1f2:'With Arabic and Islamic cultural context', p1btn:'Try the free interpretation',
         p2tag:'⭐ Start here', p2n:'Dream Lab', p2per:'No subscription',

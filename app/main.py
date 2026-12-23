@@ -87,7 +87,14 @@ if (APP_ROOT / "articles").exists():
 
 # إدارة الجلسات
 sessions: dict = {}
-SESSION_SECRET = os.getenv("SESSION_SECRET", "change-this-session-secret-in-production").encode("utf-8")
+_session_secret_env = os.getenv("SESSION_SECRET", "")
+if len(_session_secret_env) >= 32:
+    SESSION_SECRET = _session_secret_env.encode("utf-8")
+else:
+    # No forgeable built-in default: without a strong SESSION_SECRET env var,
+    # sessions use a random per-process secret (they reset on restart).
+    # Set SESSION_SECRET (>=32 chars) in the host env for stable sessions.
+    SESSION_SECRET = secrets.token_bytes(32)
 SESSION_MAX_AGE = 86400 * 30
 
 def get_current_user(request: Request):
@@ -146,7 +153,7 @@ def set_session_cookie(response, token: str):
     response.set_cookie(
         key="session_token", value=token, max_age=SESSION_MAX_AGE,
         httponly=True, samesite="lax",
-        secure=os.getenv("COOKIE_SECURE", "false").lower() == "true"
+        secure=os.getenv("COOKIE_SECURE", "true").lower() != "false"
     )
     return response
 
@@ -210,7 +217,7 @@ async def root(request: Request):
 @app.get("/set-lang/{lang}")
 async def set_lang(lang: str):
     response = RedirectResponse(url="/")
-    response.set_cookie(key="lang", value=lang, max_age=31536000)
+    response.set_cookie(key="lang", value=lang, max_age=31536000, samesite="lax", secure=os.getenv("COOKIE_SECURE", "true").lower() != "false")
     return response
 
 # Static HTML pages (served from root directory)
