@@ -3,6 +3,7 @@
 <head>
 <script src="/js/api-client.js"></script>
 <script src="/js/weaver-app.js"></script>
+<script src="/js/dream-engine.js" defer></script>
     <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
@@ -333,7 +334,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f0
         <div class="section-title" style="margin-bottom:0;font-size:1.25rem;" id="stats-title">📊 إحصائيات المنصة</div>
         <div class="stats-grid">
             <div class="stat-item"><span class="stat-num">🔮</span><div class="stat-lbl" id="s1">تفسير مختصر مجاني على المنصة</div></div>
-            <div class="stat-item"><span class="stat-num">36</span><div class="stat-lbl" id="s2">رمز حلم في القاموس</div></div>
+            <div class="stat-item"><span class="stat-num" id="symbol-count">41</span><div class="stat-lbl" id="s2">رمز حلم في القاموس</div></div>
             <div class="stat-item"><span class="stat-num">AR/EN</span><div class="stat-lbl" id="s3">مراعاة للثقافة العربية والإسلامية</div></div>
             <div class="stat-item"><span class="stat-num">PDF</span><div class="stat-lbl" id="s4">تقرير كامل عبر واتساب</div></div>
         </div>
@@ -526,6 +527,9 @@ document.addEventListener('DOMContentLoaded', function() {
     let lang = 'ar';
     lang = (function(){ try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'ar' || q === 'en') return q; } catch(e) {} return window.WeaverApp ? WeaverApp.getLang() : (function(){ try { return localStorage.getItem('weaver_lang') || 'ar'; } catch(e) { return 'ar'; } })(); })();
     setLang(lang);
+    if (window.WeaverDream && WeaverDream.SYMBOLS) {
+        document.getElementById('symbol-count').textContent = WeaverDream.SYMBOLS.length;
+    }
 });
 </script>
     <section id="paid-offer" style="text-align:center;padding:2.5rem 1rem;margin:1.5rem auto;max-width:900px;border:2px solid rgba(236,72,153,.55);border-radius:20px;background:linear-gradient(135deg,rgba(124,58,237,.18),rgba(236,72,153,.14))">
