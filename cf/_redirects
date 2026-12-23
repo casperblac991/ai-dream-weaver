@@ -1,0 +1,4 @@
+# Weaver: canonical host is the apex (all canonicals/sitemap use it).
+# If Pages ignores the domain-level rule, replace it with ONE zone
+# Redirect Rule (www -> apex) and delete this line; never run both.
+https://www.aidreamweaver.store/* https://aidreamweaver.store/:splat 301

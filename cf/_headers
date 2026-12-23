@@ -1,0 +1,14 @@
+# Weaver on Cloudflare Pages. No CSP on purpose: pages use inline scripts
+# plus GA / Supabase / mindweave.store assistant / Gumroad; the old
+# vercel.json CSP (script-src 'self' cpagrip) would break them.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Unhashed asset names: short cache so consent/assistant fixes land fast.
+/js/*
+  Cache-Control: public, max-age=3600
+/css/*
+  Cache-Control: public, max-age=3600
