@@ -195,7 +195,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f0
 
   <div class="contact-card reveal">
     <h3 id="contact-title">📬 تواصل معنا بشأن خصوصيتك</h3>
-    <p id="contact-text">هل لديك سؤال حول بياناتك؟ تواصل عبر واتساب من قسم العروض بالصفحة الرئيسية</p>
+    <p id="contact-text">هل لديك سؤال حول بياناتك؟ راسلنا بالبريد الإلكتروني أو تواصل عبر واتساب من قسم العروض بالصفحة الرئيسية</p>
+    <p><a href="mailto:hello@mindweave.store" dir="ltr">hello@mindweave.store</a></p>
     <a href="/app/analyze" class="btn btn-primary" target="_blank" rel="noopener" id="contact-btn">💬 تواصل عبر واتساب</a>
   </div>
 </div>
@@ -211,6 +212,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f0
       <a href="/app/analyze" target="_blank" rel="noopener" id="f-bot">المفسّر المجاني</a>
     </div>
     <p class="footer-copy" id="f-copy">© 2026 Weaver | نَسَّاج — منصة تفسير الأحلام بالذكاء الاصطناعي</p>
+    <p class="footer-copy"><span id="f-contact">📬 تواصل معنا: </span><a href="mailto:hello@mindweave.store" dir="ltr">hello@mindweave.store</a></p>
     <p class="footer-copy">aidreamweaver.store</p>
   </div>
 </footer>
@@ -238,9 +240,9 @@ const T={
     's8-title':'الكوكيز','s8-p1':'نستخدم localStorage لحفظ اللغة ومحادثة المساعد ودفتر الأحلام في متصفحك.','s8-p2':'نستخدم Google Analytics (GA4) بشكل مجهول لتحسين الموقع.',
     's9-title':'حماية الأطفال','s9-p1':'خدماتنا للأشخاص فوق 13 عاماً. إذا علمت بحالة طفل دون 13، تواصل معنا فوراً.',
     's10-title':'تحديثات السياسة','s10-p1':'نحدّث السياسة عند تغيّر الخدمات؛ تاريخ أعلى الصفحة هو النسخة الحالية.',
-    'contact-title':'📬 تواصل معنا بشأن خصوصيتك','contact-text':'تواصل عبر واتساب من قسم العروض بالصفحة الرئيسية','contact-btn':'💬 تواصل عبر واتساب',
+    'contact-title':'📬 تواصل معنا بشأن خصوصيتك','contact-text':'راسلنا بالبريد الإلكتروني أو تواصل عبر واتساب من قسم العروض بالصفحة الرئيسية','contact-btn':'💬 تواصل عبر واتساب',
     'f-home':'الرئيسية','f-blog':'المدونة','f-faq':'الأسئلة','f-privacy':'الخصوصية','f-terms':'الشروط','f-bot':'المفسّر المجاني',
-    'f-copy':'© 2026 Weaver | نَسَّاج — منصة تفسير الأحلام بالذكاء الاصطناعي'},
+    'f-copy':'© 2026 Weaver | نَسَّاج — منصة تفسير الأحلام بالذكاء الاصطناعي','f-contact':'📬 تواصل معنا: '},
   en:{_dir:'ltr',_lang:'en',_title:'Privacy Policy | Weaver نَسَّاج',
     'nav-home':'Home','nav-blog':'Blog','nav-pricing':'Pricing','nav-faq':'FAQ','nav-cta':'🔮 Free Interpreter',
     'm-home':'Home','m-blog':'Blog','m-pricing':'Pricing','m-faq':'FAQ','m-cta':'🔮 Try the Interpreter',
@@ -257,9 +259,9 @@ const T={
     's8-title':'Cookies & Tracking','s8-p1':'We use localStorage for language, assistant chat and dream journal in your browser.','s8-p2':'We use Google Analytics (GA4) anonymously to improve site experience. You can disable it via browser extensions.',
     's9-title':'Child Protection','s9-p1':'Our services are intended for persons over 13 years old. If you believe a child under 13 has submitted data, please contact us immediately.',
     's10-title':'Policy Updates','s10-p1':'We update this policy when services change; the date at the top is the current version.',
-    'contact-title':'📬 Contact Us About Your Privacy','contact-text':'Contact us via WhatsApp from the homepage offers section','contact-btn':'💬 Contact via WhatsApp',
+    'contact-title':'📬 Contact Us About Your Privacy','contact-text':'Email us, or contact us via WhatsApp from the homepage offers section','contact-btn':'💬 Contact via WhatsApp',
     'f-home':'Home','f-blog':'Blog','f-faq':'FAQ','f-privacy':'Privacy','f-terms':'Terms','f-bot':'Free Interpreter',
-    'f-copy':'© 2026 Weaver | نَسَّاج — AI Dream Interpretation Platform'}
+    'f-copy':'© 2026 Weaver | نَسَّاج — AI Dream Interpretation Platform','f-contact':'📬 Contact us: '}
 };
 function setLang(lang){
   const t=T[lang];if(!t)return;
