@@ -44,7 +44,7 @@
     d.id = 'analytics-consent-dialog';
     d.setAttribute('role', 'dialog');
     d.setAttribute('aria-label', ar ? 'إعدادات قياس الزيارات' : 'Analytics settings');
-    d.style.cssText = 'position:fixed;inset-inline:12px;bottom:' + (window.innerWidth <= 768 ? '104px' : '12px') + ';z-index:10001;max-height:calc(100dvh - 124px);overflow:auto;max-width:520px;margin:auto;background:#1b1035;color:#fff;border:2px solid #7c3aed;border-radius:16px;padding:14px 16px;font-family:system-ui,sans-serif;font-size:15px;line-height:1.6;box-shadow:0 8px 30px rgba(0,0,0,.45)';
+    d.style.cssText = 'position:fixed;inset-inline:12px;bottom:' + ((window.innerWidth <= 768 || (window.innerWidth <= 1200 && window.matchMedia('(pointer:coarse)').matches)) ? '104px' : '12px') + ';z-index:10001;max-height:calc(100dvh - 124px);overflow:auto;max-width:520px;margin:auto;background:#1b1035;color:#fff;border:2px solid #7c3aed;border-radius:16px;padding:14px 16px;font-family:system-ui,sans-serif;font-size:15px;line-height:1.6;box-shadow:0 8px 30px rgba(0,0,0,.45)';
     d.innerHTML = '<strong>' + (ar ? 'قياس الزيارات (اختياري)' : 'Visit measurement (optional)') + '</strong> ' +
       (ar ? 'نستعمل Google Analytics لقياس الزيارات بشكل مجمّع فقط إذا وافقتم. بلا موافقة لا يُحمَّل القياس أبداً ولا تتأثر المنصة. '
           : 'We use Google Analytics for aggregate visit counts only if you agree. Without consent it is never loaded and the site works the same. ') +
