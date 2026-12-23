@@ -78,15 +78,46 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addSettingsLink);
   else addSettingsLink();
-  /* Conversion click events (only after analytics consent loaded GA) */
+  /* Conversion events (only after analytics consent loaded GA; no duplicates:
+     this is the single click handler for these events site-wide).
+     interpret_start = visitor starts the free interpretation (CTA to the
+     interpreter, or pressing Analyze). whatsapp_click = any wa.me link.
+     paid_order_intent = click on a paid-report WhatsApp order button; it is
+     intent only, NOT a completed payment. sample_pdf_download = sample PDF. */
+  var lastEventAt = {};
+  function fireOnce(name, params) {
+    var key = name + '|' + (params.offer || params.link_url || location.pathname);
+    var now = Date.now();
+    if (lastEventAt[key] && now - lastEventAt[key] < 1500) return;
+    lastEventAt[key] = now;
+    window.gtag('event', name, params);
+  }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || !window.__analyticsLoaded || typeof window.gtag !== 'function') return;
-    var h = a.href || '';
+    if (!window.__analyticsLoaded || typeof window.gtag !== 'function') return;
+    var t = e.target.closest && e.target.closest('a[href],button,[data-interpret-start]');
+    if (!t) return;
+    var h = t.href || '';
+    var base = { platform: 'weaver', page_path: location.pathname };
+    if (/\/app\/analyze(?:\.html)?(?:[?#]|$)/.test(h) || t.id === 'analyzeBtn' ||
+        (t.hasAttribute && t.hasAttribute('data-interpret-start')) ||
+        (/\/app\/analyze/.test(location.pathname) && t.classList && t.classList.contains('chip'))) {
+      fireOnce('interpret_start', base);
+    }
+    if (/wa\.me\//i.test(h)) {
+      fireOnce('whatsapp_click', Object.assign({}, base, { offer: t.getAttribute('data-paid-order') || 'general' }));
+      if (t.getAttribute('data-paid-order')) {
+        fireOnce('paid_order_intent', Object.assign({}, base, {
+          offer: t.getAttribute('data-paid-order'),
+          value: parseFloat(t.getAttribute('data-price')) || undefined,
+          currency: 'EUR'
+        }));
+      }
+    }
+    if (t.hasAttribute && t.hasAttribute('data-sample-pdf')) fireOnce('sample_pdf_download', base);
     var ev = /gumroad\.com\//i.test(h) ? 'purchase_click'
       : (/free-sample/i.test(h) ? 'free_sample_click'
       : (/paypal\.com/i.test(h) ? 'checkout_click' : null));
-    if (ev) window.gtag('event', ev, { link_url: h.slice(0, 120), page_path: location.pathname });
+    if (ev) fireOnce(ev, Object.assign({}, base, { link_url: h.slice(0, 120) }));
   }, true);
 })();
 
@@ -140,6 +171,7 @@
       transport_type: 'beacon'
     });
     if (window.wnwInternalTraffic()) params.traffic_type = 'internal';
+    window.gtag('event', 'newsletter_signup', params);
     window.gtag('event', 'generate_lead', params);
     window.gtag('event', 'qualify_lead', params);
     return true;
