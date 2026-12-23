@@ -1,0 +1,18 @@
+{
+  // Weaver on Cloudflare Workers Static Assets (free).
+  // html_handling "none" keeps every .html URL exactly as published
+  // (canonical/sitemap/internal links) — no 308 to extensionless.
+  // Build copies ONLY public files to dist/ (allowlist): the repo root
+  // also holds weaver.db, exports/, logs and Python bots that must
+  // never be published.
+  "name": "ai-dream-weaver",
+  "compatibility_date": "2026-12-23",
+  "build": {
+    "command": "python3 cf_build.py"
+  },
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  }
+}
