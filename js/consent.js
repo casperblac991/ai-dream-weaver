@@ -1,10 +1,32 @@
 /* Analytics consent — NO popup/banner on load.
-   Google Analytics stays OFF (not loaded, no analytics cookies) until the
-   visitor explicitly agrees via the small "Privacy settings" footer link.
-   Rejecting is one click and never blocks content. */
+   Cloudflare Web Analytics is cookieless (no cookies, no fingerprinting,
+   aggregate counts only) and loads by default so visit counts are not
+   consent-skewed. Google Analytics stays OFF (not loaded, no analytics
+   cookies) until the visitor explicitly agrees via the small
+   "Privacy settings" footer link. Rejecting is one click and never
+   blocks content. */
 (function () {
   var script = document.currentScript;
   var GA_ID = (script && script.getAttribute('data-ga-id')) || 'G-0KEHTRWRYB';
+
+  /* Cloudflare Web Analytics (cookieless): aggregate page-view/visit counts
+     only; no cookies, no localStorage, no fingerprinting, no individual
+     tracking (per Cloudflare). Loads by default so counts are not
+     consent-skewed; Google Analytics below stays consent-only.
+     The beacon token is public by design (visible in page source), it is
+     NOT an API secret. */
+  var CF_BEACON_TOKEN = '0ea9940843944ceb983bf851381446ba';
+  function loadCookieless() {
+    if (!CF_BEACON_TOKEN || CF_BEACON_TOKEN.indexOf('__CF_') === 0) return;
+    if (document.querySelector('script[src*="cloudflareinsights.com/beacon"]')) return;
+    var cf = document.createElement('script');
+    cf.type = 'module';
+    cf.defer = true;
+    cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    cf.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_BEACON_TOKEN }));
+    (document.head || document.documentElement).appendChild(cf);
+  }
+  loadCookieless();
   var KEY = 'analytics_consent_' + location.hostname;
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -46,8 +68,8 @@
     d.setAttribute('aria-label', ar ? 'إعدادات قياس الزيارات' : 'Analytics settings');
     d.style.cssText = 'position:fixed;inset-inline:12px;bottom:' + ((window.innerWidth <= 768 || (window.innerWidth <= 1200 && window.matchMedia('(pointer:coarse)').matches)) ? '104px' : '12px') + ';z-index:10001;max-height:calc(100dvh - 124px);overflow:auto;max-width:520px;margin:auto;background:#1b1035;color:#fff;border:2px solid #7c3aed;border-radius:16px;padding:14px 16px;font-family:system-ui,sans-serif;font-size:15px;line-height:1.6;box-shadow:0 8px 30px rgba(0,0,0,.45)';
     d.innerHTML = '<strong>' + (ar ? 'قياس الزيارات (اختياري)' : 'Visit measurement (optional)') + '</strong> ' +
-      (ar ? 'نستعمل Google Analytics لقياس الزيارات بشكل مجمّع فقط إذا وافقتم. بلا موافقة لا يُحمَّل القياس أبداً ولا تتأثر المنصة. '
-          : 'We use Google Analytics for aggregate visit counts only if you agree. Without consent it is never loaded and the site works the same. ') +
+      (ar ? 'نستعمل Google Analytics لقياس الزيارات بشكل مجمّع فقط إذا وافقتم، وبلا موافقة لا يُحمَّل أبداً. عدّاد Cloudflare Web Analytics يعمل بدون كوكيز وبدون تتبع فردي لأعداد مجمّعة فقط. الرفض لا يحجب أي محتوى. '
+          : 'We use Google Analytics for aggregate visit counts only if you agree; without consent it is never loaded. Cloudflare Web Analytics counts aggregate visits cookielessly, with no individual tracking. Refusing never blocks content. ') +
       '<div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">' +
       '<button id="analytics-consent-yes" style="flex:1;min-height:44px;border:0;border-radius:12px;background:#7c3aed;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'أوافق' : 'I agree') + '</button>' +
       '<button id="analytics-consent-no" style="flex:1;min-height:44px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'لا، شكراً' : 'No thanks') + '</button></div>';
