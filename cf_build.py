@@ -25,7 +25,7 @@ BLOCKED_DIRS = {
     ".git", ".github", ".agents", ".openclaw_skills", "__pycache__",
     "automation", "exports", "logs", "n8n-workflows", "scripts",
     "services", "tools", "gitpilot", "investigate", "retro",
-    "office-hours", "plan-ceo-review", "dist", "cf",
+    "office-hours", "plan-ceo-review", "dist", "cf", "templates", "app",
 }
 # Individual files that must never be published even though the extension
 # is allowed (contact lists, hosting configs of other platforms).
@@ -77,6 +77,10 @@ def main() -> int:
     if leaked:
         print("FAIL: internal files leaked into dist/:", leaked[:20])
         return 1
+    for blocked in ("templates", "app", "exports"):
+        if (DIST / blocked).exists():
+            print(f"FAIL: internal directory leaked into dist/: {blocked}/")
+            return 1
     for required in ("index.html", "404.html", "robots.txt", "sitemap.xml",
                      "3afde1708dfb8afcf51b373d8a62d2b9.txt"):
         if not (DIST / required).is_file():
