@@ -22,6 +22,17 @@ exclude:
   - automation
   - exports
   - templates
+  - app/templates
+  - "app/templates/**"
+  - "*.env"
+  - "**/*.env"
+  - "*.pem"
+  - "**/*.pem"
+  - "*.key"
+  - "**/*.key"
+  - credentials.json
+  - secrets.json
+  - "exports/**"
   - templates/
   - "templates/**"
   - "templates/*.html"

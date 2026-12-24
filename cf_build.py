@@ -25,17 +25,21 @@ BLOCKED_DIRS = {
     ".git", ".github", ".agents", ".openclaw_skills", "__pycache__",
     "automation", "exports", "logs", "n8n-workflows", "scripts",
     "services", "tools", "gitpilot", "investigate", "retro",
-    "office-hours", "plan-ceo-review", "dist", "cf", "templates", "app",
+    "office-hours", "plan-ceo-review", "dist", "cf", "templates",
 }
 # Individual files that must never be published even though the extension
 # is allowed (contact lists, hosting configs of other platforms).
 BLOCKED_FILES = {
     "marketing_emails.txt", "requirements.txt", "runtime.txt",
-    "render.txt", "vercel.json",
+    "render.txt", "vercel.json", ".env", "secrets.json", "Secrets.json",
+    "credentials.json", "id_rsa", "id_ed25519",
 }
+# File names that look like secrets/exports are never published.
+BLOCKED_NAME_PARTS = ("secret", "credential", "marketing_emails", ".env")
 # Anything with these extensions reaching dist/ is a build failure.
-FORBIDDEN_EXT = {".py", ".pyc", ".db", ".log", ".csv", ".md", ".yml",
-                 ".yaml", ".sh", ".patch", ".toml", ".tmpl"}
+FORBIDDEN_EXT = {".py", ".pyc", ".db", ".sqlite", ".sqlite3", ".log",
+                 ".csv", ".md", ".yml", ".yaml", ".sh", ".patch", ".toml",
+                 ".tmpl", ".env", ".pem", ".key"}
 
 MAX_FILES = 19000            # Pages Free limit is 20,000 files/site
 MAX_FILE_BYTES = 24 * 1024 * 1024  # Pages limit is 25 MiB/file
@@ -52,9 +56,18 @@ def main() -> int:
         if any(part in BLOCKED_DIRS or part.startswith(".")
                for part in rel.parts[:-1]):
             continue
+        if src.is_symlink():
+            continue
         if src.name.startswith(".") or src.name in BLOCKED_FILES:
             continue
-        if src.suffix.lower() not in ALLOWED_EXT:
+        if any(part in src.name.lower() for part in BLOCKED_NAME_PARTS):
+            continue
+        if rel.parts[0] == "app":
+            # Static app pages only: app/*.html and app/*/index.html.
+            # app/*.py, app/templates/ (raw Jinja), app/*.db never publish.
+            if src.suffix.lower() != ".html" or "templates" in rel.parts:
+                continue
+        elif src.suffix.lower() not in ALLOWED_EXT:
             continue
         if src.stat().st_size > MAX_FILE_BYTES:
             print(f"FAIL: {rel} exceeds 24 MiB Pages asset limit")
@@ -77,11 +90,32 @@ def main() -> int:
     if leaked:
         print("FAIL: internal files leaked into dist/:", leaked[:20])
         return 1
-    for blocked in ("templates", "app", "exports"):
+    for blocked in ("templates", "exports"):
         if (DIST / blocked).exists():
             print(f"FAIL: internal directory leaked into dist/: {blocked}/")
             return 1
+    app_leaks = [str(p.relative_to(DIST)) for p in (DIST / "app").rglob("*")
+                 if p.is_file() and (p.suffix.lower() != ".html"
+                                     or "templates" in p.relative_to(DIST).parts)] \
+        if (DIST / "app").exists() else []
+    if app_leaks:
+        print("FAIL: non-HTML/template files leaked into dist/app/:", app_leaks[:20])
+        return 1
+    secret_files = [str(p.relative_to(DIST)) for p in DIST.rglob("*")
+                    if p.is_file() and (p.name in BLOCKED_FILES
+                                        or any(part in p.name.lower()
+                                               for part in BLOCKED_NAME_PARTS))]
+    if secret_files:
+        print("FAIL: secret/export files leaked into dist/:", secret_files[:20])
+        return 1
+    for p in DIST.rglob("*"):
+        if p.is_file() and p.suffix.lower() in {".html", ".js", ".json", ".txt", ".xml"}:
+            text = p.read_text(encoding="utf-8", errors="ignore")
+            if "PRIVATE KEY-----" in text:
+                print(f"FAIL: private-key material in dist/{p.relative_to(DIST)}")
+                return 1
     for required in ("index.html", "404.html", "robots.txt", "sitemap.xml",
+                     "app/analyze.html", "app/profile.html",
                      "3afde1708dfb8afcf51b373d8a62d2b9.txt"):
         if not (DIST / required).is_file():
             print(f"FAIL: required file missing from dist/: {required}")

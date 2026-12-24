@@ -97,6 +97,34 @@ else:
     SESSION_SECRET = secrets.token_bytes(32)
 SESSION_MAX_AGE = 86400 * 30
 
+# /api/interpret abuse guards: input cap + per-IP sliding-window rate limit.
+INTERPRET_MAX_CHARS = 2000
+INTERPRET_RATE_LIMIT = 20          # requests per window per IP
+INTERPRET_RATE_WINDOW = 60         # seconds
+_interpret_hits: dict = {}
+
+def _client_ip(request: Request) -> str:
+    for header in ("cf-connecting-ip", "x-forwarded-for"):
+        value = request.headers.get(header, "").strip()
+        if value:
+            return value.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+def _interpret_rate_limited(ip: str) -> bool:
+    now = time.time()
+    cutoff = now - INTERPRET_RATE_WINDOW
+    hits = [t for t in _interpret_hits.get(ip, []) if t > cutoff]
+    if len(hits) >= INTERPRET_RATE_LIMIT:
+        _interpret_hits[ip] = hits
+        return True
+    hits.append(now)
+    _interpret_hits[ip] = hits
+    if len(_interpret_hits) > 10000:  # bound memory: drop stale IPs
+        for key in [k for k, v in _interpret_hits.items()
+                    if not v or v[-1] <= cutoff]:
+            del _interpret_hits[key]
+    return False
+
 def get_current_user(request: Request):
     """Resolve the authenticated user from the cookie or the static frontend bearer token."""
     session_token = request.cookies.get("session_token", "")
@@ -519,13 +547,24 @@ async def analyze(
 # API: تفسير سريع
 @app.post("/api/interpret")
 async def api_interpret(request: Request):
+    if _interpret_rate_limited(_client_ip(request)):
+        return JSONResponse({"error": "طلبات كثيرة، حاول بعد قليل"}, status_code=429)
     try:
-        body = await request.json()
+        try:
+            body = await request.json()
+        except Exception:
+            return JSONResponse({"error": "طلب غير صالح"}, status_code=400)
+        if not isinstance(body, dict):
+            return JSONResponse({"error": "طلب غير صالح"}, status_code=400)
         dream_text = body.get("dream", "")
-        style = body.get("style", "islamic")
-        language = body.get("language", "ar")
-        if not dream_text:
-            return JSONResponse({"error": "dream text required"}, status_code=400)
+        style = str(body.get("style", "islamic"))[:32]
+        language = str(body.get("language", "ar"))[:32]
+        if not isinstance(dream_text, str) or not dream_text.strip():
+            return JSONResponse({"error": "نص الحلم مطلوب"}, status_code=400)
+        if len(dream_text) > INTERPRET_MAX_CHARS:
+            return JSONResponse(
+                {"error": f"نص الحلم طويل، الحد الأقصى {INTERPRET_MAX_CHARS} حرف"},
+                status_code=413)
         
         # محاولة استخدام Ollama المحلي أولاً
         status = check_ollama_status()
@@ -537,8 +576,9 @@ async def api_interpret(request: Request):
             result = interpret_dream(dream_text, style=style, language=language)
         
         return JSONResponse({"interpretation": result, "status": "success", "source": "ollama" if status["status"] == "connected" else "api"})
-    except Exception as e:
-        return JSONResponse({"error": str(e)}, status_code=500)
+    except Exception:
+        # Generic error only: never leak internal exception details.
+        return JSONResponse({"error": "حدث خطأ، حاول مرة أخرى"}, status_code=500)
 
 # API: حالة Ollama
 @app.get("/api/ollama-status")
@@ -619,12 +659,19 @@ async def api_dream(dream_id: int, request: Request):
     return JSONResponse(dream)
 
 @app.get("/api/profile/{username}")
-async def api_profile(username: str):
+async def api_profile(username: str, request: Request):
     users = [item for item in get_all_users(limit=1000) if item.get("username") == username]
     if not users:
         return JSONResponse({"error": "المستخدم غير موجود"}, status_code=404)
     user = users[0]
+    current = get_current_user(request)
+    is_owner = bool(current and current.get("id") == user["id"])
     dreams = get_user_dreams(user["id"])
+    if not is_owner:
+        # Everyone else (including anonymous) sees public dreams only.
+        dreams = [d for d in dreams if d.get("is_public") == 1]
+    for dream in dreams:
+        dream.setdefault("dream", dream.get("dream_text", ""))
     return JSONResponse({"username": user["username"], "dreams": dreams})
 
 @app.get("/api/search")

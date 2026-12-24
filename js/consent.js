@@ -15,8 +15,17 @@
      consent-skewed; Google Analytics below stays consent-only.
      The beacon token is public by design (visible in page source), it is
      NOT an API secret. */
+  var KEY = 'analytics_consent_' + location.hostname;
+  var choice = null;
+  try { choice = localStorage.getItem(KEY); } catch (e) {}
+  if (!choice) { try { choice = localStorage.getItem('fable_ga_consent'); } catch (e) {} }
+  function consentGranted() {
+    try { return localStorage.getItem(KEY) === 'granted'; }
+    catch (e) { return choice === 'granted'; }
+  }
   var CF_BEACON_TOKEN = '0ea9940843944ceb983bf851381446ba';
   function loadCookieless() {
+    if (choice === 'denied') return;  // beacon respects withdrawal
     if (!CF_BEACON_TOKEN || CF_BEACON_TOKEN.indexOf('__CF_') === 0) return;
     if (document.querySelector('script[src*="cloudflareinsights.com/beacon"]')) return;
     var cf = document.createElement('script');
@@ -27,7 +36,6 @@
     (document.head || document.documentElement).appendChild(cf);
   }
   loadCookieless();
-  var KEY = 'analytics_consent_' + location.hostname;
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
   window.gtag('consent', 'default', {
@@ -42,12 +50,47 @@
       (document.head || document.documentElement).appendChild(fav);
     }
   } catch (e) {}
-  var choice = null;
-  try { choice = localStorage.getItem(KEY); } catch (e) {}
-  // Migrate Fable's earlier key so a prior parent choice is honoured.
-  if (!choice) { try { choice = localStorage.getItem('fable_ga_consent'); } catch (e) {} }
+  function deleteGaCookies() {
+    var names = ['_ga', '_gid', '_ga_' + GA_ID.replace(/^G-/, '')];
+    try {
+      document.cookie.split(';').forEach(function (part) {
+        var name = part.split('=')[0].trim();
+        if (/^_ga(_.*)?$|^_gid$|^_gat/.test(name) && names.indexOf(name) < 0) names.push(name);
+      });
+    } catch (e) {}
+    var host = location.hostname, domains = ['', host, '.' + host];
+    var parts = host.split('.');
+    for (var i = 1; i < parts.length - 1; i++) {
+      var parent = parts.slice(i).join('.');
+      domains.push(parent, '.' + parent);
+    }
+    names.forEach(function (name) {
+      domains.forEach(function (domain) {
+        document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; max-age=0; path=/' +
+          (domain ? '; domain=' + domain : '') + '; SameSite=Lax';
+      });
+    });
+  }
+  function withdrawConsent() {
+    // Immediate: stop GA, delete its cookies, drop the beacon script.
+    try { localStorage.setItem(KEY, 'denied'); } catch (e) {}
+    choice = 'denied';
+    try {
+      window.gtag('consent', 'update', {
+        ad_storage: 'denied', ad_user_data: 'denied',
+        ad_personalization: 'denied', analytics_storage: 'denied'
+      });
+    } catch (e) {}
+    window['ga-disable-' + GA_ID] = true;
+    window.__analyticsLoaded = false;
+    deleteGaCookies();
+    var cf = document.querySelector('script[src*="cloudflareinsights.com/beacon"]');
+    if (cf) cf.remove();
+  }
+  if (choice === 'denied') window['ga-disable-' + GA_ID] = true;
   function loadGA() {
-    if (window.__analyticsLoaded) return;
+    if (!consentGranted() || window.__analyticsLoaded) return;
+    window['ga-disable-' + GA_ID] = false;
     window.__analyticsLoaded = true;
     window.gtag('consent', 'update', { analytics_storage: 'granted' });
     var s = document.createElement('script');
@@ -76,10 +119,11 @@
     document.body.appendChild(d);
     document.getElementById('analytics-consent-yes').onclick = function () {
       try { localStorage.setItem(KEY, 'granted'); } catch (e) {}
-      d.remove(); loadGA();
+      choice = 'granted';
+      d.remove(); loadCookieless(); loadGA();
     };
     document.getElementById('analytics-consent-no').onclick = function () {
-      try { localStorage.setItem(KEY, 'denied'); } catch (e) {}
+      withdrawConsent();
       d.remove();
     };
   }
@@ -115,7 +159,7 @@
     window.gtag('event', name, params);
   }
   document.addEventListener('click', function (e) {
-    if (!window.__analyticsLoaded || typeof window.gtag !== 'function') return;
+    if (!consentGranted() || !window.__analyticsLoaded || typeof window.gtag !== 'function') return;  // recheck consent on every event
     var t = e.target.closest && e.target.closest('a[href],button,[data-interpret-start]');
     if (!t) return;
     var h = t.href || '';
@@ -181,7 +225,7 @@
     if (typeof window.gtag !== 'function') return false;
     var consent = null;
     try { consent = localStorage.getItem('analytics_consent_' + location.hostname) || localStorage.getItem('neo_measurement_consent') || localStorage.getItem('fable_ga_consent'); } catch (e) {}
-    if (consent !== 'granted' && !window.__analyticsLoaded) return false;
+    if (consent !== 'granted') return false;  // recheck: loaded GA never overrides withdrawal
     lastLeadAt = now;
     var utm = {};
     try { utm = JSON.parse(sessionStorage.getItem('wnw_utm') || '{}'); } catch (e) {}
