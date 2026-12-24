@@ -66,7 +66,7 @@ footer{opacity:.85;font-size:.92rem}
     <p class="small" id="limitNote">الخدمة المجانية تسمح بصورة واحدة كل 45 ثانية لكل اتصال، وقد تتوقف مؤقتاً عند الضغط. الصورة رمزية للتأمل والترفيه، وليست تفسيراً ولا تنبؤاً.</p>
 
     <figure id="result" hidden>
-      <img id="dreamImg" alt="صورة رمزية مولّدة بالذكاء الاصطناعي من وصف الحلم" referrerpolicy="no-referrer">
+      <img id="dreamImg" alt="صورة رمزية مولّدة بالذكاء الاصطناعي من وصف الحلم" crossorigin="anonymous" referrerpolicy="no-referrer">
       <figcaption class="small" id="caption">صورة مولّدة بالذكاء الاصطناعي من وصفك.</figcaption>
     </figure>
     <div class="actions" id="actions" hidden>
@@ -88,8 +88,8 @@ footer{opacity:.85;font-size:.92rem}
 "use strict";
 var lang = new URLSearchParams(location.search).get("lang")==="en" ? "en" : "ar";
 var T = {
- ar:{dir:"rtl",langBtn:"English",title:"🎨 حوّل حلمك إلى صورة",subtitle:"اكتب ما رأيته في الحلم، وسيولّد الذكاء الاصطناعي صورة رمزية مستوحاة منه. مجاناً، بلا حساب وبلا دفع.",dreamLabel:"وصف الحلم",ph:"مثال: كنت أطير فوق بحر أزرق وقت الغروب، وقمر كبير يضيء الطريق…",noPersonal:"لا تكتب اسماً أو عنواناً أو رقم هاتف أو أي معلومة شخصية.",styleLabel:"أسلوب الصورة",styles:["🌌 لوحة حلم سريالية","📖 رسم قصصي دافئ","🕌 زخرفة عربية قديمة","💧 ألوان مائية هادئة"],consent:"أوافق على إرسال وصف الحلم الذي كتبته إلى مزوّد خارجي مجاني (Pollinations) لتوليد الصورة. أفهم أن الوصف يصبح جزءاً من رابط الصورة، وأن من يملك الرابط قد يراها، لذلك لن أكتب معلومات شخصية. Weaver لا يحفظ حلمي ولا الصورة على خادمه.",generate:"✨ ولّد صورة الحلم مجاناً",limit:"الخدمة المجانية تسمح بصورة واحدة كل 45 ثانية لكل اتصال، وقد تتوقف مؤقتاً عند الضغط. الصورة رمزية للتأمل والترفيه، وليست تفسيراً ولا تنبؤاً.",caption:"صورة مولّدة بالذكاء الاصطناعي من وصفك.",download:"⬇️ تنزيل الصورة",open:"↗️ فتح الصورة كاملة",howTitle:"كيف تعمل؟",howText:"بعد موافقتك، يرسل متصفحك وصف الحلم مباشرة إلى Pollinations، وهو مزوّد صور مجاني بلا مفتاح. لا نطلب حساباً ولا بطاقة، ولا يمرّ الوصف عبر خادم Weaver. نضيف تلقائياً طلب صورة رمزية آمنة للعائلة وبلا نص داخل الصورة.",analyze:"🔮 جرّب أيضاً تفسير رموز الحلم مجاناً",privacy:"الخصوصية",home:"الرئيسية",examples:["أطير فوق بحر أزرق عند الغروب","ثعبان أخضر قرب نهر هادئ","باب ذهبي يفتح على حديقة مضيئة"],short:"اكتب وصفاً أوضح للحلم (10 أحرف على الأقل).",needConsent:"وافق أولاً على إرسال الوصف إلى المزوّد الخارجي.",personal:"يبدو أن الوصف يحتوي على معلومة شخصية. احذفها ثم حاول.",blocked:"لا يمكن توليد هذا الوصف. جرّب وصفاً رمزياً آمناً بلا أشخاص حقيقيين أو محتوى مؤذٍ.",wait:"انتظر {s} ثانية قبل الصورة التالية (حدّ الخدمة المجانية).",daily:"وصلت إلى حدّ اليوم على هذا الجهاز (10 صور). عد غداً.",loading:"⏳ جارٍ توليد الصورة… قد يستغرق ذلك حتى دقيقة.",done:"✅ الصورة جاهزة.",failed:"تعذّر التوليد الآن؛ قد يكون حدّ الخدمة المجانية أو ضغطاً مؤقتاً. انتظر 45 ثانية وحاول مرة أخرى.",alt:"صورة رمزية مولّدة بالذكاء الاصطناعي من وصف الحلم"},
- en:{dir:"ltr",langBtn:"العربية",title:"🎨 Turn your dream into an image",subtitle:"Describe what you saw in your dream and AI will generate a symbolic image inspired by it. Free, with no account and no payment.",dreamLabel:"Dream description",ph:"Example: I was flying over a blue sea at sunset, with a large moon lighting the way…",noPersonal:"Do not enter a name, address, phone number or any personal information.",styleLabel:"Image style",styles:["🌌 Surreal dream painting","📖 Warm storybook illustration","🕌 Ancient Arabic miniature style","💧 Calm watercolor"],consent:"I agree to send the dream description I wrote to a free external provider (Pollinations) to generate the image. I understand the description becomes part of the image link and anyone with the link may see it, so I will not enter personal information. Weaver does not store my dream or the image on its server.",generate:"✨ Generate my dream image free",limit:"The free service allows one image every 45 seconds per connection and may pause under load. The image is symbolic, for reflection and entertainment, not an interpretation or prediction.",caption:"AI-generated image from your description.",download:"⬇️ Download image",open:"↗️ Open full image",howTitle:"How does it work?",howText:"After your consent, your browser sends the dream description directly to Pollinations, a free no-key image provider. We ask for no account or card, and the description does not pass through Weaver's server. We automatically request a family-safe symbolic image with no text inside it.",analyze:"🔮 Also try the free dream-symbol interpreter",privacy:"Privacy",home:"Home",examples:["Flying over a blue sea at sunset","A green snake beside a calm river","A golden door opening onto a bright garden"],short:"Write a clearer dream description (at least 10 characters).",needConsent:"First agree to send the description to the external provider.",personal:"The description seems to contain personal information. Remove it and try again.",blocked:"This description cannot be generated. Try a safe symbolic description with no real people or harmful content.",wait:"Wait {s} seconds before the next image (free-service limit).",daily:"You reached today's limit on this device (10 images). Come back tomorrow.",loading:"⏳ Generating your image… this can take up to a minute.",done:"✅ Your image is ready.",failed:"Generation failed now; the free limit or temporary load may be the cause. Wait 45 seconds and try again.",alt:"Symbolic AI-generated image from a dream description"}
+ ar:{dir:"rtl",langBtn:"English",title:"🎨 حوّل حلمك إلى صورة",subtitle:"اكتب ما رأيته في الحلم، وسيولّد الذكاء الاصطناعي صورة رمزية مستوحاة منه. مجاناً، بلا حساب وبلا دفع.",dreamLabel:"وصف الحلم",ph:"مثال: كنت أطير فوق بحر أزرق وقت الغروب، وقمر كبير يضيء الطريق…",noPersonal:"لا تكتب اسماً أو عنواناً أو رقم هاتف أو أي معلومة شخصية.",styleLabel:"أسلوب الصورة",styles:["🌌 لوحة حلم سريالية","📖 رسم قصصي دافئ","🕌 زخرفة عربية قديمة","💧 ألوان مائية هادئة"],consent:"أوافق على إرسال وصف الحلم الذي كتبته إلى مزوّد خارجي مجاني (Pollinations) لتوليد الصورة. أفهم أن الوصف يصبح جزءاً من رابط الصورة، وأن من يملك الرابط قد يراها، لذلك لن أكتب معلومات شخصية. Weaver لا يحفظ حلمي ولا الصورة على خادمه.",generate:"✨ ولّد صورة الحلم مجاناً",limit:"الخدمة المجانية تسمح بصورة واحدة كل 45 ثانية لكل اتصال، وقد تتوقف مؤقتاً عند الضغط. الصورة رمزية للتأمل والترفيه، وليست تفسيراً ولا تنبؤاً.",caption:"صورة مولّدة بالذكاء الاصطناعي من وصفك.",download:"⬇️ تنزيل الصورة",open:"↗️ فتح الصورة كاملة",howTitle:"كيف تعمل؟",howText:"بعد موافقتك، يرسل متصفحك وصف الحلم مباشرة إلى Pollinations، وهو مزوّد صور مجاني بلا مفتاح. لا نطلب حساباً ولا بطاقة، ولا يمرّ الوصف عبر خادم Weaver. نضيف تلقائياً طلب صورة رمزية آمنة للعائلة وبلا نص داخل الصورة.",analyze:"🔮 جرّب أيضاً تفسير رموز الحلم مجاناً",privacy:"الخصوصية",home:"الرئيسية",examples:["أطير فوق بحر أزرق عند الغروب","ثعبان أخضر قرب نهر هادئ","باب ذهبي يفتح على حديقة مضيئة"],short:"اكتب وصفاً أوضح للحلم (10 أحرف على الأقل).",needConsent:"وافق أولاً على إرسال الوصف إلى المزوّد الخارجي.",personal:"يبدو أن الوصف يحتوي على معلومة شخصية. احذفها ثم حاول.",blocked:"لا يمكن توليد هذا الوصف. جرّب وصفاً رمزياً آمناً بلا أشخاص حقيقيين أو محتوى مؤذٍ.",wait:"انتظر {s} ثانية قبل الصورة التالية (حدّ الخدمة المجانية).",daily:"وصلت إلى حدّ اليوم على هذا الجهاز (10 صور). عد غداً.",loading:"⏳ جارٍ توليد الصورة… قد يستغرق ذلك حتى دقيقة.",done:"✅ الصورة جاهزة.",failed:"تعذّر التوليد الآن؛ قد يكون حدّ الخدمة المجانية أو ضغطاً مؤقتاً. انتظر 45 ثانية وحاول مرة أخرى.",alt:"صورة رمزية مولّدة بالذكاء الاصطناعي من وصف الحلم",downloading:"⏳ جارٍ تجهيز التنزيل…",downloaded:"✅ بدأ تنزيل الصورة.",downloadFallback:"فتحنا الصورة كاملة؛ اضغط مطولاً عليها ثم اختر حفظ الصورة."},
+ en:{dir:"ltr",langBtn:"العربية",title:"🎨 Turn your dream into an image",subtitle:"Describe what you saw in your dream and AI will generate a symbolic image inspired by it. Free, with no account and no payment.",dreamLabel:"Dream description",ph:"Example: I was flying over a blue sea at sunset, with a large moon lighting the way…",noPersonal:"Do not enter a name, address, phone number or any personal information.",styleLabel:"Image style",styles:["🌌 Surreal dream painting","📖 Warm storybook illustration","🕌 Ancient Arabic miniature style","💧 Calm watercolor"],consent:"I agree to send the dream description I wrote to a free external provider (Pollinations) to generate the image. I understand the description becomes part of the image link and anyone with the link may see it, so I will not enter personal information. Weaver does not store my dream or the image on its server.",generate:"✨ Generate my dream image free",limit:"The free service allows one image every 45 seconds per connection and may pause under load. The image is symbolic, for reflection and entertainment, not an interpretation or prediction.",caption:"AI-generated image from your description.",download:"⬇️ Download image",open:"↗️ Open full image",howTitle:"How does it work?",howText:"After your consent, your browser sends the dream description directly to Pollinations, a free no-key image provider. We ask for no account or card, and the description does not pass through Weaver's server. We automatically request a family-safe symbolic image with no text inside it.",analyze:"🔮 Also try the free dream-symbol interpreter",privacy:"Privacy",home:"Home",examples:["Flying over a blue sea at sunset","A green snake beside a calm river","A golden door opening onto a bright garden"],short:"Write a clearer dream description (at least 10 characters).",needConsent:"First agree to send the description to the external provider.",personal:"The description seems to contain personal information. Remove it and try again.",blocked:"This description cannot be generated. Try a safe symbolic description with no real people or harmful content.",wait:"Wait {s} seconds before the next image (free-service limit).",daily:"You reached today's limit on this device (10 images). Come back tomorrow.",loading:"⏳ Generating your image… this can take up to a minute.",done:"✅ Your image is ready.",failed:"Generation failed now; the free limit or temporary load may be the cause. Wait 45 seconds and try again.",alt:"Symbolic AI-generated image from a dream description",downloading:"⏳ Preparing your download…",downloaded:"✅ Download started.",downloadFallback:"We opened the full image; long-press it and choose Save image."}
 };
 var $=function(id){return document.getElementById(id)};
 var dream=$("dream"),status=$("status"),btn=$("generate"),img=$("dreamImg"),currentUrl="";
@@ -130,7 +130,7 @@ btn.onclick=function(){
  currentUrl="https://image.pollinations.ai/prompt/"+encodeURIComponent(prompt)+"?width=768&height=768&seed="+seed+"&safe=true";
  btn.disabled=true;status.className="";status.textContent=t.loading;
  $("result").hidden=true;$("actions").hidden=true;
- var probe=new Image();probe.referrerPolicy="no-referrer";
+ var probe=new Image();probe.crossOrigin="anonymous";probe.referrerPolicy="no-referrer";
  var timer=setTimeout(function(){fail(t.failed)},90000);
  probe.onload=function(){
    clearTimeout(timer);
@@ -144,11 +144,41 @@ btn.onclick=function(){
  probe.onerror=function(){clearTimeout(timer);localStorage.setItem("wvDreamImgLast",String(Date.now()));fail(t.failed)};
  probe.src=currentUrl;
 };
+function saveBlob(blob){
+ var ext=/png/i.test(blob.type)?"png":/webp/i.test(blob.type)?"webp":"jpg";
+ var a=document.createElement("a"),url=URL.createObjectURL(blob);
+ a.href=url;a.download="weaver-dream."+ext;a.style.display="none";
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(url)},10000);
+}
+function canvasBlob(){
+ return new Promise(function(resolve,reject){
+  if(!img.complete||!img.naturalWidth)return reject(new Error("not-ready"));
+  try{
+   var c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;
+   c.getContext("2d").drawImage(img,0,0);
+   if(c.toBlob)c.toBlob(function(b){b?resolve(b):reject(new Error("empty"))},"image/jpeg",0.92);
+   else reject(new Error("no-toBlob"));
+  }catch(e){reject(e)}
+ });
+}
 $("download").onclick=function(){
  if(!currentUrl)return;
- fetch(currentUrl,{referrerPolicy:"no-referrer"}).then(function(r){if(!r.ok)throw new Error("bad");return r.blob()})
- .then(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="weaver-dream.jpg";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)})
- .catch(function(){window.open(currentUrl,"_blank","noopener")});
+ var t=T[lang],dl=$("download");
+ dl.disabled=true;status.className="";status.textContent=t.downloading;
+ // Reuse the already-generated response when possible; a fresh cross-origin
+ // request can hit the provider rate limit. Canvas is the second path when
+ // CORS allows reading the displayed image. Opening full size is last resort.
+ fetch(currentUrl,{mode:"cors",credentials:"omit",cache:"force-cache",referrerPolicy:"no-referrer"})
+ .then(function(r){if(!r.ok)throw new Error("bad-response");return r.blob()})
+ .then(function(b){if(!b||!b.size||!/^image\//i.test(b.type))throw new Error("not-image");return b})
+ .catch(function(){return canvasBlob()})
+ .then(function(b){saveBlob(b);status.className="ok";status.textContent=t.downloaded})
+ .catch(function(){
+   status.className="err";status.textContent=t.downloadFallback;
+   window.open(currentUrl,"_blank","noopener");
+ })
+ .then(function(){dl.disabled=false});
 };
 applyLang();updateCount();
 })();
