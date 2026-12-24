@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صورة الحلم بالذكاء الاصطناعي مجاناً | Weaver نَسَّاج</title>
+<meta name="description" content="حوّل وصف حلمك إلى صورة رمزية بالذكاء الاصطناعي مجاناً، بلا حساب وبلا دفع. بموافقتك يُرسل الوصف إلى مزوّد صور خارجي مجاني.">
+<link rel="canonical" href="https://aidreamweaver.store/dream-image.html">
+<meta property="og:title" content="صورة الحلم بالذكاء الاصطناعي مجاناً | Weaver">
+<meta property="og:description" content="اكتب حلمك وشاهد صورة رمزية مستوحاة منه. مجاناً وبلا حساب.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aidreamweaver.store/dream-image.html">
+<meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#0b1026;color:#f4f1e6;line-height:1.7}
+a{color:#f0c060}header,main,footer{width:min(920px,100%);margin:auto;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.2rem;text-decoration:none;color:#fff}.logo span{color:#f0c060}
+.langbtn,.btn{border:1px solid rgba(240,192,96,.6);background:#171d42;color:#fff;border-radius:12px;padding:12px 18px;font-size:1rem;cursor:pointer;min-height:48px}
+.btn{background:linear-gradient(135deg,#7c5cff,#b8860b);font-weight:800;width:100%}.btn:disabled{opacity:.55;cursor:wait}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px;margin:16px 0}
+h1{font-size:clamp(1.7rem,6vw,2.7rem);line-height:1.3;margin:.2em 0}.sub{opacity:.9}
+label{font-weight:700;display:block;margin-top:16px}
+textarea,select{width:100%;margin-top:8px;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:#0e1433;color:#fff;font:inherit}
+textarea{min-height:130px;resize:vertical}.hint,.small{font-size:.92rem;opacity:.85}
+.examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chip{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:999px;padding:8px 13px;cursor:pointer}
+.consent{display:flex;gap:10px;align-items:flex-start;background:rgba(240,192,96,.1);border:1px solid rgba(240,192,96,.35);padding:14px;border-radius:14px;margin:18px 0}
+.consent input{width:24px;height:24px;flex:none;margin-top:4px}
+#status{min-height:1.7em;font-weight:700}.err{color:#ffb4a2}.ok{color:#a7f3c7}
+figure{margin:18px 0;text-align:center}figure img{max-width:100%;height:auto;border-radius:18px;border:1px solid rgba(255,255,255,.2)}
+.actions{display:grid;grid-template-columns:1fr;gap:10px}.actions a{text-align:center;text-decoration:none}
+@media(min-width:700px){.actions{grid-template-columns:1fr 1fr}}
+footer{opacity:.85;font-size:.92rem}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="/">🌙 Weaver <span>نَسَّاج</span></a>
+  <button class="langbtn" id="langBtn" type="button">English</button>
+</header>
+<main>
+  <h1 id="title">🎨 حوّل حلمك إلى صورة</h1>
+  <p class="sub" id="subtitle">اكتب ما رأيته في الحلم، وسيولّد الذكاء الاصطناعي صورة رمزية مستوحاة منه. مجاناً، بلا حساب وبلا دفع.</p>
+
+  <section class="card">
+    <label for="dream" id="dreamLabel">وصف الحلم</label>
+    <textarea id="dream" maxlength="500" placeholder="مثال: كنت أطير فوق بحر أزرق وقت الغروب، وقمر كبير يضيء الطريق…"></textarea>
+    <div class="hint"><span id="count">0</span>/500 · <span id="noPersonal">لا تكتب اسماً أو عنواناً أو رقم هاتف أو أي معلومة شخصية.</span></div>
+    <div class="examples" id="examples"></div>
+
+    <label for="style" id="styleLabel">أسلوب الصورة</label>
+    <select id="style">
+      <option value="surreal dreamlike digital painting, soft moonlight, symbolic, cinematic">🌌 لوحة حلم سريالية</option>
+      <option value="warm storybook illustration, gentle colors, symbolic dream scene">📖 رسم قصصي دافئ</option>
+      <option value="ancient Arabic miniature inspired illustration, gold details, symbolic dream scene">🕌 زخرفة عربية قديمة</option>
+      <option value="calm watercolor painting, misty dream atmosphere, symbolic">💧 ألوان مائية هادئة</option>
+    </select>
+
+    <label class="consent">
+      <input type="checkbox" id="consent">
+      <span id="consentText">أوافق على إرسال وصف الحلم الذي كتبته إلى مزوّد خارجي مجاني (Pollinations) لتوليد الصورة. أفهم أن الوصف يصبح جزءاً من رابط الصورة، وأن من يملك الرابط قد يراها، لذلك لن أكتب معلومات شخصية. Weaver لا يحفظ حلمي ولا الصورة على خادمه.</span>
+    </label>
+
+    <button class="btn" id="generate" type="button">✨ ولّد صورة الحلم مجاناً</button>
+    <p id="status" role="status" aria-live="polite"></p>
+    <p class="small" id="limitNote">الخدمة المجانية تسمح بصورة واحدة كل 45 ثانية لكل اتصال، وقد تتوقف مؤقتاً عند الضغط. الصورة رمزية للتأمل والترفيه، وليست تفسيراً ولا تنبؤاً.</p>
+
+    <figure id="result" hidden>
+      <img id="dreamImg" alt="صورة رمزية مولّدة بالذكاء الاصطناعي من وصف الحلم" referrerpolicy="no-referrer">
+      <figcaption class="small" id="caption">صورة مولّدة بالذكاء الاصطناعي من وصفك.</figcaption>
+    </figure>
+    <div class="actions" id="actions" hidden>
+      <button class="langbtn" id="download" type="button">⬇️ تنزيل الصورة</button>
+      <a class="langbtn" id="openImg" target="_blank" rel="noopener noreferrer">↗️ فتح الصورة كاملة</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 id="howTitle">كيف تعمل؟</h2>
+    <p id="howText">بعد موافقتك، يرسل متصفحك وصف الحلم مباشرة إلى Pollinations، وهو مزوّد صور مجاني بلا مفتاح. لا نطلب حساباً ولا بطاقة، ولا يمرّ الوصف عبر خادم Weaver. نضيف تلقائياً طلب صورة رمزية آمنة للعائلة وبلا نص داخل الصورة.</p>
+    <p><a href="/app/analyze.html" id="analyzeLink">🔮 جرّب أيضاً تفسير رموز الحلم مجاناً</a></p>
+  </section>
+</main>
+<footer>© Weaver نَسَّاج · <a href="/privacy.html" id="privacyLink">الخصوصية</a> · <a href="/" id="homeLink">الرئيسية</a></footer>
+
+<script>
+(function(){
+"use strict";
+var lang = new URLSearchParams(location.search).get("lang")==="en" ? "en" : "ar";
+var T = {
+ ar:{dir:"rtl",langBtn:"English",title:"🎨 حوّل حلمك إلى صورة",subtitle:"اكتب ما رأيته في الحلم، وسيولّد الذكاء الاصطناعي صورة رمزية مستوحاة منه. مجاناً، بلا حساب وبلا دفع.",dreamLabel:"وصف الحلم",ph:"مثال: كنت أطير فوق بحر أزرق وقت الغروب، وقمر كبير يضيء الطريق…",noPersonal:"لا تكتب اسماً أو عنواناً أو رقم هاتف أو أي معلومة شخصية.",styleLabel:"أسلوب الصورة",styles:["🌌 لوحة حلم سريالية","📖 رسم قصصي دافئ","🕌 زخرفة عربية قديمة","💧 ألوان مائية هادئة"],consent:"أوافق على إرسال وصف الحلم الذي كتبته إلى مزوّد خارجي مجاني (Pollinations) لتوليد الصورة. أفهم أن الوصف يصبح جزءاً من رابط الصورة، وأن من يملك الرابط قد يراها، لذلك لن أكتب معلومات شخصية. Weaver لا يحفظ حلمي ولا الصورة على خادمه.",generate:"✨ ولّد صورة الحلم مجاناً",limit:"الخدمة المجانية تسمح بصورة واحدة كل 45 ثانية لكل اتصال، وقد تتوقف مؤقتاً عند الضغط. الصورة رمزية للتأمل والترفيه، وليست تفسيراً ولا تنبؤاً.",caption:"صورة مولّدة بالذكاء الاصطناعي من وصفك.",download:"⬇️ تنزيل الصورة",open:"↗️ فتح الصورة كاملة",howTitle:"كيف تعمل؟",howText:"بعد موافقتك، يرسل متصفحك وصف الحلم مباشرة إلى Pollinations، وهو مزوّد صور مجاني بلا مفتاح. لا نطلب حساباً ولا بطاقة، ولا يمرّ الوصف عبر خادم Weaver. نضيف تلقائياً طلب صورة رمزية آمنة للعائلة وبلا نص داخل الصورة.",analyze:"🔮 جرّب أيضاً تفسير رموز الحلم مجاناً",privacy:"الخصوصية",home:"الرئيسية",examples:["أطير فوق بحر أزرق عند الغروب","ثعبان أخضر قرب نهر هادئ","باب ذهبي يفتح على حديقة مضيئة"],short:"اكتب وصفاً أوضح للحلم (10 أحرف على الأقل).",needConsent:"وافق أولاً على إرسال الوصف إلى المزوّد الخارجي.",personal:"يبدو أن الوصف يحتوي على معلومة شخصية. احذفها ثم حاول.",blocked:"لا يمكن توليد هذا الوصف. جرّب وصفاً رمزياً آمناً بلا أشخاص حقيقيين أو محتوى مؤذٍ.",wait:"انتظر {s} ثانية قبل الصورة التالية (حدّ الخدمة المجانية).",daily:"وصلت إلى حدّ اليوم على هذا الجهاز (10 صور). عد غداً.",loading:"⏳ جارٍ توليد الصورة… قد يستغرق ذلك حتى دقيقة.",done:"✅ الصورة جاهزة.",failed:"تعذّر التوليد الآن؛ قد يكون حدّ الخدمة المجانية أو ضغطاً مؤقتاً. انتظر 45 ثانية وحاول مرة أخرى.",alt:"صورة رمزية مولّدة بالذكاء الاصطناعي من وصف الحلم"},
+ en:{dir:"ltr",langBtn:"العربية",title:"🎨 Turn your dream into an image",subtitle:"Describe what you saw in your dream and AI will generate a symbolic image inspired by it. Free, with no account and no payment.",dreamLabel:"Dream description",ph:"Example: I was flying over a blue sea at sunset, with a large moon lighting the way…",noPersonal:"Do not enter a name, address, phone number or any personal information.",styleLabel:"Image style",styles:["🌌 Surreal dream painting","📖 Warm storybook illustration","🕌 Ancient Arabic miniature style","💧 Calm watercolor"],consent:"I agree to send the dream description I wrote to a free external provider (Pollinations) to generate the image. I understand the description becomes part of the image link and anyone with the link may see it, so I will not enter personal information. Weaver does not store my dream or the image on its server.",generate:"✨ Generate my dream image free",limit:"The free service allows one image every 45 seconds per connection and may pause under load. The image is symbolic, for reflection and entertainment, not an interpretation or prediction.",caption:"AI-generated image from your description.",download:"⬇️ Download image",open:"↗️ Open full image",howTitle:"How does it work?",howText:"After your consent, your browser sends the dream description directly to Pollinations, a free no-key image provider. We ask for no account or card, and the description does not pass through Weaver's server. We automatically request a family-safe symbolic image with no text inside it.",analyze:"🔮 Also try the free dream-symbol interpreter",privacy:"Privacy",home:"Home",examples:["Flying over a blue sea at sunset","A green snake beside a calm river","A golden door opening onto a bright garden"],short:"Write a clearer dream description (at least 10 characters).",needConsent:"First agree to send the description to the external provider.",personal:"The description seems to contain personal information. Remove it and try again.",blocked:"This description cannot be generated. Try a safe symbolic description with no real people or harmful content.",wait:"Wait {s} seconds before the next image (free-service limit).",daily:"You reached today's limit on this device (10 images). Come back tomorrow.",loading:"⏳ Generating your image… this can take up to a minute.",done:"✅ Your image is ready.",failed:"Generation failed now; the free limit or temporary load may be the cause. Wait 45 seconds and try again.",alt:"Symbolic AI-generated image from a dream description"}
+};
+var $=function(id){return document.getElementById(id)};
+var dream=$("dream"),status=$("status"),btn=$("generate"),img=$("dreamImg"),currentUrl="";
+function applyLang(){
+ var t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=t.dir;
+ $("langBtn").textContent=t.langBtn;$("title").textContent=t.title;$("subtitle").textContent=t.subtitle;
+ $("dreamLabel").textContent=t.dreamLabel;dream.placeholder=t.ph;$("noPersonal").textContent=t.noPersonal;
+ $("styleLabel").textContent=t.styleLabel;
+ Array.prototype.forEach.call($("style").options,function(o,i){o.textContent=t.styles[i]});
+ $("consentText").textContent=t.consent;btn.textContent=t.generate;$("limitNote").textContent=t.limit;
+ $("caption").textContent=t.caption;$("download").textContent=t.download;$("openImg").textContent=t.open;
+ $("howTitle").textContent=t.howTitle;$("howText").textContent=t.howText;$("analyzeLink").textContent=t.analyze;
+ $("privacyLink").textContent=t.privacy;$("homeLink").textContent=t.home;img.alt=t.alt;
+ var ex=$("examples");ex.innerHTML="";
+ t.examples.forEach(function(e){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=e;
+  b.onclick=function(){dream.value=e;updateCount();dream.focus()};ex.appendChild(b)});
+}
+function updateCount(){$("count").textContent=String(dream.value.length)}
+dream.addEventListener("input",updateCount);
+$("langBtn").onclick=function(){lang=lang==="ar"?"en":"ar";history.replaceState(null,"","?lang="+lang);applyLang()};
+function fail(msg){status.textContent=msg;status.className="err";btn.disabled=false}
+var BLOCK=[/نبي|رسول الله|محمد\s*ﷺ|prophet\s+muhammad/i,/عاري|عارية|جنس|إباح|اغتصاب|nude|naked|sexual|porn|rape/i,/طفل|طفلة|قاصر|child|minor|underage/i,/انتحار|اقتل نفسي|suicide|self[-\s]?harm/i,/دماء|ذبح|قتل|جثة|gore|behead|murder|corpse/i,/داعش|إرهاب|terrorist|isis/i];
+function personal(s){return /[^\s@]+@[^\s@]+\.[^\s@]+/.test(s)||/(\+?\d[\s-]?){8,}\d/.test(s)||/\b\d{6,}\b/.test(s)}
+btn.onclick=function(){
+ var t=T[lang],text=dream.value.trim().replace(/\s+/g," ");
+ if(text.length<10)return fail(t.short);
+ if(!$("consent").checked)return fail(t.needConsent);
+ if(personal(text))return fail(t.personal);
+ if(BLOCK.some(function(r){return r.test(text)}))return fail(t.blocked);
+ var now=Date.now(),last=Number(localStorage.getItem("wvDreamImgLast")||0);
+ if(now-last<45000)return fail(t.wait.replace("{s}",String(Math.ceil((45000-(now-last))/1000))));
+ var day=new Date().toISOString().slice(0,10),key="wvDreamImgDay",saved={};
+ try{saved=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
+ if(saved.day!==day)saved={day:day,n:0};
+ if(saved.n>=10)return fail(t.daily);
+ var prompt=text+". "+$("style").value+", symbolic dream scene, family friendly, fully clothed people if any, no real person, no celebrity, no religious figure, no text, no letters, no watermark, no logo";
+ var seed=Math.floor(Math.random()*1000000000);
+ currentUrl="https://image.pollinations.ai/prompt/"+encodeURIComponent(prompt)+"?width=768&height=768&seed="+seed+"&safe=true";
+ btn.disabled=true;status.className="";status.textContent=t.loading;
+ $("result").hidden=true;$("actions").hidden=true;
+ var probe=new Image();probe.referrerPolicy="no-referrer";
+ var timer=setTimeout(function(){fail(t.failed)},90000);
+ probe.onload=function(){
+   clearTimeout(timer);
+   localStorage.setItem("wvDreamImgLast",String(Date.now()));
+   saved.n+=1;localStorage.setItem(key,JSON.stringify(saved));
+   img.src=currentUrl;$("openImg").href=currentUrl;
+   $("result").hidden=false;$("actions").hidden=false;
+   status.className="ok";status.textContent=t.done;btn.disabled=false;
+   $("result").scrollIntoView({behavior:"smooth",block:"center"});
+ };
+ probe.onerror=function(){clearTimeout(timer);localStorage.setItem("wvDreamImgLast",String(Date.now()));fail(t.failed)};
+ probe.src=currentUrl;
+};
+$("download").onclick=function(){
+ if(!currentUrl)return;
+ fetch(currentUrl,{referrerPolicy:"no-referrer"}).then(function(r){if(!r.ok)throw new Error("bad");return r.blob()})
+ .then(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="weaver-dream.jpg";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)})
+ .catch(function(){window.open(currentUrl,"_blank","noopener")});
+};
+applyLang();updateCount();
+})();
+</script>
+</body>
+</html>
