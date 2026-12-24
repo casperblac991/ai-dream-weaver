@@ -66,7 +66,7 @@ footer{opacity:.85;font-size:.92rem}
     <p class="small" id="limitNote">الخدمة المجانية تسمح بصورة واحدة كل 45 ثانية لكل اتصال، وقد تتوقف مؤقتاً عند الضغط. الصورة رمزية للتأمل والترفيه، وليست تفسيراً ولا تنبؤاً.</p>
 
     <figure id="result" hidden>
-      <img id="dreamImg" alt="صورة رمزية مولّدة بالذكاء الاصطناعي من وصف الحلم" crossorigin="anonymous" referrerpolicy="no-referrer">
+      <img id="dreamImg" alt="صورة رمزية مولّدة بالذكاء الاصطناعي من وصف الحلم" referrerpolicy="no-referrer">
       <figcaption class="small" id="caption">صورة مولّدة بالذكاء الاصطناعي من وصفك.</figcaption>
     </figure>
     <div class="actions" id="actions" hidden>
@@ -130,7 +130,7 @@ btn.onclick=function(){
  currentUrl="https://image.pollinations.ai/prompt/"+encodeURIComponent(prompt)+"?width=768&height=768&seed="+seed+"&safe=true";
  btn.disabled=true;status.className="";status.textContent=t.loading;
  $("result").hidden=true;$("actions").hidden=true;
- var probe=new Image();probe.crossOrigin="anonymous";probe.referrerPolicy="no-referrer";
+ var probe=new Image();probe.referrerPolicy="no-referrer";
  var timer=setTimeout(function(){fail(t.failed)},90000);
  probe.onload=function(){
    clearTimeout(timer);
@@ -153,13 +153,19 @@ function saveBlob(blob){
 }
 function canvasBlob(){
  return new Promise(function(resolve,reject){
-  if(!img.complete||!img.naturalWidth)return reject(new Error("not-ready"));
-  try{
-   var c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;
-   c.getContext("2d").drawImage(img,0,0);
-   if(c.toBlob)c.toBlob(function(b){b?resolve(b):reject(new Error("empty"))},"image/jpeg",0.92);
-   else reject(new Error("no-toBlob"));
-  }catch(e){reject(e)}
+  // Load a separate CORS copy for canvas; the visible image stays no-CORS so
+  // generation/display never breaks if the provider omits CORS headers.
+  var copy=new Image();copy.crossOrigin="anonymous";copy.referrerPolicy="no-referrer";
+  copy.onload=function(){
+   try{
+    var c=document.createElement("canvas");c.width=copy.naturalWidth;c.height=copy.naturalHeight;
+    c.getContext("2d").drawImage(copy,0,0);
+    if(c.toBlob)c.toBlob(function(b){b?resolve(b):reject(new Error("empty"))},"image/jpeg",0.92);
+    else reject(new Error("no-toBlob"));
+   }catch(e){reject(e)}
+  };
+  copy.onerror=function(){reject(new Error("cors-copy-failed"))};
+  copy.src=currentUrl;
  });
 }
 $("download").onclick=function(){
