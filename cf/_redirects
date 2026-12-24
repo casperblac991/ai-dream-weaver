@@ -2,3 +2,17 @@
 # so map directory URLs to their index.html without redirecting .html.
 / /index.html 200
 /*/ /:splat/index.html 200
+# Extensionless app links (homepage nav) 404 without trailing slash:
+# send them to the .html canonical used in sitemap/canonical tags.
+/app/analyze /app/analyze.html 301
+/app/community /app/community.html 301
+/app/lucid-lab /app/lucid-lab.html 301
+/app/cosmic-dictionary /app/cosmic-dictionary.html 301
+/app/global-map /app/global-map.html 301
+/app/personality-test /app/personality-test.html 301
+/app/offers /app/offers.html 301
+/app/login /app/login.html 301
+/app/register /app/register.html 301
+/app/dashboard /app/dashboard.html 301
+/app/dream-interpreter /app/dream-interpreter.html 301
+/app/explore /app/explore.html 301
