@@ -45,6 +45,52 @@ MAX_FILES = 19000            # Pages Free limit is 20,000 files/site
 MAX_FILE_BYTES = 24 * 1024 * 1024  # Pages limit is 25 MiB/file
 
 
+# Phone visual QA 2026-12-24 (weaver-phone-nav-20261224): one shared fix for
+# every published page instead of patching pages one by one. Compact sticky
+# nav (links in one swipeable row, duplicate CTA hidden on phones), compact
+# sticky CTA, bottom padding + scroll padding so fixed bars never hide the
+# last buttons, and the same compact nav for touch widths up to 1200px
+# (phones reporting a desktop-like CSS width).
+PHONE_CSS = """<style id="weaver-phone-nav-20261224">
+@media(max-width:900px),(max-width:1200px) and (pointer:coarse),(max-width:1200px) and (hover:none){
+ nav:has(>.nav-links){padding:.45rem .7rem!important;gap:.35rem .5rem!important;row-gap:.35rem!important}
+ nav:has(>.nav-links) .logo{font-size:1.05rem!important}
+ nav:has(>.nav-links) .nav-links{order:3;flex-basis:100%;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:.15rem;mask-image:linear-gradient(to left,transparent,#000 18px);-webkit-mask-image:linear-gradient(to left,transparent,#000 18px)}
+ nav:has(>.nav-links) .nav-links::-webkit-scrollbar{display:none}
+ nav:has(>.nav-links) .nav-links a{white-space:nowrap;font-size:.8rem!important;padding:.3rem .15rem}
+ nav:has(>.nav-links) .auth-buttons{flex:none}
+ .wv-topbar{padding:.55rem .7rem!important;gap:.4rem!important}
+ .wv-topbar nav{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-width:none;padding-bottom:.15rem}
+ .wv-topbar nav::-webkit-scrollbar{display:none}
+ .wv-topbar nav a{padding:.35rem .7rem!important;font-size:.85rem!important;flex:none}
+ html{scroll-padding-bottom:150px}
+}
+@media(max-width:768px){
+ nav:has(>.nav-links) .nav-cta{display:none!important}
+ .hero{padding-top:1.4rem!important}
+ body{padding-bottom:calc(132px + env(safe-area-inset-bottom))!important}
+ .sticky-mobile-cta{inset-inline-start:12px!important;inset-inline-end:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;padding:.68rem .6rem!important;font-size:.9rem!important;line-height:1.25!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+</style>"""
+
+def apply_phone_fix(dist: Path) -> int:
+    changed = 0
+    for page in dist.rglob("*.html"):
+        text = page.read_text(encoding="utf-8", errors="ignore")
+        new = text
+        # Cache-bust the assistant so phones pick up its new positioning.
+        new = new.replace("customer-assistant.js?v=20261221",
+                          "customer-assistant.js?v=20261224p")
+        new = new.replace("customer-assistant.js?v=20261222f",
+                          "customer-assistant.js?v=20261224p")
+        if "weaver-phone-nav-20261224" not in new and "</head>" in new:
+            new = new.replace("</head>", PHONE_CSS + "</head>", 1)
+        if new != text:
+            page.write_text(new, encoding="utf-8")
+            changed += 1
+    return changed
+
+
 def main() -> int:
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -127,7 +173,8 @@ def main() -> int:
     if copied > MAX_FILES:
         print(f"FAIL: {copied} files exceeds safe limit {MAX_FILES}")
         return 1
-    print(f"OK: dist/ ready with {copied} public files")
+    fixed = apply_phone_fix(DIST)
+    print(f"OK: dist/ ready with {copied} public files, phone fix on {fixed} pages")
     return 0
 
 

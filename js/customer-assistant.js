@@ -53,10 +53,11 @@
     .wv-ai-input{min-width:0;flex:1;padding:10px 11px;border:1px solid rgba(236,72,153,.4);border-radius:10px;background:#1a0f38;color:#fff;font:inherit;font-size:16px;outline:none}
     .wv-ai-send{padding:9px 12px;border:0;border-radius:10px;background:#ec4899;color:#fff;font:inherit;font-weight:800;cursor:pointer}
     .wv-ai-send:disabled,.wv-ai-input:disabled{opacity:.58;cursor:not-allowed}
-    @media(max-width:768px){.wv-ai-toggle{bottom:92px;inset-inline-end:16px}.wv-ai-panel{bottom:160px;inset-inline-end:14px;height:min(520px,calc(100vh - 190px))}}`;
+    @media(max-width:768px){.wv-ai-toggle{bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-end:14px;width:52px;height:52px;font-size:22px}.wv-ai-panel{bottom:calc(76px + env(safe-area-inset-bottom));inset-inline-end:12px;height:min(520px,calc(100dvh - 110px))}html.wv-has-sticky-cta .wv-ai-toggle{bottom:calc(70px + env(safe-area-inset-bottom))}html.wv-has-sticky-cta .wv-ai-panel{bottom:calc(132px + env(safe-area-inset-bottom));height:min(520px,calc(100dvh - 166px))}}`;
   document.head.appendChild(style);
 
   const toggle = document.createElement('button');
+  try{if(document.querySelector('.sticky-mobile-cta'))document.documentElement.classList.add('wv-has-sticky-cta');}catch(e){}
   toggle.className = 'wv-ai-toggle'; toggle.type = 'button';
   toggle.setAttribute('aria-label', text.open); toggle.textContent = '🌙';
 
