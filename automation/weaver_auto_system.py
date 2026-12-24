@@ -32,7 +32,39 @@ BLOG_TOPICS = [
     {"title": "الإمام ابن سيرين وفن تفسير الأحلام", "cat": "التراث الإسلامي", "tags": "ابن سيرين,تفسير"},
     {"title": "رؤية النبي ﷺ في المنام", "cat": "التراث الإسلامي", "tags": "النبي,رؤيا"},
     {"title": "الثعبان في المنام", "cat": "رموز الأحلام", "tags": "ثعبان,رموز"},
+    {"title": "رؤية الماء الصافي في المنام", "cat": "رموز الأحلام", "tags": "ماء,رموز"},
+    {"title": "الطيران في المنام ودلالاته", "cat": "رموز الأحلام", "tags": "طيران,حرية"},
+    {"title": "رؤية البحر الهائج في المنام", "cat": "رموز الأحلام", "tags": "بحر,رموز"},
+    {"title": "السقوط من مكان مرتفع في المنام", "cat": "رموز الأحلام", "tags": "سقوط,قلق"},
+    {"title": "رؤية الأسنان تسقط في المنام", "cat": "رموز الأحلام", "tags": "أسنان,رموز"},
+    {"title": "رؤية المطر الغزير في المنام", "cat": "رموز الأحلام", "tags": "مطر,خير"},
+    {"title": "رؤية النار في المنام ودلالاتها", "cat": "رموز الأحلام", "tags": "نار,رموز"},
+    {"title": "رؤية القطط في المنام", "cat": "رموز الأحلام", "tags": "قطط,حيوانات"},
+    {"title": "رؤية الكلاب في المنام", "cat": "رموز الأحلام", "tags": "كلاب,حيوانات"},
+    {"title": "رؤية الزواج في المنام", "cat": "رموز الأحلام", "tags": "زواج,رموز"},
+    {"title": "رؤية الحمل في المنام", "cat": "رموز الأحلام", "tags": "حمل,رموز"},
+    {"title": "رؤية المال والذهب في المنام", "cat": "رموز الأحلام", "tags": "مال,ذهب"},
+    {"title": "رؤية البيت الجديد في المنام", "cat": "رموز الأحلام", "tags": "بيت,رموز"},
+    {"title": "رؤية السيارة في المنام", "cat": "رموز الأحلام", "tags": "سيارة,سفر"},
+    {"title": "رؤية الشعر الطويل في المنام", "cat": "رموز الأحلام", "tags": "شعر,رموز"},
+    {"title": "رؤية الدم في المنام ودلالاته", "cat": "رموز الأحلام", "tags": "دم,رموز"},
+    {"title": "رؤية القمر والنجوم في المنام", "cat": "رموز الأحلام", "tags": "قمر,نجوم"},
+    {"title": "رؤية الأشجار والحدائق في المنام", "cat": "رموز الأحلام", "tags": "أشجار,طبيعة"},
+    {"title": "رؤية الطيور في المنام", "cat": "رموز الأحلام", "tags": "طيور,حرية"},
+    {"title": "رؤية الأسماك في المنام", "cat": "رموز الأحلام", "tags": "سمك,رزق"},
+    {"title": "رؤية الامتحان في المنام", "cat": "رموز الأحلام", "tags": "امتحان,قلق"},
+    {"title": "رؤية الموتى يتكلمون في المنام", "cat": "رموز الأحلام", "tags": "موتى,رسائل"},
 ]
+
+def _topic_slug(title):
+    return title.replace(" ", "-").replace("،", "").replace("؟", "")[:50]
+
+def _topic_already_published(title):
+    """True if any blog file for this topic exists (any date). Prevents the
+    random-choice generator republishing the same 3 topics daily."""
+    blog_dir = Path(__file__).parent.parent / "blog"
+    slug = _topic_slug(title)
+    return blog_dir.is_dir() and any(blog_dir.glob(slug + "-*.html"))
 
 MARKETING_TOPICS = ["فسّر حلمك بالذكاء الاصطناعي", "جرّب تفسير الأحلام مجاناً"]
 
@@ -375,7 +407,11 @@ def save_blog_as_html(title, content, topic):
 
 def generate_daily_blog():
     print(f"\n📝 توليد مقال يومي...")
-    topic = random.choice(BLOG_TOPICS)
+    fresh = [t for t in BLOG_TOPICS if not _topic_already_published(t["title"])]
+    if not fresh:
+        print("⏭️ كل المواضيع منشورة سابقاً - تخطي النشر حتى تُضاف مواضيع جديدة")
+        return None, ""
+    topic = fresh[0]
     title = topic["title"]
     
     # Enhanced prompt for better bilingual content
@@ -400,8 +436,11 @@ def generate_daily_blog():
 - مصادر من التراث العربي والإسلامي والغربي"""
     
     content = generate_with_groq(prompt, system, max_tokens=3500)
-    if not content:
-        content = f"<h2>مقدمة</h2><p>مقال شامل عن {title} - سيتم تحديثه قريباً.</p>"
+    import re as _re2
+    plain = _re2.sub(r"<[^>]+>", " ", content or "")
+    if len(plain.split()) < 350 or (content or "").lower().count("<h2") + (content or "").count("## ") < 3:
+        print("⏭️ محتوى غير كافٍ (<350 كلمة أو <3 عناوين) - تخطي النشر بدل مقال قالب")
+        return None, ""
 
     if DB_AVAILABLE:
         try:
