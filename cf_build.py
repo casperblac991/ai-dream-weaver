@@ -107,11 +107,15 @@ def normalize_internal_links(text, rel_posix):
     text = re.sub(r'(href\s*=\s*["\'])((?:https://aidreamweaver\.store)?/app/(?:'
                   + _APP_PAGES + r'))(?=["\'#?])', r"\1\2.html", text)
     # Extensionless root links that 404 (/blog, /faq, /privacy, /terms).
-    text = re.sub(r'(href\s*=\s*["\'])/(blog|faq|privacy|terms)(?=["\'#?])',
+    text = re.sub(r'(href\s*=\s*["\'])(?:https://aidreamweaver\.store)?/(blog|faq|privacy|terms)(?=["\'#?])',
                   r"\1/\2.html", text)
     # Homepage canonical is /, not /index.html.
     text = re.sub(r'(href\s*=\s*["\'])(?:https://aidreamweaver\.store)?/index\.html(?=["\'#?])',
                   r"\1/", text)
+    text = re.sub(r'(href\s*=\s*["\'])(?:\.\./|\./)index\.html(?=["\'#?])',
+                  r"\1/", text)
+    if "/" not in rel_posix:  # bare index.html on a root page is the homepage
+        text = re.sub(r'(href\s*=\s*["\'])index\.html(?=["\'#?])', r"\1/", text)
     # Drop cache-bust ?v= from page links (duplicate URL variants);
     # asset ?v= on css/js/icons is intentional and untouched.
     def _drop_v(m):
