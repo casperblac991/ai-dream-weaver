@@ -62,7 +62,7 @@ page = r'''<!doctype html>
 </style>
 </head>
 <body><div class="bg"></div>
-<nav><a href="/" class="logo"><span class="logo-en">Weaver</span><span class="logo-ar">نَسَّاج</span></a><div class="nav-links"><a href="/">الرئيسية</a><a href="/app/community">المجتمع</a><a href="/reports/">التقارير</a><a href="/blog.html">المدونة</a></div></nav>
+<nav><a href="/" class="logo"><span class="logo-en">Weaver</span><span class="logo-ar">نَسَّاج</span></a><div class="nav-links"><a href="/">الرئيسية</a><a href="/app/community.html">المجتمع</a><a href="/reports/">التقارير</a><a href="/blog.html">المدونة</a></div></nav>
 <main class="container"><section class="hero"><h1>📚 موسوعة التقارير والمدونة</h1><p>أرشيف سريع ومنظم لتقارير الحضارات، رموز الأحلام، كتب التراث، والتحليل العلمي والنفسي.</p></section>
 <section class="tools"><input id="search" type="search" placeholder="ابحث في عناوين التقارير والرموز..." autocomplete="off"><select id="category"><option value="">كل الأقسام</option></select></section>
 <p id="status" class="status">جاري تحميل الفهرس...</p><section id="grid" class="grid" aria-live="polite"></section>

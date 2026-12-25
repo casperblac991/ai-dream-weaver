@@ -15,6 +15,7 @@ import hashlib
 import re
 import unicodedata
 from pathlib import Path
+from urllib.parse import quote
 
 # إعداد الـ logging
 logging.basicConfig(
@@ -99,11 +100,11 @@ class DailyBlogBot:
     <meta property="og:title" content="{title}">
     <meta property="og:description" content="{description}">
     <meta property="og:type" content="article">
-    <meta property="og:url" content="https://aidreamweaver.store/templates/{slug}.html">
+    <meta property="og:url" content="https://aidreamweaver.store/blog/{slug_url}.html">
     <meta property="og:image" content="https://aidreamweaver.store/og-image.jpg">
     <meta property="article:published_time" content="{published_iso}">
     <meta name="author" content="Weaver NEO MindWeave">
-    <link rel="canonical" href="https://aidreamweaver.store/templates/{slug}.html">
+    <link rel="canonical" href="https://aidreamweaver.store/blog/{slug_url}.html">
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="/css/article-template.css">
 </head>
@@ -111,9 +112,9 @@ class DailyBlogBot:
     <header>
         <nav>
             <div class="container">
-                <a href="/index.html" class="logo">🌙 نَسَّاج الأحلام</a>
+                <a href="/" class="logo">🌙 نَسَّاج الأحلام</a>
                 <ul class="nav-links">
-                    <li><a href="/index.html">الرئيسية</a></li>
+                    <li><a href="/">الرئيسية</a></li>
                     <li><a href="/blog.html">المدونة</a></li>
                     <li><a href="/app/analyze.html">تفسير حلمك</a></li>
                     <li><a href="/about.html">من نحن</a></li>
@@ -368,6 +369,7 @@ class DailyBlogBot:
                 description=description,
                 keywords=keywords,
                 slug=slug,
+                slug_url=quote(slug),
                 date=date.strftime('%Y-%m-%d'),
                 time=date.strftime('%H:%M'),
                 published_iso=date.isoformat(),
@@ -378,7 +380,7 @@ class DailyBlogBot:
             
             # حفظ الملف
             filename = f"{slug}.html"
-            templates_dir = Path(__file__).resolve().parent / 'templates'
+            templates_dir = Path(__file__).resolve().parent / 'blog'
             if (templates_dir / filename).exists():
                 logger.info(f"⏭️ {filename} موجود سابقاً - تخطي النشر")
                 return True
@@ -398,48 +400,40 @@ class DailyBlogBot:
             return False
     
     def update_blog_index(self, title, slug, description, date):
-        """تحديث صفحة فهرس المدونة"""
+        """Add the article to root blog_index.json (what blog.html renders)
+        and regenerate sitemap.xml. The old version edited
+        templates/blog.html, which is never published, so new articles
+        were orphaned: unlisted and out of the sitemap."""
         try:
-            blog_index_file = Path(__file__).resolve().parent / 'templates' / 'blog.html'
-            
-            if not blog_index_file.exists():
-                logger.warning("⚠️ ملف blog.html غير موجود")
+            root = Path(__file__).resolve().parent
+            index_file = root / 'blog_index.json'
+            data = json.loads(index_file.read_text(encoding='utf-8')) \
+                if index_file.exists() else []
+            if not isinstance(data, list):
+                data = []
+            url = f"/blog/{slug}.html"
+            if any(isinstance(x, dict) and x.get("url") == url for x in data):
+                logger.info("⏭️ المقال موجود في الفهرس - لا تكرار")
                 return
-            
-            # قراءة المحتوى الحالي
-            with open(blog_index_file, 'r', encoding='utf-8') as f:
-                content = f.read()
-
-            if f'href="{slug}.html"' in content:
-                logger.info("⏭️ بطاقة المقال موجودة في الفهرس - لا تكرار")
-                return
-            
-            # إنشاء بطاقة المقال الجديد
-            new_card = f"""
-        <article class="article-card reveal visible">
-            <div class="article-category">✦ {title}</div>
-            <h3><a href="{slug}.html">{title}</a></h3>
-            <p>{description}</p>
-            <div class="article-meta">📅 {date.strftime("%Y-%m-%d")} • 5 min read</div>
-            <a href="{slug}.html" class="read-more">اقرأ المزيد →</a>
-        </article>
-"""
-            
-            # إضافة المقال الجديد في بداية القائمة
-            if '<div class="posts-grid" id="postsGrid">' in content:
-                content = content.replace(
-                    '<div class="posts-grid" id="postsGrid">',
-                    f'<div class="posts-grid" id="postsGrid">{new_card}',
-                    1
-                )
-                
-                with open(blog_index_file, 'w', encoding='utf-8') as f:
-                    f.write(content)
-                
-                logger.info("✅ تم تحديث صفحة المدونة")
-            else:
-                logger.warning("⚠️ لم يتم العثور على posts-grid في blog.html")
-                
+            data.insert(0, {
+                "title": title, "url": url,
+                "date": date.strftime("%Y-%m-%d"),
+                "category": "تفسير الأحلام",
+                "summary": description, "lang": "ar",
+            })
+            index_file.write_text(
+                json.dumps(data, ensure_ascii=False, indent=1),
+                encoding='utf-8')
+            logger.info("✅ تم تحديث blog_index.json")
+            try:
+                import importlib.util as _ilu
+                _spec = _ilu.spec_from_file_location(
+                    "generate_sitemap", root / "scripts" / "generate_sitemap.py")
+                _mod = _ilu.module_from_spec(_spec)
+                _spec.loader.exec_module(_mod)
+                _mod.main()
+            except Exception as _e:
+                logger.warning(f"⚠️ sitemap regen failed: {_e}")
         except Exception as e:
             logger.error(f"❌ فشل تحديث فهرس المدونة: {e}")
 

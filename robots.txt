@@ -5,7 +5,6 @@ User-agent: *
 Allow: /
 
 # Public pages - high priority
-Allow: /index.html
 Allow: /feed.html
 Allow: /blog.html
 Allow: /ancient-egypt-dreams.html
@@ -16,10 +15,9 @@ Allow: /snake-dream.html
 Allow: /flying-dream.html
 Allow: /faq.html
 
-# Block private app routes from indexing
-Disallow: /app/dashboard
-Disallow: /app/login
-Disallow: /app/register
+# Private/auth app routes carry noindex (injected at build time);
+# they must stay crawlable or the noindex is never seen and the
+# URL alone can still be indexed. Only non-page routes blocked:
 Disallow: /app/logout
 Disallow: /app/settings
 Disallow: /api/
