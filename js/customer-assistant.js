@@ -16,8 +16,8 @@
     const s = String(q || '').toLowerCase();
     if (/عرض|عروض|سعر|أسعار|شراء|دفع|paypal|واتساب|offer|price|buy|pay|order|طلب/.test(s)) {
       return ar
-        ? 'عروض Weaver واضحة: التفسير المختصر مجاني (/app/analyze). التقرير الكامل PDF لحلم واحد بـ4.99 €، وباقة 5 تقارير خلال الشهر بـ14.99 €. الطلب يدوياً عبر واتساب من قسم العروض بالصفحة الرئيسية (أزرار PayPal متوقفة حالياً، ولا اشتراكات)، ويُتفق على الدفع ووقت التسليم قبل الدفع — لا وعد بتسليم فوري. كتبنا عبر Gumroad بشروطه. عروض الشركاء في /app/offers خارجية وقد تدفع عمولة للموقع، راجع شروطها أولاً.'
-        : 'Weaver offers: short interpretation is free (/app/analyze). A full PDF report is 4.99 EUR for one dream or 14.99 EUR for 5 reports in a month, ordered manually via WhatsApp from the homepage offers section (PayPal buttons are paused; no subscriptions). Payment and delivery time are agreed before you pay — no instant-delivery promise. Our books are sold by Gumroad under its terms. Partner offers at /app/offers are third-party and may pay the site a commission; check their terms first.';
+        ? 'عروض Weaver واضحة: التفسير المختصر مجاني (/app/analyze.html). التقرير الكامل PDF لحلم واحد بـ4.99 €، وباقة 5 تقارير خلال الشهر بـ14.99 €. الطلب يدوياً عبر واتساب من قسم العروض بالصفحة الرئيسية (أزرار PayPal متوقفة حالياً، ولا اشتراكات)، ويُتفق على الدفع ووقت التسليم قبل الدفع — لا وعد بتسليم فوري. كتبنا عبر Gumroad بشروطه. عروض الشركاء في /app/offers خارجية وقد تدفع عمولة للموقع، راجع شروطها أولاً.'
+        : 'Weaver offers: short interpretation is free (/app/analyze.html). A full PDF report is 4.99 EUR for one dream or 14.99 EUR for 5 reports in a month, ordered manually via WhatsApp from the homepage offers section (PayPal buttons are paused; no subscriptions). Payment and delivery time are agreed before you pay — no instant-delivery promise. Our books are sold by Gumroad under its terms. Partner offers at /app/offers are third-party and may pay the site a commission; check their terms first.';
     }
     if (/اشتراك|استرداد|refund|subscription|cancel|إلغاء/.test(s)) {
       return ar
@@ -26,13 +26,13 @@
     }
     if (/حلم|رؤيا|منام|تفسير|dream|أطير|طيران|flying/.test(s)) {
       return ar
-        ? 'اكتب حلمك بتفاصيله (من كان فيه؟ ما شعورك؟ كيف انتهى؟) وسأساعدك على قراءة رموزه بهدوء. التفسير المختصر مجاني في /app/analyze، ولتقرير كامل PDF اطلبه من قسم العروض. تذكير: التفسير للتأمل والترفيه، ليس تنبؤاً ولا نصيحة طبية أو مالية.'
-        : 'Tell me your dream in detail (who was in it, how you felt, how it ended) and I will help read its symbols calmly. Short interpretation is free at /app/analyze; a full PDF report is in the offers section. Interpretation is for reflection and entertainment, not prediction or medical/financial advice.';
+        ? 'اكتب حلمك بتفاصيله (من كان فيه؟ ما شعورك؟ كيف انتهى؟) وسأساعدك على قراءة رموزه بهدوء. التفسير المختصر مجاني في /app/analyze.html، ولتقرير كامل PDF اطلبه من قسم العروض. تذكير: التفسير للتأمل والترفيه، ليس تنبؤاً ولا نصيحة طبية أو مالية.'
+        : 'Tell me your dream in detail (who was in it, how you felt, how it ended) and I will help read its symbols calmly. Short interpretation is free at /app/analyze.html; a full PDF report is in the offers section. Interpretation is for reflection and entertainment, not prediction or medical/financial advice.';
     }
     if (/سلام|مرحب|hello|hi\b/.test(s)) return text.greeting;
     return ar
-      ? 'أقدر أساعدك في Weaver: تفسير مختصر مجاني (/app/analyze)، تقرير كامل PDF بـ4.99 € أو باقة 5 بـ14.99 € من قسم العروض، ومدونة الأحلام (/blog.html). اكتب حلمك أو سؤالك وسأجيبك.'
-      : 'I can help on Weaver: free short interpretation (/app/analyze), a full PDF report for 4.99 EUR or 5 for 14.99 EUR in the offers section, and the dream blog (/blog.html). Write your dream or question and I will answer.';
+      ? 'أقدر أساعدك في Weaver: تفسير مختصر مجاني (/app/analyze.html)، تقرير كامل PDF بـ4.99 € أو باقة 5 بـ14.99 € من قسم العروض، ومدونة الأحلام (/blog.html). اكتب حلمك أو سؤالك وسأجيبك.'
+      : 'I can help on Weaver: free short interpretation (/app/analyze.html), a full PDF report for 4.99 EUR or 5 for 14.99 EUR in the offers section, and the dream blog (/blog.html). Write your dream or question and I will answer.';
   }
 
   const style = document.createElement('style');

@@ -24,7 +24,7 @@ KEY_PAGES = [
     "/ancient-egypt-dreams.html", "/babylonian-dreams.html",
     "/greek-dream-interpretation.html", "/islamic-dream-interpretation.html",
     "/ancient-china-taoism.html", "/ancient-india-upanishads.html",
-    "/snake-dream.html", "/flying-dream.html", "/water-dream.html",
+    "/snake-dream.html", "/flying-dream.html", "/falling-dream.html", "/water-dream.html",
     "/fire-dream.html", "/death-dream.html", "/teeth-dream.html",
     "/ibn-sirin-book.html", "/artimidoros-book.html",
     "/chester-beatty-papyrus.html", "/tatir-alam-al-nabulsi.html",
@@ -56,6 +56,53 @@ def is_noindex(path):
     return "noindex" in head
 
 
+
+def orphan_articles(root, known_urls):
+    """Indexable blog/*.html missing from blog_index.json.
+
+    The article bot workflow commits only blog/ + blog.html, so its
+    blog_index.json/sitemap.xml edits never land and new articles were
+    orphaned (live but unlisted and out of the sitemap: 2026-12-24/25).
+    Recover them here so every sitemap/index rebuild includes them.
+    Noindex archive duplicates stay excluded, as before."""
+    orphans = []
+    blog = root / "blog"
+    if not blog.is_dir():
+        return orphans
+    for path in sorted(blog.glob("*.html")):
+        rel = "blog/" + path.name
+        if rel in known_urls or is_noindex(path):
+            continue
+        head = path.read_text(encoding="utf-8", errors="ignore")[:8000]
+        title_m = re.search(r"<title[^>]*>(.*?)</title>", head, re.I | re.S)
+        title = re.sub(r"\s+", " ", title_m.group(1)).strip() if title_m else path.stem
+        title = re.sub(r"\s*\|.*$", "", title).strip() or path.stem
+        desc_m = re.search(r'name="description"[^>]*content="([^"]*)"', head)
+        date_m = (re.search(r'article:published_time"[^>]*content="(20\d{2}-\d{2}-\d{2})', head)
+                  or re.search(r"(20\d{2})(\d{2})(\d{2})", path.name))
+        if date_m and len(date_m.groups()) == 3:
+            date = f"{date_m.group(1)}-{date_m.group(2)}-{date_m.group(3)}"
+        elif date_m:
+            date = date_m.group(1)
+        else:
+            date = "2026-01-01"
+        orphans.append({
+            "title": title, "url": "/" + rel, "date": date,
+            "category": "تفسير الأحلام",
+            "summary": (desc_m.group(1).strip() if desc_m else ""),
+            "lang": "ar" if re.search(r"[\u0600-\u06ff]", title) else "en",
+        })
+    orphans.sort(key=lambda a: a["date"], reverse=True)
+    return orphans
+
+
+def merged_index(root):
+    """blog_index.json entries plus recovered orphan articles."""
+    articles = json.loads((root / "blog_index.json").read_text(encoding="utf-8"))
+    known = {unquote(a["url"]).lstrip("/") for a in articles}
+    return orphan_articles(root, known) + articles
+
+
 def main():
     entries, seen = [], set()
     for rel in KEY_PAGES:
@@ -71,7 +118,7 @@ def main():
             f"  <url><loc>{escape(loc)}</loc>{alt}"
             f"<changefreq>weekly</changefreq><priority>{pri}</priority></url>")
 
-    articles = json.loads((ROOT / "blog_index.json").read_text(encoding="utf-8"))
+    articles = merged_index(ROOT)
     kept = excluded = 0
     for art in articles:
         rel = unquote(art["url"]).lstrip("/")

@@ -7,8 +7,12 @@ _config.yml (Jekyll exclude). Cloudflare Pages has no such exclude, so
 publishing the root as-is would expose them. This allowlist build is the
 equivalent guard. Run by Pages as:  python3 cf_build.py   (output: dist)
 """
+import json
+import re
 import shutil
 import sys
+from html import escape as _escape
+from urllib.parse import quote as _quote, unquote as _unquote
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -73,11 +77,115 @@ PHONE_CSS = """<style id="weaver-phone-nav-20261224">
 }
 </style>"""
 
+
+# Indexing hygiene (2026-12-25 audit): internal links must point at the
+# canonical URL directly, not at a redirect or a ?v= duplicate variant.
+# Applied to every published page at build time so the ~1,800-file blog
+# archive and future bot articles are fixed without editing each file.
+_APP_PAGES = ("analyze|community|lucid-lab|cosmic-dictionary|global-map|"
+              "personality-test|offers|login|register|dashboard|"
+              "dream-interpreter|explore")
+# Private/auth/thin app routes: crawlable (robots.txt no longer blocks
+# them) but noindex, so they cannot be indexed URL-only.
+_PRIVATE_NOINDEX = {
+    "app/login.html", "app/register.html", "app/dashboard.html",
+    "app/history.html", "app/profile.html", "app/search.html",
+    "app/stats.html", "app/trending.html", "app/index.html",
+}
+
+
+def _encode_canonical(match):
+    pre, path, post = match.group(1), match.group(2), match.group(3)
+    path = _quote(path, safe="/%:@&=~+$,;'#?")
+    return pre + "https://aidreamweaver.store" + path + post
+
+
+def normalize_internal_links(text, rel_posix):
+    text = text.replace("https://www.aidreamweaver.store",
+                        "https://aidreamweaver.store")
+    # Extensionless app links 301 to .html; link the canonical directly.
+    text = re.sub(r'(href\s*=\s*["\'])((?:https://aidreamweaver\.store)?/app/(?:'
+                  + _APP_PAGES + r'))(?=["\'#?])', r"\1\2.html", text)
+    # Extensionless root links that 404 (/blog, /faq, /privacy, /terms).
+    text = re.sub(r'(href\s*=\s*["\'])/(blog|faq|privacy|terms)(?=["\'#?])',
+                  r"\1/\2.html", text)
+    # Homepage canonical is /, not /index.html.
+    text = re.sub(r'(href\s*=\s*["\'])(?:https://aidreamweaver\.store)?/index\.html(?=["\'#?])',
+                  r"\1/", text)
+    # Drop cache-bust ?v= from page links (duplicate URL variants);
+    # asset ?v= on css/js/icons is intentional and untouched.
+    def _drop_v(m):
+        quote_ch, base, query = m.group(1), m.group(2), m.group(3)
+        params = [p for p in query.split("&") if p and not p.startswith("v=")]
+        return quote_ch + base + (("?" + "&".join(params)) if params else "")
+    text = re.sub(r'(href\s*=\s*["\'])([^"\']*\.html)\?([^"\']*)', _drop_v, text)
+    # Canonical/og:url must match the percent-encoded sitemap URL exactly.
+    text = re.sub(r'(<link[^>]+rel=["\']canonical["\'][^>]*href=["\'])'
+                  r'https://aidreamweaver\.store([^"\']*)(["\'])',
+                  _encode_canonical, text, flags=re.I)
+    text = re.sub(r'(<link[^>]+href=["\'])https://aidreamweaver\.store([^"\']*)'
+                  r'(["\'][^>]*rel=["\']canonical["\'])',
+                  _encode_canonical, text, flags=re.I)
+    text = re.sub(r'(<meta[^>]+property=["\']og:url["\'][^>]*content=["\'])'
+                  r'https://aidreamweaver\.store([^"\']*)(["\'])',
+                  _encode_canonical, text, flags=re.I)
+    if rel_posix in _PRIVATE_NOINDEX and 'name="robots"' not in text \
+            and "name='robots'" not in text and "</head>" in text:
+        text = text.replace(
+            "</head>",
+            '<meta name="robots" content="noindex,follow"></head>', 1)
+    return text
+
+
+def refresh_index_and_sitemap(dist: Path) -> None:
+    """Regenerate dist sitemap + blog index from the real inventory.
+
+    The bot workflow commits only blog/ + blog.html, so committed
+    blog_index.json/sitemap.xml go stale and new articles are orphaned.
+    Rebuilding at deploy time (orphans recovered, noindex excluded)
+    keeps both current; blog.html's crawlable noscript list is rebuilt
+    from the same indexable set."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "generate_sitemap", ROOT / "scripts" / "generate_sitemap.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    merged = mod.merged_index(ROOT)
+    (dist / "blog_index.json").write_text(
+        json.dumps(merged, ensure_ascii=False, indent=1), encoding="utf-8")
+    mod.main()  # writes ROOT/sitemap.xml from the same merged index
+    shutil.copy2(ROOT / "sitemap.xml", dist / "sitemap.xml")
+    items = []
+    for art in merged:
+        rel = _unquote(art["url"]).lstrip("/")
+        page = dist / rel
+        if not page.is_file():
+            continue
+        head = page.read_text(encoding="utf-8", errors="ignore")[:8000].lower()
+        if "noindex" in head:
+            continue
+        items.append('<li><a href="%s">%s</a></li>' % (
+            _escape(_quote(art["url"])), _escape(art["title"])))
+    blog_page = dist / "blog.html"
+    if blog_page.is_file() and items:
+        text = blog_page.read_text(encoding="utf-8", errors="ignore")
+        block = ("<!-- weaver-static-index: crawlable links to indexable "
+                 "articles (JS list above renders the same set) -->\n"
+                 "<noscript><nav aria-label=\"Articles\"><ul>"
+                 + "".join(items) + "</ul></nav></noscript>")
+        new, n = re.subn(r"<!-- weaver-static-index.*?-->\s*<noscript>.*?</noscript>",
+                         block, text, count=1, flags=re.S)
+        if n:
+            blog_page.write_text(new, encoding="utf-8")
+    print(f"index/sitemap refreshed: {len(merged)} index entries, "
+          f"{len(items)} crawlable article links")
+
+
 def apply_phone_fix(dist: Path) -> int:
     changed = 0
     for page in dist.rglob("*.html"):
         text = page.read_text(encoding="utf-8", errors="ignore")
-        new = text
+        new = normalize_internal_links(text, page.relative_to(dist).as_posix())
         # Cache-bust the assistant so phones pick up its new positioning.
         new = new.replace("customer-assistant.js?v=20261221",
                           "customer-assistant.js?v=20261224p")
@@ -173,6 +281,10 @@ def main() -> int:
     if copied > MAX_FILES:
         print(f"FAIL: {copied} files exceeds safe limit {MAX_FILES}")
         return 1
+    try:
+        refresh_index_and_sitemap(DIST)
+    except Exception as exc:  # never take the site down over the sitemap
+        print(f"WARN: index/sitemap refresh failed: {exc}")
     fixed = apply_phone_fix(DIST)
     print(f"OK: dist/ ready with {copied} public files, phone fix on {fixed} pages")
     return 0

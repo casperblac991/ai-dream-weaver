@@ -12,6 +12,7 @@ import schedule
 import time
 from datetime import datetime, date
 from pathlib import Path
+from urllib.parse import quote as _quote
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
@@ -192,7 +193,7 @@ def save_blog_as_html(title, content, topic):
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{title} | Weaver نَسَّاج</title>
     <meta name="description" content="{summary[:150]}">
-    <link rel="canonical" href="{SITE_URL}/blog/{filename}">
+    <link rel="canonical" href="{SITE_URL}/blog/{_quote(filename)}">
     <meta property="article:published_time" content="{date.today().isoformat()}">
     <link rel="stylesheet" href="/css/article-template.css">
     <script src="/js/consent.js" data-ga-id="G-0KEHTRWRYB"></script>
@@ -404,6 +405,18 @@ def save_blog_as_html(title, content, topic):
         "url": f"/blog/{filename}",
         "image": None
     })
+    # Keep sitemap.xml current with the new article (the workflow may
+    # not commit it; cf_build also regenerates it at deploy time).
+    try:
+        import importlib.util as _ilu
+        _spec = _ilu.spec_from_file_location(
+            "generate_sitemap",
+            Path(__file__).parent.parent / "scripts" / "generate_sitemap.py")
+        _mod = _ilu.module_from_spec(_spec)
+        _spec.loader.exec_module(_mod)
+        _mod.main()
+    except Exception as _e:
+        print(f"⚠️ sitemap regen failed: {_e}")
 
 def generate_daily_blog():
     print(f"\n📝 توليد مقال يومي...")
