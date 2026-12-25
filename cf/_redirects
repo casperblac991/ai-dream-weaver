@@ -2,6 +2,7 @@
 # so map directory URLs to their index.html without redirecting .html.
 / /index.html 200
 /*/ /:splat/index.html 200
+
 # Extensionless app links (homepage nav) 404 without trailing slash:
 # send them to the .html canonical used in sitemap/canonical tags.
 /app/analyze /app/analyze.html 301
@@ -16,6 +17,7 @@
 /app/dashboard /app/dashboard.html 301
 /app/dream-interpreter /app/dream-interpreter.html 301
 /app/explore /app/explore.html 301
+
 # Legacy extensionless root links (were 404): send to the .html canonical.
 /blog /blog.html 301
 /faq /faq.html 301
@@ -23,3 +25,8 @@
 /terms /terms.html 301
 /about /about.html 301
 /feed /feed.html 301
+
+# Free dream journal lives at the root; legacy /app/ variants 404ed.
+/app/free-dream-journal /free-dream-journal.html 301
+/app/free-dream-journal.html /free-dream-journal.html 301
+/free-dream-journal /free-dream-journal.html 301
