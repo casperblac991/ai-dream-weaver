@@ -31,7 +31,7 @@ KEY_PAGES = [
     "/freud-dreams.html", "/rem-sleep-dreams.html", "/lucid-dreaming.html",
     "/app/analyze.html", "/app/offers.html", "/app/cosmic-dictionary.html",
     "/app/lucid-lab.html", "/app/personality-test.html", "/app/global-map.html",
-    "/free-dream-journal.html", "/dream-card.html",
+    "/free-dream-journal.html", "/dream-card.html", "/dream-image.html",
 ]
 
 
@@ -66,7 +66,7 @@ def main():
         loc = BASE + rel
         seen.add(loc)
         alt = hreflang_alts(path)
-        pri = "1.0" if rel == "/" else "0.9" if rel in ("/free-dream-journal.html", "/dream-card.html") else "0.8" if rel.startswith("/app/") or rel == "/blog.html" else "0.7"
+        pri = "1.0" if rel == "/" else "0.9" if rel in ("/free-dream-journal.html", "/dream-card.html", "/dream-image.html") else "0.8" if rel.startswith("/app/") or rel == "/blog.html" else "0.7"
         entries.append(
             f"  <url><loc>{escape(loc)}</loc>{alt}"
             f"<changefreq>weekly</changefreq><priority>{pri}</priority></url>")
