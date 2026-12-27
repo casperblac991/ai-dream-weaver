@@ -11,11 +11,12 @@
 /articles /blog.html 301
 /app/ / 301
 /app/index.html / 301
-# Legacy /blog/<slug> and /blog/<slug>/ (blog cards once linked the
-# extensionless form; ~1,400 meta-refresh stubs): 301 to the .html
-# canonical in the sitemap instead. New articles get this for free.
+# Legacy /blog/<slug>/ (blog cards once linked the extensionless
+# form; ~1,400 meta-refresh stubs): 301 to the .html canonical in
+# the sitemap instead. NOTE: no /blog/:slug rule — a placeholder
+# also matches the dot, so it would loop canonical .html URLs to
+# .html.html (verified live 2026-12-27, reverted same hour).
 /blog/:slug/ /blog/:slug.html 301
-/blog/:slug /blog/:slug.html 301
 # Legacy root aliases (login/ etc. stubs only answered with a slash;
 # the extensionless form 404ed): 301 straight to the real page.
 /login/ /app/login.html 301
