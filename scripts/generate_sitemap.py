@@ -43,9 +43,18 @@ def hreflang_alts(path):
         return ""
     alts = re.findall(
         r'<link[^>]+hreflang=["\'](ar|en|x-default)["\'][^>]*href=["\']([^"\']+)', head)
+    # Sitemap alternates must be canonical URLs themselves: never emit
+    # a www/http variant (301s to apex) or an off-site/query variant.
+    cleaned = []
+    for lang, href in alts:
+        href = href.replace("https://www.aidreamweaver.store", BASE)
+        href = href.replace("http://www.aidreamweaver.store", BASE)
+        href = href.replace("http://aidreamweaver.store", BASE)
+        if href.startswith(BASE + "/") and "?lang=" not in href:
+            cleaned.append((lang, href))
     return "".join(
         f'<xhtml:link rel="alternate" hreflang="{lang}" href="{escape(href)}"/>'
-        for lang, href in alts if "?lang=" not in href)
+        for lang, href in cleaned)
 
 
 def is_noindex(path):

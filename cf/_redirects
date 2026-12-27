@@ -1,6 +1,43 @@
 # Workers Static Assets html_handling:"none" serves exact files only,
 # so map directory URLs to their index.html without redirecting .html.
+# Specific 301s come before the /*/ rewrite: first match wins, and a
+# real 301 consolidates faster than the meta-refresh alias stubs
+# (generate_static_aliases.py) those directory URLs used to serve.
 / /index.html 200
+/blog/ /blog.html 301
+/blog/index.html /blog.html 301
+/blog/index /blog.html 301
+/articles/ /blog.html 301
+/articles /blog.html 301
+/app/ / 301
+/app/index.html / 301
+# Legacy /blog/<slug> and /blog/<slug>/ (blog cards once linked the
+# extensionless form; ~1,400 meta-refresh stubs): 301 to the .html
+# canonical in the sitemap instead. New articles get this for free.
+/blog/:slug/ /blog/:slug.html 301
+/blog/:slug /blog/:slug.html 301
+# Legacy root aliases (login/ etc. stubs only answered with a slash;
+# the extensionless form 404ed): 301 straight to the real page.
+/login/ /app/login.html 301
+/login /app/login.html 301
+/register/ /app/register.html 301
+/register /app/register.html 301
+/signup/ /app/register.html 301
+/signup /app/register.html 301
+/dashboard/ /app/dashboard.html 301
+/dashboard /app/dashboard.html 301
+/contact/ /app/contact.html 301
+/contact /app/contact.html 301
+/creators/ /app/explore.html 301
+/creators /app/explore.html 301
+/prompt-lab/ /app/dream-interpreter.html 301
+/prompt-lab /app/dream-interpreter.html 301
+/trending/ /app/trending.html 301
+/trending /app/trending.html 301
+/dream-feed/ /app/dream-feed.html 301
+/dream-feed /app/dream-feed.html 301
+/cart/ /shop.html 301
+/cart /shop.html 301
 /*/ /:splat/index.html 200
 
 # Extensionless app links (homepage nav) 404 without trailing slash:
