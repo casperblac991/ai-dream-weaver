@@ -109,7 +109,7 @@ function applyLang(){
 }
 function updateCount(){$("count").textContent=String(dream.value.length)}
 dream.addEventListener("input",updateCount);
-$("langBtn").onclick=function(){lang=lang==="ar"?"en":"ar";history.replaceState(null,"","?lang="+lang);applyLang()};
+$("langBtn").onclick=function(){lang=lang==="ar"?"en":"ar";var u=new URL(location.href);u.searchParams.set("lang",lang);history.replaceState(null,"",u.pathname+u.search+u.hash);applyLang()};
 function fail(msg){status.textContent=msg;status.className="err";btn.disabled=false}
 var BLOCK=[/نبي|رسول الله|محمد\s*ﷺ|prophet\s+muhammad/i,/عاري|عارية|جنس|إباح|اغتصاب|nude|naked|sexual|porn|rape/i,/طفل|طفلة|قاصر|child|minor|underage/i,/انتحار|اقتل نفسي|suicide|self[-\s]?harm/i,/دماء|ذبح|قتل|جثة|gore|behead|murder|corpse/i,/داعش|إرهاب|terrorist|isis/i];
 function personal(s){return /[^\s@]+@[^\s@]+\.[^\s@]+/.test(s)||/(\+?\d[\s-]?){8,}\d/.test(s)||/\b\d{6,}\b/.test(s)}
