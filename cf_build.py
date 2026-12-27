@@ -300,6 +300,31 @@ def main() -> int:
     if copied > MAX_FILES:
         print(f"FAIL: {copied} files exceeds safe limit {MAX_FILES}")
         return 1
+    # Legacy /blog/<slug>/ alias stubs: generate_static_aliases.py
+    # created them for the old archive, but the article bot never
+    # reruns it, so new articles 404ed in directory form. Generate
+    # any missing stub at build time (meta-refresh + canonical to
+    # the .html URL in the sitemap; never an article itself).
+    stubs = 0
+    for art in (DIST / "blog").glob("*.html"):
+        if art.name == "index.html":
+            continue
+        stub = DIST / "blog" / art.stem / "index.html"
+        if stub.exists():
+            continue
+        stub.parent.mkdir(parents=True, exist_ok=True)
+        target = "/blog/" + art.name
+        stub.write_text(
+            '<!doctype html><html lang="ar" dir="rtl"><head>'
+            '<meta charset="utf-8"><meta name="robots" content="noindex">'
+            f'<link rel="canonical" href="https://aidreamweaver.store{_quote(target)}">'
+            f'<title>{_escape(art.stem)}</title>'
+            f'<meta http-equiv="refresh" content="0;url={_escape(_quote(target))}">'
+            f'<script>location.replace({_quote(target)!r});</script></head>'
+            f'<body><a href="{_escape(_quote(target))}">فتح الصفحة</a></body></html>\n',
+            encoding="utf-8")
+        stubs += 1
+    print(f"blog alias stubs generated: {stubs}")
     try:
         refresh_index_and_sitemap(DIST)
     except Exception as exc:  # never take the site down over the sitemap
