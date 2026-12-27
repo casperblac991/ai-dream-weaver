@@ -103,11 +103,26 @@ def _encode_canonical(match):
 def normalize_internal_links(text, rel_posix):
     text = text.replace("https://www.aidreamweaver.store",
                         "https://aidreamweaver.store")
+    text = text.replace("http://www.aidreamweaver.store",
+                        "https://aidreamweaver.store")
+    text = text.replace("http://aidreamweaver.store",
+                        "https://aidreamweaver.store")
+    # Legacy free-journal location 301s to the root canonical.
+    text = re.sub(r'(href\s*=\s*["\'])(?:https://aidreamweaver\.store)?/app/free-dream-journal(?:\.html)?(?=["\'#?])',
+                  r"\1/free-dream-journal.html", text)
+    # Directory/trailing-slash forms 301 (or meta-refresh via alias
+    # stubs) to the .html canonical; link the canonical directly.
+    text = re.sub(r'(href\s*=\s*["\'])(?:https://aidreamweaver\.store)?/blog/([^"\'/]+)/(?=["\'#?])',
+                  r"\1/blog/\2.html", text)
+    text = re.sub(r'(href\s*=\s*["\'])(?:https://aidreamweaver\.store)?/(?:blog|articles)/?(?=["\'#?])',
+                  r"\1/blog.html", text)
+    text = re.sub(r'(href\s*=\s*["\'])(?:https://aidreamweaver\.store)?/app/(?=["\'#?])',
+                  r"\1/", text)
     # Extensionless app links 301 to .html; link the canonical directly.
     text = re.sub(r'(href\s*=\s*["\'])((?:https://aidreamweaver\.store)?/app/(?:'
                   + _APP_PAGES + r'))(?=["\'#?])', r"\1\2.html", text)
     # Extensionless root links that 404 (/blog, /faq, /privacy, /terms).
-    text = re.sub(r'(href\s*=\s*["\'])(?:https://aidreamweaver\.store)?/(blog|faq|privacy|terms)(?=["\'#?])',
+    text = re.sub(r'(href\s*=\s*["\'])(?:https://aidreamweaver\.store)?/(blog|faq|privacy|terms|about|feed|free-dream-journal)(?=["\'#?])',
                   r"\1/\2.html", text)
     # Homepage canonical is /, not /index.html.
     text = re.sub(r'(href\s*=\s*["\'])(?:https://aidreamweaver\.store)?/index\.html(?=["\'#?])',
