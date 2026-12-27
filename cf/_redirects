@@ -16,7 +16,9 @@
 # the sitemap instead. NOTE: no /blog/:slug rule — a placeholder
 # also matches the dot, so it would loop canonical .html URLs to
 # .html.html (verified live 2026-12-27, reverted same hour).
-/blog/:slug/ /blog/:slug.html 301
+# Placeholder form also did not match live; splat form does
+# (same shape as the /*/ rewrite below).
+/blog/*/ /blog/:splat.html 301
 # Legacy root aliases (login/ etc. stubs only answered with a slash;
 # the extensionless form 404ed): 301 straight to the real page.
 /login/ /app/login.html 301
