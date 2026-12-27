@@ -79,6 +79,8 @@ def orphan_articles(root, known_urls):
     if not blog.is_dir():
         return orphans
     for path in sorted(blog.glob("*.html")):
+        if path.name == "index.html":
+            continue  # redirect stub to /blog.html, never an article
         rel = "blog/" + path.name
         if rel in known_urls or is_noindex(path):
             continue
@@ -133,7 +135,7 @@ def main():
         rel = unquote(art["url"]).lstrip("/")
         path = ROOT / rel
         loc = BASE + quote(art["url"])
-        if loc in seen:
+        if loc in seen or rel == "blog/index.html":
             continue
         if not path.exists() or is_noindex(path):
             excluded += 1  # noindex archive/duplicate: stays live for readers, out of sitemap
