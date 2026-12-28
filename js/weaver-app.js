@@ -25,7 +25,7 @@
       (document.head || document.documentElement).appendChild(cs);
     }
     if (!document.querySelector('script[src*="customer-assistant"]') && !window.__weaverAssistantLoaded) {
-      var as = document.createElement('script'); as.src = '/js/customer-assistant.js'; as.defer = true;
+      var as = document.createElement('script'); as.src = '/js/customer-assistant.js?v=20261228b'; as.defer = true;
       (document.head || document.documentElement).appendChild(as);
     }
   } catch (e) { /* non-fatal */ }
