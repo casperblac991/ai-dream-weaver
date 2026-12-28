@@ -93,7 +93,7 @@
   }
   try { new MutationObserver(applyAssistantLang).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch {}
   let history = [];
-  try { history = JSON.parse(localStorage.getItem('weaver-ai-chat-v1') || '[]').slice(-12); } catch { history = []; }
+  try { history = JSON.parse(localStorage.getItem('weaver-ai-chat-v1') || '[]').filter(m=>!m.lang||m.lang===(ar?'ar':'en')).slice(-12); } catch { history = []; }
 
   function addMessage(role, content, extra = '') {
     const el = document.createElement('div');
@@ -117,16 +117,16 @@
     input.value = '';
     addMessage('user', question);
     const prior = history.slice(-6);
-    history.push({ role: 'user', content: question });
+    history.push({ role: 'user', content: question, lang: ar?'ar':'en' });
     input.disabled = send.disabled = true;
     const pending = addMessage('assistant', text.loading, 'status');
-    let answer;
+    let answer; const oneSentence=/one sentence|single sentence|جملة واحدة|بجملة/i.test(question); const trim1=a=>{if(!oneSentence)return a;const m=String(a).match(/^[^.!؟?\n]+[.!؟?]?/);return m?m[0].trim():a;};
     // Offers/prices/ordering are answered locally: deterministic and honest
     // (the shared AI fallback has claimed PayPal buttons / 1-hour delivery).
     if (/عرض|عروض|سعر|أسعار|شراء|دفع|paypal|واتساب|offer|price|buy|pay|order|طلب|اشتراك|استرداد|refund|subscription|cancel|إلغاء/i.test(question)) {
-      answer = localAnswer(question);
+      answer = trim1(localAnswer(question));
       pending.remove();
-      history.push({ role: 'assistant', content: answer });
+      history.push({ role: 'assistant', content: answer, lang: ar?'ar':'en' });
       try { localStorage.setItem('weaver-ai-chat-v1', JSON.stringify(history.slice(-12))); } catch { /* optional */ }
       addMessage('assistant', answer);
       input.disabled = send.disabled = false;
@@ -138,16 +138,16 @@
         method: 'POST',
         signal: AbortSignal.timeout(20000),
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: question, language: ar ? 'ar' : 'en', site: 'weaver', history: prior }),
+        body: JSON.stringify({ message: oneSentence?question+' Answer in exactly one sentence.':question, language: ar ? 'ar' : 'en', site: 'weaver', history: prior }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || !data.answer) throw new Error('unavailable');
-      answer = data.answer;
+      answer = trim1(data.answer);
     } catch {
-      answer = localAnswer(question);
+      answer = trim1(localAnswer(question));
     }
     pending.remove();
-    history.push({ role: 'assistant', content: answer });
+    history.push({ role: 'assistant', content: answer, lang: ar?'ar':'en' });
     try { localStorage.setItem('weaver-ai-chat-v1', JSON.stringify(history.slice(-12))); } catch { /* optional */ }
     addMessage('assistant', answer);
     input.disabled = send.disabled = false;
