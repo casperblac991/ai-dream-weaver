@@ -53,7 +53,7 @@ function applyLang(l){LANG=l;document.documentElement.lang=l;document.documentEl
 document.querySelectorAll('[data-ar]').forEach(el=>{el.innerHTML=el.dataset[l]});
 document.querySelectorAll('[data-ar-ph]').forEach(el=>{el.placeholder=l==='ar'?el.dataset.arPh:el.dataset.enPh});
 const b=document.getElementById('langToggle');if(b)b.textContent=l==='ar'?'EN':'Arabic';
-if(window.WeaverApp)WeaverApp.setLang(l);if(window.onLang)onLang(l);}
+if(window.WeaverApp)WeaverApp.setLang(l);if(window.onLang)onLang(l);try{var _r=document.getElementById('result'),_d2=document.getElementById('dream');if(_r&&_d2&&_r.style.display!=='none'&&_r.textContent.trim()&&_d2.value.trim()&&window.WeaverDream){var _local=window.WeaverDream.interpret(_d2.value.trim(),l);_r.textContent=typeof _local==='string'?_local:((_local&&(_local.text||_local.result||_local.interpretation))||_r.textContent);_r.setAttribute('lang',l);_r.dir=l==='ar'?'rtl':'ltr';var _c=document.getElementById('chips');if(_c&&_local&&_local.symbols)_c.innerHTML=_local.symbols.map(function(s){return '<a class="chip" href="/app/cosmic-dictionary.html?q='+encodeURIComponent(l==='ar'?s.ar:s.en)+'">'+s.icon+' '+(l==='ar'?s.ar:s.en)+'</a>';}).join('');}var _e=document.getElementById('error');if(_e&&_e.textContent.trim())_e.textContent=l==='ar'?'رجاءً اكتب الحلم أولاً.':'Please write your dream first.';}catch(e){}}
 function toggleLang(){applyLang(LANG==='ar'?'en':'ar')}
 document.addEventListener('DOMContentLoaded',()=>applyLang(LANG));</script><script>
 const EX={ar:['رأيت أنني أطير فوق البحر','حلمت بثعبان كبير في بيتي','رأيت مطراً غزيراً وباباً مفتوحاً','سقطت من مكان مرتفع واستيقظت'],
