@@ -49,20 +49,61 @@ MAX_FILES = 19000            # Pages Free limit is 20,000 files/site
 MAX_FILE_BYTES = 24 * 1024 * 1024  # Pages limit is 25 MiB/file
 
 
-# Phone visual QA 2026-12-24 (weaver-phone-nav-20261224): one shared fix for
-# every published page instead of patching pages one by one. Compact sticky
-# nav (links in one swipeable row, duplicate CTA hidden on phones), compact
-# sticky CTA, bottom padding + scroll padding so fixed bars never hide the
-# last buttons, and the same compact nav for touch widths up to 1200px
-# (phones reporting a desktop-like CSS width).
-PHONE_CSS = """<style id="weaver-phone-nav-20261224">
+# Header QA 2026-12-28 (weaver-header-20261228): one shared fix for every
+# published page instead of patching pages one by one. The EN nav (12 links
+# + auth + logo + language + CTA, ~2,100px) wrapped into 3-4 sticky rows at
+# desktop widths and hard-clipped labels ("Cosmic Dictionar...") on phones,
+# with the fade on the wrong edge in LTR. Now, by design: row 1 = logo +
+# language + CTA, row 2 = links in ONE nowrap row (fully visible where they
+# fit, swipeable with an inline-end fade + chevron where they do not); a
+# single row only at >=1700px where everything genuinely fits. Same compact
+# treatment for the analyze-page nav (its language button went full-width
+# on coarse-pointer widths) and the blog topbar. Phone rules kept: compact
+# sticky CTA, bottom/scroll padding so fixed bars never hide buttons, and
+# compact nav for touch widths up to 1200px (desktop-like CSS width).
+PHONE_CSS = """<style id="weaver-header-20261228">
+/* --- shared nav (home + every .nav-links page), all widths --- */
+nav:has(>.nav-links){flex-wrap:wrap!important;row-gap:.3rem!important;padding:.55rem 1rem!important;gap:.3rem .6rem!important}
+nav:has(>.nav-links) .logo{flex:none;margin-inline-end:auto;font-size:1.2rem!important}
+nav:has(>.nav-links) .lang-btns{flex:none;flex-wrap:nowrap}
+nav:has(>.nav-links) .nav-cta{flex:none;white-space:nowrap;padding:.4rem .85rem!important}
+nav:has(>.nav-links) .nav-links{order:3;flex-basis:100%;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:.25rem;gap:.55rem!important}
+nav:has(>.nav-links) .nav-links a{white-space:nowrap;flex:none;font-size:.82rem!important;padding:.3rem .1rem}
+nav:has(>.nav-links) .auth-buttons{flex:none;flex-wrap:nowrap;margin:0}
+nav:has(>.nav-links) .btn-login,nav:has(>.nav-links) .btn-signup{white-space:nowrap;padding:.3rem .7rem!important;font-size:.8rem!important}
+/* scroll affordance on the inline-END edge, correct in both directions */
+html[dir="ltr"] nav:has(>.nav-links) .nav-links.wv-scrollable{mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent);-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent)}
+html[dir="rtl"] nav:has(>.nav-links) .nav-links.wv-scrollable{mask-image:linear-gradient(to left,#000 calc(100% - 34px),transparent);-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 34px),transparent)}
+nav:has(>.nav-links) .nav-links.wv-scrollable::after{content:'';position:sticky;inset-inline-end:24px;flex:none;align-self:center;width:9px;height:9px;border-top:3px solid #ffd166;border-right:3px solid #ffd166;filter:drop-shadow(0 0 3px #050210);transform:rotate(45deg);margin-inline:.2rem}
+html[dir="rtl"] nav:has(>.nav-links) .nav-links.wv-scrollable::after{transform:rotate(-135deg)}
+/* single row only where logo+links+language+CTA genuinely fit */
+@media(min-width:1700px){
+ nav:has(>.nav-links){flex-wrap:nowrap!important}
+ nav:has(>.nav-links) .logo{margin-inline-end:0}
+ nav:has(>.nav-links) .nav-links{order:0;flex:1 1 auto;flex-basis:auto;min-width:0}
+}
+/* --- analyze-page nav: logo + link row + language button --- */
+nav:has(>div>#langToggle){flex-wrap:wrap!important;gap:.35rem .8rem!important;padding:.6rem 1rem!important}
+nav:has(>div>#langToggle) .logo{flex:none;white-space:nowrap}
+nav:has(>div>#langToggle)>div{display:flex;align-items:center;flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:.2rem}
+nav:has(>div>#langToggle)>div a{white-space:nowrap;flex:none;margin-inline-end:.85rem!important}
+nav:has(>div>#langToggle) #langToggle{order:-1;flex:none;margin-inline-end:.85rem!important;width:auto!important;display:inline-block!important;margin-top:0!important;margin-bottom:0!important;margin-inline-start:0!important;padding:.4rem .9rem!important;white-space:nowrap}
+html[dir="ltr"] nav:has(>div>#langToggle)>div.wv-scrollable{mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent);-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent)}
+html[dir="rtl"] nav:has(>div>#langToggle)>div.wv-scrollable{mask-image:linear-gradient(to left,#000 calc(100% - 30px),transparent);-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 30px),transparent)}
+/* --- blog topbar --- */
+.wv-topbar .wv-logo,.wv-topbar #langToggle{flex:none;white-space:nowrap}
+.wv-topbar nav a{flex:none}
+/* --- phone / coarse-pointer widths --- */
 @media(max-width:900px),(max-width:1200px) and (pointer:coarse),(max-width:1200px) and (hover:none){
- nav:has(>.nav-links){padding:.45rem .7rem!important;gap:.35rem .5rem!important;row-gap:.35rem!important}
+ nav:has(>.nav-links){padding:.45rem .7rem!important}
  nav:has(>.nav-links) .logo{font-size:1.05rem!important}
- nav:has(>.nav-links) .nav-links{order:3;flex-basis:100%;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:.15rem;mask-image:linear-gradient(to left,transparent,#000 18px);-webkit-mask-image:linear-gradient(to left,transparent,#000 18px)}
+ nav:has(>.nav-links) .nav-links{scrollbar-width:none;padding-bottom:.15rem}
  nav:has(>.nav-links) .nav-links::-webkit-scrollbar{display:none}
- nav:has(>.nav-links) .nav-links a{white-space:nowrap;font-size:.8rem!important;padding:.3rem .15rem}
- nav:has(>.nav-links) .auth-buttons{flex:none}
+ nav:has(>.nav-links) .nav-links a{font-size:.8rem!important;padding:.3rem .15rem}
+ /* analyze header scrolls away on phones instead of bloating sticky */
+ nav:has(>div>#langToggle){position:static!important;padding:.55rem .7rem!important}
+ nav:has(>div>#langToggle)>div{order:3;flex-basis:100%;scrollbar-width:none}
+ nav:has(>div>#langToggle)>div::-webkit-scrollbar{display:none}
  .wv-topbar{padding:.55rem .7rem!important;gap:.4rem!important}
  .wv-topbar nav{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-width:none;padding-bottom:.15rem}
  .wv-topbar nav::-webkit-scrollbar{display:none}
@@ -77,6 +118,18 @@ PHONE_CSS = """<style id="weaver-phone-nav-20261224">
 }
 </style>"""
 
+# Marks a header link row .wv-scrollable only when it truly overflows, so
+# the fade + chevron affordance never appears on a row that already fits
+# (and never fades a fully-visible last label). Re-checked on resize and
+# on language switch (EN labels are longer than AR ones).
+HEADER_JS = """<script id="weaver-header-js-20261228">
+(function(){function mark(){var rows=document.querySelectorAll('.nav-links');var lt=document.getElementById('langToggle');
+if(lt&&lt.parentElement&&lt.parentElement.tagName==='DIV')rows=[].concat([].slice.call(rows),[lt.parentElement]);
+rows.forEach(function(r){r.classList.toggle('wv-scrollable',r.scrollWidth>r.clientWidth+4);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark);else mark();
+window.addEventListener('resize',mark);
+new MutationObserver(function(){setTimeout(mark,60);}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});})();
+</script>"""
 
 # Indexing hygiene (2026-12-25 audit): internal links must point at the
 # canonical URL directly, not at a redirect or a ?v= duplicate variant.
@@ -210,8 +263,10 @@ def apply_phone_fix(dist: Path) -> int:
                           "customer-assistant.js?v=20261224p")
         new = new.replace("customer-assistant.js?v=20261222f",
                           "customer-assistant.js?v=20261224p")
-        if "weaver-phone-nav-20261224" not in new and "</head>" in new:
+        if "weaver-header-20261228" not in new and "</head>" in new:
             new = new.replace("</head>", PHONE_CSS + "</head>", 1)
+        if "weaver-header-js-20261228" not in new and "</body>" in new:
+            new = new.replace("</body>", HEADER_JS + "</body>", 1)
         if new != text:
             page.write_text(new, encoding="utf-8")
             changed += 1
