@@ -53,7 +53,9 @@
     .wv-ai-input{min-width:0;flex:1;padding:10px 11px;border:1px solid rgba(236,72,153,.4);border-radius:10px;background:#1a0f38;color:#fff;font:inherit;font-size:16px;outline:none}
     .wv-ai-send{padding:9px 12px;border:0;border-radius:10px;background:#ec4899;color:#fff;font:inherit;font-weight:800;cursor:pointer}
     .wv-ai-send:disabled,.wv-ai-input:disabled{opacity:.58;cursor:not-allowed}
-    @media(max-width:768px){.wv-ai-toggle{bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-end:14px;width:52px;height:52px;font-size:22px}.wv-ai-panel{bottom:calc(76px + env(safe-area-inset-bottom));inset-inline-end:12px;height:min(520px,calc(100dvh - 110px))}html.wv-has-sticky-cta .wv-ai-toggle{bottom:calc(70px + env(safe-area-inset-bottom))}html.wv-has-sticky-cta .wv-ai-panel{bottom:calc(132px + env(safe-area-inset-bottom));height:min(520px,calc(100dvh - 166px))}}`;
+    @media(max-width:768px){.wv-ai-toggle{bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-end:14px;width:52px;height:52px;font-size:22px}.wv-ai-panel{bottom:calc(76px + env(safe-area-inset-bottom));inset-inline-end:12px;height:min(520px,calc(100dvh - 110px))}html.wv-has-sticky-cta .wv-ai-toggle{bottom:calc(70px + env(safe-area-inset-bottom))}html.wv-has-sticky-cta .wv-ai-panel{bottom:calc(132px + env(safe-area-inset-bottom));height:min(520px,calc(100dvh - 166px))}}
+    /* weaver-assistant-after-hero-20261228: on touch <=1200px the floating toggle stays hidden above the fold so it never covers hero CTA/content; it appears after scrolling past the hero (or when opened from an in-page button). */
+    @media(max-width:1200px) and (pointer:coarse){.wv-ai-toggle{opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .25s,transform .25s}html.wv-past-hero .wv-ai-toggle,html.wv-ai-open .wv-ai-toggle{opacity:1;pointer-events:auto;transform:none}html.wv-has-sticky-cta .wv-ai-toggle{bottom:calc(70px + env(safe-area-inset-bottom))}html.wv-has-sticky-cta .wv-ai-panel{bottom:calc(132px + env(safe-area-inset-bottom));height:min(520px,calc(100dvh - 166px))}}`;
   document.head.appendChild(style);
 
   const toggle = document.createElement('button');
@@ -106,7 +108,8 @@
   if (!history.length) addMessage('assistant', text.greeting);
   else history.forEach((m) => addMessage(m.role, m.content));
 
-  toggle.addEventListener('click', () => { panel.classList.toggle('is-open'); if (panel.classList.contains('is-open')) input.focus(); });
+  try{var _hero=document.querySelector('.hero');if(_hero&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){document.documentElement.classList.toggle('wv-past-hero',!e.isIntersecting&&e.boundingClientRect.top<0);});},{threshold:0}).observe(_hero);}else{var _onScroll=function(){document.documentElement.classList.toggle('wv-past-hero',window.scrollY>520);};window.addEventListener('scroll',_onScroll,{passive:true});_onScroll();}}catch(e){}
+  toggle.addEventListener('click', () => { panel.classList.toggle('is-open'); document.documentElement.classList.toggle('wv-ai-open',panel.classList.contains('is-open')); if (panel.classList.contains('is-open')) input.focus(); });
   panel.querySelector('.wv-ai-close').addEventListener('click', () => panel.classList.remove('is-open'));
   panel.querySelectorAll('.wv-ai-chip').forEach((chip) => chip.addEventListener('click', () => { input.value = chip.textContent; form.requestSubmit(); }));
 
