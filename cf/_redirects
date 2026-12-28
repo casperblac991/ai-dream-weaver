@@ -69,3 +69,26 @@
 /app/free-dream-journal /free-dream-journal.html 301
 /app/free-dream-journal.html /free-dream-journal.html 301
 /free-dream-journal /free-dream-journal.html 301
+
+# Clean URLs for root/app pages (QA 2026-12-28)
+/dream-image /dream-image.html 301
+/dream-symbols /dream-symbols.html 301
+/water-dream /water-dream.html 301
+/snake-dream /snake-dream.html 301
+/teeth-dream /teeth-dream.html 301
+/falling-dream /falling-dream.html 301
+/fire-dream /fire-dream.html 301
+/flying-dream /flying-dream.html 301
+/death-dream /death-dream.html 301
+/lucid-dreaming /lucid-dreaming.html 301
+/dream-experience /dream-experience.html 301
+/dream-card /dream-card.html 301
+/search /search.html 301
+/app/faq /app/faq.html 301
+/app/contact /app/contact.html 301
+/app/history /app/history.html 301
+/app/profile /app/profile.html 301
+/app/search /app/search.html 301
+/app/stats /app/stats.html 301
+/app/trending /app/trending.html 301
+/app/dream-interpreter.html /app/analyze.html 301
