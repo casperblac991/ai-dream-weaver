@@ -83,15 +83,23 @@ html[dir="rtl"] nav:has(>.nav-links) .nav-links.wv-scrollable::after{transform:r
  nav:has(>.nav-links) .nav-links{order:0;flex:1 1 auto;flex-basis:auto;min-width:0}
 }
 /* --- analyze-page nav: logo + link row + language button --- */
-nav:has(>div>#langToggle){flex-wrap:wrap!important;gap:.35rem .8rem!important;padding:.6rem 1rem!important}
-nav:has(>div>#langToggle) .logo{flex:none;white-space:nowrap}
-nav:has(>div>#langToggle)>div{display:flex;align-items:center;flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:.2rem}
-nav:has(>div>#langToggle)>div a{white-space:nowrap;flex:none;margin-inline-end:.85rem!important}
-nav:has(>div>#langToggle) #langToggle{order:-1;flex:none;margin-inline-end:.85rem!important;width:auto!important;display:inline-block!important;margin-top:0!important;margin-bottom:0!important;margin-inline-start:0!important;padding:.4rem .9rem!important;white-space:nowrap}
-html[dir="ltr"] nav:has(>div>#langToggle)>div.wv-scrollable{mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent);-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent)}
-html[dir="rtl"] nav:has(>div>#langToggle)>div.wv-scrollable{mask-image:linear-gradient(to left,#000 calc(100% - 30px),transparent);-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 30px),transparent)}
+/* language toggle sits on the logo row (HEADER_JS reparents it out of
+   the scrolling link row, where it floated orphaned at the row start) */
+nav:has(>#langToggle){display:flex;flex-wrap:wrap!important;align-items:center;gap:.3rem .6rem!important;padding:.55rem 1rem!important}
+nav:has(>#langToggle) .logo{flex:none;white-space:nowrap;margin-inline-end:auto}
+nav:has(>#langToggle) #langToggle{flex:none;align-self:center;width:auto!important;display:inline-block!important;margin:0!important;padding:.4rem .9rem!important;white-space:nowrap;font-size:.85rem!important}
+nav:has(>#langToggle)>div{display:flex;align-items:center;order:3;flex-basis:100%;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:.2rem}
+nav:has(>#langToggle)>div a{white-space:nowrap;flex:none;margin-inline-end:.85rem!important}
+html[dir="ltr"] nav:has(>#langToggle)>div.wv-scrollable{mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent);-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent)}
+html[dir="rtl"] nav:has(>#langToggle)>div.wv-scrollable{mask-image:linear-gradient(to left,#000 calc(100% - 30px),transparent);-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 30px),transparent)}
+/* one anchor offset only (scroll-margin + scroll-padding stacked to a
+   420px gap on phones); overflow-x:clip keeps sticky nav working */
+html{scroll-padding-top:0!important}
+[id]{scroll-margin-top:104px}
+body{overflow-x:clip!important}
 /* --- blog topbar --- */
 .wv-topbar .wv-logo,.wv-topbar #langToggle{flex:none;white-space:nowrap}
+.wv-topbar #langToggle{padding:.4rem .9rem!important;font-size:.85rem!important;margin:0!important;width:auto!important}
 .wv-topbar nav a{flex:none}
 /* --- phone / coarse-pointer widths --- */
 @media(max-width:900px),(max-width:1200px) and (pointer:coarse),(max-width:1200px) and (hover:none){
@@ -101,9 +109,10 @@ html[dir="rtl"] nav:has(>div>#langToggle)>div.wv-scrollable{mask-image:linear-gr
  nav:has(>.nav-links) .nav-links::-webkit-scrollbar{display:none}
  nav:has(>.nav-links) .nav-links a{font-size:.8rem!important;padding:.3rem .15rem}
  /* analyze header scrolls away on phones instead of bloating sticky */
- nav:has(>div>#langToggle){position:static!important;padding:.55rem .7rem!important}
- nav:has(>div>#langToggle)>div{order:3;flex-basis:100%;scrollbar-width:none}
- nav:has(>div>#langToggle)>div::-webkit-scrollbar{display:none}
+ nav:has(>#langToggle){padding:.45rem .7rem!important}
+ nav:has(>#langToggle)>div{scrollbar-width:none}
+ nav:has(>#langToggle)>div::-webkit-scrollbar{display:none}
+ [id]{scroll-margin-top:96px}
  .wv-topbar{padding:.55rem .7rem!important;gap:.4rem!important}
  .wv-topbar nav{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-width:none;padding-bottom:.15rem}
  .wv-topbar nav::-webkit-scrollbar{display:none}
@@ -124,7 +133,7 @@ html[dir="rtl"] nav:has(>div>#langToggle)>div.wv-scrollable{mask-image:linear-gr
 # on language switch (EN labels are longer than AR ones).
 HEADER_JS = """<script id="weaver-header-js-20261228">
 (function(){function mark(){var rows=document.querySelectorAll('.nav-links');var lt=document.getElementById('langToggle');
-if(lt&&lt.parentElement&&lt.parentElement.tagName==='DIV')rows=[].concat([].slice.call(rows),[lt.parentElement]);
+if(lt&&lt.parentElement&&lt.parentElement.tagName==='DIV'&&lt.closest('nav')){var _nav=lt.closest('nav');_nav.appendChild(lt);}if(lt&&lt.parentElement&&lt.parentElement.tagName==='NAV'){var _row=lt.parentElement.querySelector('div');if(_row)rows=[].concat([].slice.call(rows),[_row]);}
 rows.forEach(function(r){r.classList.toggle('wv-scrollable',r.scrollWidth>r.clientWidth+4);});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark);else mark();
 window.addEventListener('resize',mark);
