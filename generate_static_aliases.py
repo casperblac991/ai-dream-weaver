@@ -15,7 +15,7 @@ aliases = {
     "login": "/app/login.html", "register": "/app/register.html", "signup": "/app/register.html",
     "dashboard": "/app/dashboard.html", "contact": "/app/contact.html", "creators": "/app/explore.html",
     "prompt-lab": "/app/dream-interpreter.html", "trending": "/app/trending.html",
-    "dream-feed": "/app/dream-feed.html", "cart": "/shop.html",
+    "dream-feed": "/app/community.html", "cart": "/#paid-offer",
 }
 for name, target in aliases.items():
     write_alias(ROOT / name, target, name)
