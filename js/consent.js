@@ -99,6 +99,7 @@
     document.head.appendChild(s);
     window.gtag('js', new Date());
     window.gtag('config', GA_ID, window.wnwGaConfig ? window.wnwGaConfig({ anonymize_ip: true }) : { anonymize_ip: true });
+    if (window.__wnwRecheckOfferView) window.__wnwRecheckOfferView();
   }
   if (choice === 'granted') loadGA();
   function isAr() { return (document.documentElement.lang || 'ar').indexOf('ar') === 0; }
@@ -144,20 +145,116 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addSettingsLink);
   else addSettingsLink();
-  /* Conversion events (only after analytics consent loaded GA; no duplicates:
-     this is the single click handler for these events site-wide).
-     interpret_start = visitor starts the free interpretation (CTA to the
-     interpreter, or pressing Analyze). whatsapp_click = any wa.me link.
-     paid_order_intent = click on a paid-report WhatsApp order button; it is
-     intent only, NOT a completed payment. sample_pdf_download = sample PDF. */
+  /* Conversion events (only after analytics consent loaded GA; consent is
+     rechecked on every event, so withdrawal stops them in the same load).
+     Funnel definitions (2026-12-28):
+     - dream_analysis_start: analysis actually begins on /app/analyze.html
+       with a non-empty dream (Analyze button, example chip, or a pending
+       dream auto-run). NOT a CTA click towards the analyzer (that stays
+       the legacy interpret_start), and never on an empty submit.
+     - dream_analysis_result: a result was successfully rendered on that
+       page (local dictionary result, or backend result / its local
+       fallback). Fired by the analyze page only after rendering.
+     - offer_view: a paid-report offer first enters the viewport on this
+       page load (once per page load): a [data-paid-order] order button,
+       #paid-offer / #pricing / #paidAfterResult section, or a WhatsApp
+       order link (wa.me/<number>) / Gumroad / PayPal link. If consent is
+       granted after it became visible, it fires at grant time.
+     - checkout_click: click on a real order/payment link only: WhatsApp
+       order link wa.me/<number> (share links wa.me/?text= excluded),
+       Gumroad, PayPal or Stripe checkout, or [data-paid-order] /
+       [data-checkout]. Intent only, never a purchase.
+     Legacy events (interpret_start, whatsapp_click, paid_order_intent,
+     purchase_click, free_sample_click, sample_pdf_download) are kept for
+     continuity. New funnel events carry ONLY platform, page_path and
+     utm_* session values: no dream text, no PII, no link URLs. */
   var lastEventAt = {};
   function fireOnce(name, params) {
     var key = name + '|' + (params.offer || params.link_url || location.pathname);
     var now = Date.now();
-    if (lastEventAt[key] && now - lastEventAt[key] < 1500) return;
+    if (lastEventAt[key] && now - lastEventAt[key] < 1500) return false;
     lastEventAt[key] = now;
     window.gtag('event', name, params);
+    return true;
   }
+  function funnelParams() {
+    var params = { platform: 'weaver', page_path: location.pathname };
+    try {
+      var stored = JSON.parse(sessionStorage.getItem('wnw_utm') || '{}');
+      var q = new URLSearchParams(location.search);
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+        var v = q.get(k) || stored[k];
+        if (v) params[k] = String(v).toLowerCase().slice(0, 100);
+      });
+    } catch (e) {}
+    return params;
+  }
+  var FUNNEL_EVENTS = {
+    dream_analysis_start: 1, dream_analysis_result: 1,
+    offer_view: 1, checkout_click: 1
+  };
+  window.wnwTrackEvent = function (name) {
+    if (!FUNNEL_EVENTS[name]) return false;
+    if (!consentGranted() || !window.__analyticsLoaded || typeof window.gtag !== 'function') return false;
+    return fireOnce(name, funnelParams());
+  };
+  function isCheckoutHref(h) {
+    return /wa\.me\/\d/i.test(h) || /gumroad\.com\//i.test(h) ||
+      /paypal\.com\//i.test(h) || /checkout\.stripe\.com\//i.test(h) ||
+      /buy\.stripe\.com\//i.test(h);
+  }
+  /* offer_view impression observer */
+  var offerSeenVisible = false, offerViewFired = false;
+  function tryOfferView() {
+    if (offerViewFired || !offerSeenVisible) return;
+    if (window.wnwTrackEvent('offer_view')) offerViewFired = true;
+  }
+  window.__wnwRecheckOfferView = tryOfferView;
+  var offerIo = null, offerWatched = (typeof WeakSet !== 'undefined') ? new WeakSet() : null;
+  function watchOffers() {
+    if (offerViewFired) return;
+    var selector = '[data-paid-order],[data-checkout],#paid-offer,#pricing,#paidAfterResult,' +
+      'a[href*="gumroad.com/"],a[href*="paypal.com/"],a[href*="checkout.stripe.com/"]';
+    var els = Array.prototype.slice.call(document.querySelectorAll(selector));
+    document.querySelectorAll('a[href*="wa.me/"]').forEach(function (a) {
+      if (/wa\.me\/\d/i.test(a.href || '')) els.push(a);  // order link, not share
+    });
+    els = els.filter(function (el) {
+      if (offerWatched && offerWatched.has(el)) return false;
+      if (offerWatched) offerWatched.add(el);
+      return true;
+    });
+    if (!els.length) return;
+    if (!('IntersectionObserver' in window)) {
+      // No IO: count as seen only if an offer is actually in the viewport now.
+      var vh = window.innerHeight || 0;
+      if (els.some(function (el) {
+        var r = el.getBoundingClientRect();
+        return r.bottom > 0 && r.top < vh && r.width > 0 && r.height > 0;
+      })) { offerSeenVisible = true; tryOfferView(); }
+      return;
+    }
+    if (!offerIo) {
+      offerIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { offerSeenVisible = true; tryOfferView(); }
+        });
+        if (offerViewFired && offerIo) { offerIo.disconnect(); offerIo = null; }
+      }, { threshold: 0.01 });
+    }
+    els.forEach(function (el) { offerIo.observe(el); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchOffers);
+  else watchOffers();
+  // Offers injected/shown later (article template, #paidAfterResult unhide):
+  try {
+    var offerMo = new MutationObserver(function () { if (!offerViewFired) watchOffers(); });
+    var startMo = function () {
+      if (document.body) offerMo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startMo);
+    else startMo();
+  } catch (e) {}
   document.addEventListener('click', function (e) {
     if (!consentGranted() || !window.__analyticsLoaded || typeof window.gtag !== 'function') return;  // recheck consent on every event
     var t = e.target.closest && e.target.closest('a[href],button,[data-interpret-start]');
@@ -180,9 +277,11 @@
       }
     }
     if (t.hasAttribute && t.hasAttribute('data-sample-pdf')) fireOnce('sample_pdf_download', base);
+    if (isCheckoutHref(h) || (t.hasAttribute && (t.hasAttribute('data-paid-order') || t.hasAttribute('data-checkout')))) {
+      window.wnwTrackEvent('checkout_click');
+    }
     var ev = /gumroad\.com\//i.test(h) ? 'purchase_click'
-      : (/free-sample/i.test(h) ? 'free_sample_click'
-      : (/paypal\.com/i.test(h) ? 'checkout_click' : null));
+      : (/free-sample/i.test(h) ? 'free_sample_click' : null);
     if (ev) fireOnce(ev, Object.assign({}, base, { link_url: h.slice(0, 120) }));
   }, true);
 })();

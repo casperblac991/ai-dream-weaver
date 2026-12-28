@@ -65,6 +65,7 @@ async function analyzeDream(){
  const dream=document.getElementById('dream').value.trim(),err=document.getElementById('error'),
  res=document.getElementById('result'),btn=document.getElementById('analyzeBtn');
  err.textContent=''; if(!dream){err.textContent=LANG==='ar'?'رجاءً اكتب الحلم أولاً.':'Please write your dream first.';return;}
+ if(window.wnwTrackEvent)wnwTrackEvent('dream_analysis_start');
  const local=window.WeaverDream.interpret(dream,LANG);
  const cfg=window.WEAVER_CONFIG||{};
  if(cfg.useBackend&&cfg.backendUrl){
@@ -79,6 +80,7 @@ async function analyzeDream(){
  document.getElementById('chips').innerHTML=local.symbols.map(s=>'<a class="chip" href="/app/cosmic-dictionary.html?q='+encodeURIComponent(LANG==='ar'?s.ar:s.en)+'">'+s.icon+' '+(LANG==='ar'?s.ar:s.en)+'</a>').join('');
  const saved=window.WeaverApp?WeaverApp.addToJournal(dream,'analyze'):null;
  document.getElementById('journalStatus').innerHTML=saved?(LANG==='ar'?'📓 حُفظ في دفتر أحلامك بتاريخ ':'📓 Saved to your journal on ')+WeaverApp.formatEntryDate(saved,LANG)+' · <a href="/app/lucid-lab.html#journal">'+(LANG==='ar'?'افتح الدفتر':'Open journal')+'</a>':'';
+ if(res.textContent.trim()&&window.wnwTrackEvent)wnwTrackEvent('dream_analysis_result');
  const po=document.getElementById('paidAfterResult');if(po)po.style.display='block';
  res.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
