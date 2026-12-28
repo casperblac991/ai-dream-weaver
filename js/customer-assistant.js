@@ -16,8 +16,8 @@
     const s = String(q || '').toLowerCase();
     if (/عرض|عروض|سعر|أسعار|شراء|دفع|paypal|واتساب|offer|price|buy|pay|order|طلب/.test(s)) {
       return ar
-        ? 'عروض Weaver واضحة: التفسير المختصر مجاني (/app/analyze.html). التقرير الكامل PDF لحلم واحد بـ4.99 €، وباقة 5 تقارير خلال الشهر بـ14.99 €. الطلب يدوياً عبر واتساب من قسم العروض بالصفحة الرئيسية (أزرار PayPal متوقفة حالياً، ولا اشتراكات)، ويُتفق على الدفع ووقت التسليم قبل الدفع — لا وعد بتسليم فوري. كتبنا عبر Gumroad بشروطه. عروض الشركاء في /app/offers خارجية وقد تدفع عمولة للموقع، راجع شروطها أولاً.'
-        : 'Weaver offers: short interpretation is free (/app/analyze.html). A full PDF report is 4.99 EUR for one dream or 14.99 EUR for 5 reports in a month, ordered manually via WhatsApp from the homepage offers section (PayPal buttons are paused; no subscriptions). Payment and delivery time are agreed before you pay — no instant-delivery promise. Our books are sold by Gumroad under its terms. Partner offers at /app/offers are third-party and may pay the site a commission; check their terms first.';
+        ? 'عروض Weaver واضحة: التفسير المختصر مجاني (/app/analyze.html). التقرير الكامل PDF لحلم واحد بـ4.99 €، وباقة 5 تقارير خلال الشهر بـ14.99 €. الطلب يدوياً عبر واتساب من قسم العروض بالصفحة الرئيسية (أزرار PayPal متوقفة حالياً، ولا اشتراكات)، ويُتفق على الدفع ووقت التسليم قبل الدفع — لا وعد بتسليم فوري. كتبنا عبر Gumroad بشروطه. عروض الشركاء في /app/offers.html خارجية وقد تدفع عمولة للموقع، راجع شروطها أولاً.'
+        : 'Weaver offers: short interpretation is free (/app/analyze.html). A full PDF report is 4.99 EUR for one dream or 14.99 EUR for 5 reports in a month, ordered manually via WhatsApp from the homepage offers section (PayPal buttons are paused; no subscriptions). Payment and delivery time are agreed before you pay — no instant-delivery promise. Our books are sold by Gumroad under its terms. Partner offers at /app/offers.html are third-party and may pay the site a commission; check their terms first.';
     }
     if (/اشتراك|استرداد|refund|subscription|cancel|إلغاء/.test(s)) {
       return ar
@@ -59,7 +59,7 @@
   const toggle = document.createElement('button');
   try{if(document.querySelector('.sticky-mobile-cta'))document.documentElement.classList.add('wv-has-sticky-cta');}catch(e){}
   toggle.className = 'wv-ai-toggle'; toggle.type = 'button';
-  toggle.setAttribute('aria-label', text.open); toggle.textContent = '🌙';
+  toggle.setAttribute('aria-label', text.open); toggle.textContent = '💬';
 
   const panel = document.createElement('section');
   panel.className = 'wv-ai-panel'; panel.setAttribute('aria-label', text.title);
