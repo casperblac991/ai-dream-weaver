@@ -34,10 +34,12 @@
 /prompt-lab /app/dream-interpreter.html 301
 /trending/ /app/trending.html 301
 /trending /app/trending.html 301
-/dream-feed/ /app/dream-feed.html 301
-/dream-feed /app/dream-feed.html 301
-/cart/ /shop.html 301
-/cart /shop.html 301
+/dream-feed/ /app/community.html 301
+/dream-feed /app/community.html 301
+/dream-feed.html /app/community.html 301
+/cart/ /#paid-offer 301
+/cart /#paid-offer 301
+/shop.html /#paid-offer 301
 /*/ /:splat/index.html 200
 
 # Extensionless app links (homepage nav) 404 without trailing slash:
