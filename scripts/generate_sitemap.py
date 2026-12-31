@@ -32,6 +32,7 @@ KEY_PAGES = [
     "/app/analyze.html", "/app/offers.html", "/app/cosmic-dictionary.html",
     "/app/lucid-lab.html", "/app/personality-test.html", "/app/global-map.html",
     "/free-dream-journal.html", "/dream-card.html", "/dream-image.html",
+    "/app/community.html", "/reports/", "/app/contact.html",
 ]
 
 
@@ -117,7 +118,9 @@ def merged_index(root):
 def main():
     entries, seen = [], set()
     for rel in KEY_PAGES:
-        path = ROOT / ("index.html" if rel == "/" else rel.lstrip("/"))
+        path = ROOT / ("index.html" if rel == "/" else
+                       rel.lstrip("/") + "index.html" if rel.endswith("/")
+                       else rel.lstrip("/"))
         if not path.exists() or is_noindex(path):
             print("skip key page:", rel)
             continue
