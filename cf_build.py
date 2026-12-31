@@ -200,6 +200,27 @@ def normalize_internal_links(text, rel_posix):
         params = [p for p in query.split("&") if p and not p.startswith("v=")]
         return quote_ch + base + (("?" + "&".join(params)) if params else "")
     text = re.sub(r'(href\s*=\s*["\'])([^"\']*\.html)\?([^"\']*)', _drop_v, text)
+    # Language lives in storage/JS (weaver_lang), not in internal URLs:
+    # ?lang= variants are duplicate/alternate URLs in Search Console.
+    # Strip lang= from internal page links (UTM/other params preserved;
+    # direct ?lang=en landings still work, pages store then clean it),
+    # and drop hreflang alternates that point at a ?lang= variant --
+    # one canonical URL per page, no fake English self-canonical.
+    def _drop_lang(m):
+        quote_ch, base, query = m.group(1), m.group(2), m.group(3)
+        params = [x for x in query.split("&")
+                  if x and not x.startswith("lang=")]
+        return quote_ch + base + (("?" + "&".join(params)) if params else "")
+    # hreflang removal first, or stripping lang= would leave en/ar/
+    # x-default alternates all pointing at the same canonical URL.
+    text = re.sub(
+        r'<link[^>]+hreflang=["\'][^"\']*["\'][^>]*>',
+        lambda m: "" if "?lang=" in m.group(0) or "&lang=" in m.group(0)
+        else m.group(0), text, flags=re.I)
+    text = re.sub(
+        r'(href\s*=\s*["\'])((?:https://aidreamweaver\.store)?'
+        r'/(?:[^"\'?#]*\.html|[^"\'?#]*/)?)\?([^"\']*)',
+        _drop_lang, text)
     # Canonical/og:url must match the percent-encoded sitemap URL exactly.
     text = re.sub(r'(<link[^>]+rel=["\']canonical["\'][^>]*href=["\'])'
                   r'https://aidreamweaver\.store([^"\']*)(["\'])',
@@ -300,9 +321,14 @@ def main() -> int:
         if any(part in src.name.lower() for part in BLOCKED_NAME_PARTS):
             continue
         if rel.parts[0] == "app":
-            # Static app pages only: app/*.html and app/*/index.html.
+            # Static app pages only: app/*.html and app/*/index.html,
+            # plus the offers page assets app/css/*.css, app/js/*.js
+            # (linked live but 404ed while unpublished, 2026-12-31).
             # app/*.py, app/templates/ (raw Jinja), app/*.db never publish.
-            if src.suffix.lower() != ".html" or "templates" in rel.parts:
+            _asset = (len(rel.parts) == 3 and rel.parts[1] in ("css", "js")
+                      and src.suffix.lower() in (".css", ".js"))
+            if (src.suffix.lower() != ".html" and not _asset) \
+                    or "templates" in rel.parts:
                 continue
         elif src.suffix.lower() not in ALLOWED_EXT:
             continue
@@ -332,8 +358,12 @@ def main() -> int:
             print(f"FAIL: internal directory leaked into dist/: {blocked}/")
             return 1
     app_leaks = [str(p.relative_to(DIST)) for p in (DIST / "app").rglob("*")
-                 if p.is_file() and (p.suffix.lower() != ".html"
-                                     or "templates" in p.relative_to(DIST).parts)] \
+                 if p.is_file() and (
+                     (p.suffix.lower() != ".html" and not (
+                         len(p.relative_to(DIST).parts) == 3
+                         and p.relative_to(DIST).parts[1] in ("css", "js")
+                         and p.suffix.lower() in (".css", ".js")))
+                     or "templates" in p.relative_to(DIST).parts)] \
         if (DIST / "app").exists() else []
     if app_leaks:
         print("FAIL: non-HTML/template files leaked into dist/app/:", app_leaks[:20])
