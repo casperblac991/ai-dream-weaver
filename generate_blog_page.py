@@ -35,8 +35,8 @@ def collect(directory: Path, prefix: str, category: str):
     entries = []
     for path in directory.glob("*.html"):
         content = path.read_text(encoding="utf-8", errors="ignore")
-        if is_stub(content):
-            continue
+        if is_stub(content) or 'noindex' in content[:8000].lower():
+            continue  # noindex duplicates stay out of the displayed index (files kept)
         entries.append({
             "title": extract_title(content, path.stem.replace("-", " ")),
             "url": f"{prefix}/{path.name}",

@@ -118,7 +118,11 @@ def update_main_blog_page(article_info):
     summary = _re.sub(r"<[^>]+>", " ", str(article_info.get("summary", "")))
     summary = summary.replace("##", " ").replace("**", " ").replace("#", " ")
     summary = _re.sub(r"\s+", " ", summary).strip()
-    summary = _re.sub(r"^(مقدمة[^.。]{0,60}?)(Introduction)?\s*", "", summary).strip()
+    summary = _re.sub(r"\s*/\s*Introduction\b", "", summary)
+    summary = _re.sub(r"Introduction\s+to\s+[A-Za-z][A-Za-z' ]*?(?=[\u0600-\u06ff])", "", summary)
+    summary = _re.sub(r"\bIntroduction\b\s*", "", summary)
+    summary = _re.sub(r"^\s*[/\-–—]\s*", "", summary)
+    summary = _re.sub(r"^مقدمة\s+العربية\s*:\s*", "", summary).strip()
     if len(summary) > 180:
         summary = summary[:180].rsplit(" ", 1)[0] + "…"
 
@@ -160,7 +164,10 @@ def _md_to_html(content):
             else:
                 para.append(line)
         flush()
-    return "\n".join(out)
+    html_out = "\n".join(out)
+    html_out = _re.sub(r"<h2>\s*Introduction\s+to\s+[^<]+</h2>", "", html_out)
+    html_out = _re.sub(r"(مقدمة)\s*/\s*Introduction", r"\1", html_out)
+    return html_out
 
 def save_blog_as_html(title, content, topic):
     blog_dir = Path(__file__).parent.parent / "blog"
@@ -170,7 +177,11 @@ def save_blog_as_html(title, content, topic):
     import re as _re
     plain_content = _re.sub(r"<[^>]+>", " ", content).replace("##", " ").replace("**", " ").replace("#", " ")
     plain_content = _re.sub(r"\s+", " ", plain_content).strip()
-    plain_content = _re.sub(r"^(مقدمة[^.。]{0,60}?)(Introduction)?\s*", "", plain_content).strip()
+    plain_content = _re.sub(r"\s*/\s*Introduction\b", "", plain_content)
+    plain_content = _re.sub(r"Introduction\s+to\s+[A-Za-z][A-Za-z' ]*?(?=[\u0600-\u06ff])", "", plain_content)
+    plain_content = _re.sub(r"\bIntroduction\b\s*", "", plain_content)
+    plain_content = _re.sub(r"^\s*[/\-–—]\s*", "", plain_content)
+    plain_content = _re.sub(r"^مقدمة\s+العربية\s*:\s*", "", plain_content).strip()
     summary = plain_content[:200].strip()
     
     # Get related posts for the article

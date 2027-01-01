@@ -328,6 +328,18 @@ class DailyBlogBot:
                     return False
         return True
 
+
+    @staticmethod
+    def _strip_introduction(text):
+        """Remove English 'Introduction' scaffolding from Arabic articles."""
+        s = str(text or "")
+        s = re.sub(r"<h2>\s*Introduction\s+to\s+[^<]+</h2>", "", s)
+        s = re.sub(r"(مقدمة)\s*/\s*Introduction", r"\1", s)
+        s = re.sub(r"Introduction\s+to\s+[A-Za-z][A-Za-z' ]*?(?=[\u0600-\u06ff])", "", s)
+        s = re.sub(r"\s*/\s*Introduction\b", "", s)
+        s = re.sub(r"\bIntroduction\b\s*", "", s)
+        return s
+
     def create_blog_post(self):
         """إنشاء مقال مدونة جديد"""
         try:
@@ -342,7 +354,7 @@ class DailyBlogBot:
             logger.info(f"📌 الموضوع المختار: {topic}")
 
             # توليد المحتوى - بلا محتوى حقيقي لا ننشر شيئاً
-            content = self.generate_article_with_ai(topic)
+            content = self._strip_introduction(self.generate_article_with_ai(topic))
             if not self._is_real_content(content):
                 logger.info("⏭️ لا محتوى حقيقي كافٍ - تخطي النشر اليوم بدل مقال قالب مكرر")
                 return True
