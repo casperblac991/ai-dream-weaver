@@ -67,6 +67,18 @@ def is_noindex(path):
 
 
 
+def clean_summary(text):
+    """Strip English 'Introduction' scaffolding from Arabic summaries."""
+    s = str(text or "")
+    s = re.sub(r"\s*/\s*Introduction\b", "", s)
+    s = re.sub(r"Introduction\s+to\s+[A-Za-z][A-Za-z' ]*?(?=[\u0600-\u06ff])", "", s)
+    s = re.sub(r"^\s*/?\s*Introduction\b\s*", "", s)
+    s = re.sub(r"\bIntroduction\b\s*", "", s)
+    s = re.sub(r"^\s*[/\-\u2013\u2014]\s*", "", s)
+    s = re.sub(r"^مقدمة\s+العربية\s*:\s*", "", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
 def orphan_articles(root, known_urls):
     """Indexable blog/*.html missing from blog_index.json.
 
@@ -101,7 +113,7 @@ def orphan_articles(root, known_urls):
         orphans.append({
             "title": title, "url": "/" + rel, "date": date,
             "category": "تفسير الأحلام",
-            "summary": (desc_m.group(1).strip() if desc_m else ""),
+            "summary": clean_summary(desc_m.group(1) if desc_m else ""),
             "lang": "ar" if re.search(r"[\u0600-\u06ff]", title) else "en",
         })
     orphans.sort(key=lambda a: a["date"], reverse=True)
@@ -109,10 +121,23 @@ def orphan_articles(root, known_urls):
 
 
 def merged_index(root):
-    """blog_index.json entries plus recovered orphan articles."""
+    """blog_index.json entries plus recovered orphan articles.
+
+    Noindex archive duplicates are excluded from the displayed index
+    (their files stay live for direct readers; blogs are never deleted),
+    and summaries are cleaned of 'Introduction' scaffolding."""
     articles = json.loads((root / "blog_index.json").read_text(encoding="utf-8"))
     known = {unquote(a["url"]).lstrip("/") for a in articles}
-    return orphan_articles(root, known) + articles
+    kept = []
+    for art in articles:
+        rel = unquote(art.get("url", "")).lstrip("/")
+        path = root / rel
+        if path.is_file() and is_noindex(path):
+            continue
+        art = dict(art)
+        art["summary"] = clean_summary(art.get("summary", ""))
+        kept.append(art)
+    return orphan_articles(root, known) + kept
 
 
 def main():
